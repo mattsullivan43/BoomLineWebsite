@@ -1,3 +1,5 @@
+import { Button } from 'konsta/react'
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import logo from '../assets/boomline-logo.webp'
@@ -6,61 +8,46 @@ import LiveProductShowcase from '../components/LiveProductShowcase'
 import { useDemo } from '../contexts/DemoContext'
 
 type HomeFeature = {
-  n: string
   title: string
   body: string
-  span: string
-  tag?: string
 }
 
 const features: HomeFeature[] = [
   {
-    n: '01',
     title: 'Dispatch & Scheduling',
     body:
       'One board for the day. See crews, cranes, and job sites at a glance — make scheduled adjustments with ease. Dispatch employees with the click of a button.',
-    span: 'md:col-span-3',
   },
   {
-    n: '02',
     title: 'Equipment Management',
     body:
       'Track every asset — maintenance, utilization, and inspections.',
-    span: 'md:col-span-3',
   },
   {
-    n: '03',
     title: 'Daily Inspections',
     body:
       'Daily and monthly on your device — tracked in the field and converted to a PDF document.',
-    span: 'md:col-span-2',
-    tag: 'beta',
   },
   {
-    n: '04',
     title: 'Invoicing & Billing',
     body:
       'Generate invoices from a job. Hourly, daily, or project-based.',
-    span: 'md:col-span-2',
-    tag: 'beta',
   },
   {
-    n: '05',
     title: 'Operator Certifications',
     body:
       'Medical cards, training records, and certifications. Stay updated before anything expires.',
-    span: 'md:col-span-2',
   },
 ]
 
 const roles = [
   {
-    label: 'Admin',
-    desc: 'Full operational visibility. Run the business.',
+    label: 'Company Admin',
+    desc: 'Manage the entire company with access to every location.',
     bullets: ['Equipment & financials', 'User management', 'Reports & analytics'],
   },
   {
-    label: 'Management/Dispatch',
+    label: 'Foreman',
     desc: 'Run the day. Move crews and equipment.',
     bullets: ['Job dispatch', 'Crew assignments', 'Oversee maintenance'],
   },
@@ -69,37 +56,48 @@ const roles = [
     desc: 'See your jobs. File inspections. Clock in.',
     bullets: ['Daily schedule', 'Pre-op checklists', 'Time & paperwork'],
   },
+  {
+    label: 'Location Admin',
+    desc: 'Run one location within a multi-location company.',
+    bullets: ['Local crews', 'Location schedule', 'Assigned equipment'],
+  },
+  {
+    label: 'Sales',
+    desc: 'Work with customers from the first inquiry through the quote.',
+    bullets: ['Incoming inquiries', 'Deal follow-ups', 'Quotes'],
+  },
+  {
+    label: 'Sales Manager',
+    desc: 'Oversee the sales team and the work in its pipeline.',
+    bullets: ['Team pipeline', 'Quotes', 'Delayed jobs'],
+  },
+  {
+    label: 'Mechanic',
+    desc: 'Keep equipment serviced and ready for its next job.',
+    bullets: ['Assigned work orders', 'Equipment downtime', 'Service records'],
+  },
 ]
 
 export default function Home() {
   const { open: openDemo } = useDemo()
+  const [selectedRole, setSelectedRole] = useState<string | null>(roles[0].label)
   return (
     <>
       {/* HERO */}
       <section className="relative overflow-hidden pt-28 pb-8 sm:pt-32 sm:pb-12">
-        {/* Background grid + glow */}
-        <div className="absolute inset-0 dot-bg mask-fade pointer-events-none" />
-        <div
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[800px] rounded-full opacity-60 pointer-events-none blur-3xl"
-          style={{
-            background:
-              'radial-gradient(ellipse at center, rgba(255,184,0,0.18) 0%, rgba(255,184,0,0.06) 35%, transparent 70%)',
-          }}
-        />
-
         <div className="relative max-w-6xl mx-auto px-6 sm:px-8">
-          <div className="grid md:grid-cols-12 gap-10 items-center">
+          <div className="grid md:grid-cols-12 gap-6 items-center rounded-[2rem] border border-white/10 bg-[var(--color-bg-2)] px-5 py-8 sm:p-10 lg:p-12">
             <div className="md:col-span-7">
               <motion.h1
                 initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.05, ease: [0.19, 1, 0.22, 1] }}
-                className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-[-0.04em] leading-[1.05] text-white text-balance"
+                className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.04em] leading-[1.05] text-white text-balance"
               >
                 The operating system for{' '}
                 <span
                   style={{ fontFamily: 'var(--font-accent)', letterSpacing: '0.005em' }}
-                  className="uppercase font-normal bg-gradient-to-r from-[var(--color-yellow)] via-amber-300 to-orange-300 bg-clip-text text-transparent pr-1"
+                  className="font-semibold text-[var(--color-yellow)]"
                 >
                   Crane Rental.
                 </span>
@@ -122,17 +120,13 @@ export default function Home() {
                 transition={{ duration: 0.7, delay: 0.25, ease: [0.19, 1, 0.22, 1] }}
                 className="mt-8 flex flex-wrap items-center gap-3"
               >
-                <button
-                  type="button"
-                  onClick={openDemo}
-                  className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium bg-white text-black rounded-lg hover:bg-[var(--color-yellow)] transition-colors"
-                >
-                  Book a demo
+                <Button type="button" inline rounded onClick={openDemo} className="booking-action">
+                Book a demo
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                </button>
+                </Button>
                 <a
                   href="#features"
-                  className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-white/80 hover:text-white border border-white/15 hover:border-white/30 rounded-lg transition-colors"
+                  className="secondary-action"
                 >
                   See the platform
                 </a>
@@ -147,14 +141,13 @@ export default function Home() {
               className="md:col-span-5 flex justify-center md:justify-end"
             >
               <div className="relative w-full max-w-[260px] sm:max-w-[340px] md:max-w-[440px]">
-                <div className="absolute inset-0 bg-[var(--color-yellow)]/20 blur-3xl scale-110" />
                 <img
                   src={logo}
                   alt="Boomline"
                   width={597}
                   height={600}
                   fetchPriority="high"
-                  className="relative w-full h-auto drop-shadow-[0_20px_60px_rgba(0,0,0,0.6)]"
+                  className="relative w-full h-auto"
                 />
               </div>
             </motion.div>
@@ -165,22 +158,19 @@ export default function Home() {
       <FeatureMarquee />
 
       {/* PROBLEM */}
-      <section className="relative border-t border-white/5 py-24 sm:py-32">
+      <section className="relative border-t border-white/5 py-8 sm:py-12">
         <div className="max-w-6xl mx-auto px-6 sm:px-8">
-          <div className="max-w-3xl mb-12 sm:mb-16">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-white/40 mb-4">
-              The problem
-            </p>
-            <h2 className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.02] text-white text-balance">
+          <div className="mb-6 sm:mb-8 md:grid md:grid-cols-[1.2fr_1fr] md:gap-x-16">
+            <h2 className="md:row-span-2 text-4xl sm:text-6xl font-bold tracking-[-0.03em] leading-[1.02] text-white text-balance">
               Generic field-service software wasn&rsquo;t built for{' '}
               <span
                 style={{ fontFamily: 'var(--font-accent)', letterSpacing: '0.005em' }}
-                className="uppercase font-normal bg-gradient-to-r from-[var(--color-yellow)] via-amber-300 to-orange-300 bg-clip-text text-transparent pr-1"
+                className="font-semibold text-[var(--color-yellow)]"
               >
                 This Industry.
               </span>
             </h2>
-            <p className="mt-6 text-white/60 leading-relaxed text-lg">
+            <p className="mt-6 md:mt-0 text-white/70 leading-relaxed text-lg">
               They don&rsquo;t properly cover the complexity of the scheduling,
               operations, and maintenance behind the scenes of a crane rental
               company.
@@ -191,18 +181,20 @@ export default function Home() {
             </p>
           </div>
 
-          <LiveProductShowcase />
+          <div id="product-demo" className="scroll-mt-20">
+            <h3 className="mb-3 text-lg font-semibold text-white sm:text-xl">
+              Explore a few of Boomline’s features
+            </h3>
+            <div className="-mx-5 sm:mx-0"><LiveProductShowcase /></div>
+          </div>
         </div>
       </section>
 
       {/* FEATURES — BENTO */}
-      <section id="features" className="relative border-t border-white/5 py-24 sm:py-32">
+      <section id="features" className="relative border-t border-white/5 py-8 sm:py-12">
         <div className="max-w-6xl mx-auto px-6 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-widest text-white/40 mb-4">
-                Platform
-              </p>
               <h2 className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.02] text-white text-balance">
                 Everything your crane operation needs.
               </h2>
@@ -222,132 +214,59 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="grid md:grid-cols-6 gap-3">
-            {features.map((f, i) => (
-              <motion.div
-                key={f.n}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{
-                  duration: 0.6,
-                  delay: i * 0.05,
-                  ease: [0.19, 1, 0.22, 1],
-                }}
-                className={[
-                  f.span,
-                  'group relative rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent p-6 sm:p-8',
-                  'hover:border-white/20 transition-all duration-300',
-                  'overflow-hidden',
-                ].join(' ')}
-              >
-                <div className="absolute -top-px left-1/2 -translate-x-1/2 w-1/3 h-px bg-gradient-to-r from-transparent via-[var(--color-yellow)] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-
-                <div className="flex items-start justify-between mb-6">
-                  <span className="font-mono text-[11px] uppercase tracking-widest text-white/30">
-                    {f.n}
-                  </span>
-                  {f.tag && (
-                    <span
-                      className={[
-                        'font-mono text-[9px] uppercase tracking-widest rounded-full border px-2 py-0.5',
-                        f.tag === 'beta'
-                          ? 'text-[var(--color-yellow)] border-[var(--color-yellow)]/30 bg-[var(--color-yellow)]/[0.06]'
-                          : 'text-white/35 border-white/10',
-                      ].join(' ')}
-                    >
-                      {f.tag}
-                    </span>
-                  )}
-                </div>
-
-                <h3 className="text-lg sm:text-xl font-semibold text-white tracking-tight mb-2">
-                  {f.title}
-                </h3>
-                <p className="text-sm text-white/55 leading-relaxed">{f.body}</p>
-              </motion.div>
+          <div className="platform-index border-t border-white/30">
+            {features.map((f) => (
+              <article key={f.title}>
+                <h3 className="text-2xl sm:text-3xl font-semibold">{f.title}</h3>
+                <p className="max-w-prose leading-relaxed text-white/70">{f.body}</p>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ROLES — admin / foreman / employee */}
-      <section id="roles" className="relative border-t border-white/5 py-24 sm:py-32">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-white/40 mb-4">
+      {/* ROLES */}
+      <section id="roles" className="relative border-t border-white/5 py-8 sm:py-12">
+        <div className="mx-auto grid max-w-6xl gap-6 px-6 sm:px-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-12">
+          <div>
+            <h2 className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.02] text-white">
               Role-based Access
-            </p>
-            <h2 className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.02] text-white text-balance">
-              Three roles.{' '}
-              <span
-                style={{ fontFamily: 'var(--font-accent)', letterSpacing: '0.005em' }}
-                className="uppercase font-normal bg-gradient-to-r from-[var(--color-yellow)] via-amber-300 to-orange-300 bg-clip-text text-transparent pr-1"
-              >
-                One Platform.
-              </span>
             </h2>
-            <p className="mt-5 text-white/55 leading-relaxed">
+            <p className="mt-4 max-w-sm leading-relaxed text-white/70">
               Every person on your crew sees exactly what they need. Nothing
               more, nothing less. Permissions handled, hierarchy respected.
             </p>
           </div>
-
-          <div className="grid md:grid-cols-3 gap-3">
-            {roles.map((r, i) => (
-              <motion.div
-                key={r.label}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{
-                  duration: 0.6,
-                  delay: i * 0.08,
-                  ease: [0.19, 1, 0.22, 1],
-                }}
-                className="group relative rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent p-6 sm:p-8 hover:border-white/20 transition-colors"
-              >
-                <div className="flex items-center justify-between mb-6">
-                  <span className="font-mono text-[11px] uppercase tracking-widest text-[var(--color-yellow)]">
-                    Role · {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span className="w-2 h-2 rounded-full bg-[var(--color-yellow)]" />
+          <div className="border-t border-white/20">
+            {roles.map(role => {
+              const expanded = selectedRole === role.label
+              const panelId = 'permissions-' + role.label.toLowerCase().replaceAll(' ', '-')
+              return (
+                <div key={role.label} className="border-b border-white/15">
+                  <h3>
+                    <button type="button" aria-expanded={expanded} aria-controls={panelId}
+                      onClick={() => setSelectedRole(expanded ? null : role.label)}
+                      className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-4 py-2 text-left text-xl font-semibold text-white hover:text-[var(--color-yellow)]">
+                      {role.label}
+                      <span aria-hidden="true" className={expanded ? 'text-[var(--color-yellow)]' : 'text-white/60'}>{expanded ? '−' : '+'}</span>
+                    </button>
+                  </h3>
+                  <div id={panelId} hidden={!expanded} className="pb-5">
+                    <p className="leading-relaxed text-white/75">{role.desc}</p>
+                    <ul className="mt-3 border-l-2 border-[var(--color-yellow)] pl-4 text-sm leading-6 text-white">
+                      {role.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}
+                    </ul>
+                  </div>
                 </div>
-                <h3 className="text-xl min-[375px]:text-2xl font-bold tracking-tight text-white mb-2">
-                  {/* Let "Management/Dispatch" wrap after the slash on narrow phones */}
-                  {r.label.replace('/', '/\u200B')}
-                </h3>
-                <p className="text-sm text-white/55 mb-5">{r.desc}</p>
-                <ul className="space-y-2.5">
-                  {r.bullets.map((b) => (
-                    <li
-                      key={b}
-                      className="flex items-center gap-2 text-sm text-white/75"
-                    >
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-[var(--color-yellow)] shrink-0"><path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section id="cta" className="relative border-t border-white/5 py-24 sm:py-32 overflow-hidden">
-        <div
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] rounded-full opacity-50 pointer-events-none blur-3xl"
-          style={{
-            background:
-              'radial-gradient(ellipse at center, rgba(255,184,0,0.25) 0%, transparent 70%)',
-          }}
-        />
+      <section id="cta" className="relative border-t border-white/5 py-8 sm:py-12 overflow-hidden">
         <div className="relative max-w-3xl mx-auto px-6 sm:px-8 text-center">
-          <p className="font-mono text-[11px] uppercase tracking-widest text-white/40 mb-4">
-            Let&rsquo;s go
-          </p>
           <h2 className="text-4xl sm:text-6xl font-bold tracking-[-0.03em] leading-[1.02] text-white text-balance">
             Ready to modernize your operation?
           </h2>
@@ -356,17 +275,13 @@ export default function Home() {
             real crane company&rsquo;s data.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={openDemo}
-              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium bg-[var(--color-yellow)] text-black rounded-lg hover:bg-white transition-colors"
-            >
-              Book a demo
+            <Button type="button" inline rounded onClick={openDemo} className="booking-action">
+                Book a demo
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </button>
+            </Button>
             <Link
               to="/about"
-              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-white/80 hover:text-white border border-white/15 hover:border-white/30 rounded-lg transition-colors"
+              className="secondary-action"
             >
               About Boomline
             </Link>

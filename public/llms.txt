@@ -8,7 +8,7 @@ Generic field-service software wasn't built for crane rental. It doesn't properl
 
 - [Home](https://boomline.co/): The operating system for crane rental.
 - [Features](https://boomline.co/features): Everything from dispatch to the back office.
-- [About](https://boomline.co/about): Software written by people who actually run cranes. Founded by Matt Sullivan (co-founder, technology) and Jason O'Donnell (co-founder, crane operations).
+- [About](https://boomline.co/about): Software written by people who actually run cranes.
 - [Terms & Conditions](https://boomline.co/terms)
 - [Privacy Policy](https://boomline.app/privacy)
 
@@ -20,7 +20,7 @@ Generic field-service software wasn't built for crane rental. It doesn't properl
 - Quotes: Build quotes from rate tables. Convert to jobs in one step. Send PDF to customer.
 - Job-site Logistics: Address, contact, lift specs, access notes. Everything the operator needs before showing up.
 - Field Tickets (beta): Live digital job tickets, first and second signatures captured, linked to the job for billing. Exportable customer copy.
-- TimeSheets: Weekly grid by employee. Standard time and overtime by job. Export to PDF.
+- Timesheets: Weekly grid by employee. Standard time and overtime by job. Export to PDF.
 - Time Off: Request, approve, balance-track. Visible on the dispatch board so you don't double-book.
 - Safety & Training: Keep employees up to date with company safety standards.
 
@@ -35,10 +35,10 @@ Generic field-service software wasn't built for crane rental. It doesn't properl
 - Inspections: Daily and monthly, tracked in the field and converted to a PDF document.
 - Certifications: Medical cards, training records, and certifications. Stay updated before anything expires.
 
-## Billing (beta)
+## Billing
 
-- Billing (beta): Hourly, daily, or project-based. Standby, overtime, travel, mileage — all built in.
-- Invoicing (beta): Generate from job data. Email to customer. Track sent / paid.
+- Billing: Hourly, daily, or project-based. Standby, overtime, travel, mileage — all built in.
+- Invoicing: Generate from job data. Email to customer. Track sent / paid.
 
 ## Insights
 
@@ -46,8 +46,8 @@ Generic field-service software wasn't built for crane rental. It doesn't properl
 - Customer Concentration: Top customers by revenue and amount of jobs.
 - Maintenance Risk: Overdue maintenance exposure and inspection gaps.
 - Notifications: Inspections expiring, certs lapsing, jobs unassigned — the right alert, to the right person.
-- AI Business Analyst (optional): Ask questions about your data and get answers in clear, direct language.
-- Voice AI (optional): Update jobs, dispatch crews, or log a note out loud.
+- AI Business Analyst: Ask questions about your data and get answers in clear, direct language.
+- Voice AI: Update jobs, dispatch crews, or log a note out loud.
 
 ## Contact
 

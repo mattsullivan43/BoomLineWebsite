@@ -1,3 +1,4 @@
+import { KonstaProvider } from 'konsta/react'
 import { Suspense, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Nav from './Nav'
@@ -16,17 +17,21 @@ export default function Layout() {
   }, [pathname])
 
   return (
-    <DemoProvider>
-      <div className="min-h-screen flex flex-col bg-[var(--color-bg)]">
-        <Nav />
-        <main className="flex-1">
-          <Suspense fallback={<div className="min-h-screen" />}>
-            <Outlet />
-          </Suspense>
-        </main>
-        <AvailabilityBand />
-        <Footer />
+    <KonstaProvider theme="ios" dark>
+      <div className="ios dark boomline-ios">
+        <DemoProvider>
+          <div className="min-h-screen flex flex-col bg-[var(--color-bg)]">
+            <Nav />
+            <main className="flex-1">
+              <Suspense fallback={<div className="min-h-screen" />}>
+                <Outlet />
+              </Suspense>
+            </main>
+            <AvailabilityBand />
+            <Footer />
+          </div>
+        </DemoProvider>
       </div>
-    </DemoProvider>
+    </KonstaProvider>
   )
 }

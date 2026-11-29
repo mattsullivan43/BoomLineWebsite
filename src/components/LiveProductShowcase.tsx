@@ -1,5 +1,6 @@
+import ProductBoardDemo from './ProductBoardDemo'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Activity,
   Bell,
@@ -20,9 +21,7 @@ import {
   Play,
   Send,
   Sparkles,
-  Truck,
-  UserPlus,
-  UserX,
+  Wrench,
   X,
 } from 'lucide-react'
 
@@ -30,7 +29,7 @@ import {
 /* Outer showcase: tabs + auto-cycle                                   */
 /* ------------------------------------------------------------------ */
 
-type PaneKey = 'dispatch' | 'calendar' | 'overview' | 'ai'
+type PaneKey = 'dispatch' | 'calendar' | 'overview' | 'ai' | 'sales' | 'workorders'
 
 type PaneDef = {
   key: PaneKey
@@ -40,9 +39,11 @@ type PaneDef = {
 }
 
 const PANES: PaneDef[] = [
-  { key: 'dispatch', label: 'Daily Dispatch',   Icon: Send,            durationMs: 8200 },
+  { key: 'dispatch', label: 'Daily Dispatch',   Icon: Send,            durationMs: 13500 },
   { key: 'calendar', label: 'Jobs Calendar',    Icon: CalendarIcon,    durationMs: 13000 },
   { key: 'overview', label: 'Command Center',   Icon: LayoutDashboard, durationMs: 12000 },
+  { key: 'sales', label: 'Sales', Icon: Briefcase, durationMs: 15000 },
+  { key: 'workorders', label: 'Work Orders', Icon: Wrench, durationMs: 12000 },
   { key: 'ai',       label: 'Boomline AI',      Icon: Sparkles,        durationMs: 12000 },
 ]
 
@@ -59,6 +60,7 @@ export default function LiveProductShowcase({ start }: { start?: ShowcaseStart }
   const containerRef = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion() ?? false
 
+  const pauseForInteraction = useCallback(() => setUserPaused(true), [])
   const paused = userPaused || !visible || reduced
 
   useEffect(() => {
@@ -85,22 +87,12 @@ export default function LiveProductShowcase({ start }: { start?: ShowcaseStart }
 
   const handleTabClick = (idx: number) => {
     setActiveIdx(idx)
-    setUserPaused(true) // exploring — let the user read
+    setUserPaused(false) // Start the selected walkthrough; interacting with its board pauses it.
   }
 
   return (
     <div ref={containerRef} className="relative">
-      {/* Ambient glow */}
-      <div
-        aria-hidden
-        className="absolute -inset-6 -z-10 blur-3xl opacity-70 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse at 50% 25%, rgba(255,184,0,0.22) 0%, rgba(255,184,0,0.06) 40%, transparent 70%)',
-        }}
-      />
-
-      <div className="rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent backdrop-blur-sm shadow-[0_30px_80px_-30px_rgba(0,0,0,0.7)] overflow-hidden">
+      <div className="rounded-2xl border border-white/10 bg-[var(--color-bg-2)] overflow-hidden">
         {/* Top chrome — window-style header */}
         <div className="flex items-center justify-between gap-3 px-3 sm:px-4 py-2.5 border-b border-white/5 bg-white/[0.015]">
           <div className="flex items-center gap-2 min-w-0">
@@ -109,7 +101,7 @@ export default function LiveProductShowcase({ start }: { start?: ShowcaseStart }
               <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
               <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
             </div>
-            <span className="ml-2 font-mono text-[10px] uppercase tracking-widest text-white/40 truncate">
+            <span className="ml-2 font-medium text-xs text-white/65 truncate">
               boomline.app / {active.label.toLowerCase()}
             </span>
           </div>
@@ -117,21 +109,18 @@ export default function LiveProductShowcase({ start }: { start?: ShowcaseStart }
           <div className="flex items-center gap-2.5">
             <div className="hidden sm:flex items-center gap-1.5">
               <span className="relative flex w-1.5 h-1.5">
-                {!userPaused && (
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-50 animate-ping" />
-                )}
                 <span className={[
                   'relative inline-flex w-1.5 h-1.5 rounded-full',
-                  userPaused ? 'bg-white/30' : 'bg-emerald-400',
+                  userPaused ? 'bg-white/30' : 'bg-[var(--color-yellow)]',
                 ].join(' ')} />
               </span>
-              <span className="font-mono text-[10px] uppercase tracking-widest text-white/45">
+              <span className="font-medium text-xs text-white/65">
                 {userPaused ? 'Paused' : 'Live demo'}
               </span>
             </div>
             <button
               type="button"
-              onClick={() => setUserPaused((p) => !p)}
+              onClick={() => setUserPaused(p => !p)}
               aria-label={userPaused ? 'Play demo' : 'Pause demo'}
               className="inline-flex items-center justify-center w-6 h-6 rounded-md border border-white/10 bg-white/[0.04] hover:border-[var(--color-yellow)]/40 hover:bg-[var(--color-yellow)]/10 text-white/70 hover:text-[var(--color-yellow)] transition-colors"
             >
@@ -153,8 +142,7 @@ export default function LiveProductShowcase({ start }: { start?: ShowcaseStart }
                 onClick={() => handleTabClick(i)}
                 className={[
                   'group relative items-center gap-1.5 px-3 sm:px-3.5 py-2 text-xs font-medium rounded-t-lg transition-colors whitespace-nowrap',
-                  // On mobile, only the active tab is visible; non-active tabs hide.
-                  isActive ? 'inline-flex' : 'hidden sm:inline-flex',
+                  'inline-flex shrink-0',
                   isActive
                     ? 'text-white bg-white/[0.04]'
                     : 'text-white/45 hover:text-white/75',
@@ -175,7 +163,7 @@ export default function LiveProductShowcase({ start }: { start?: ShowcaseStart }
         </div>
 
         {/* Pane body */}
-        <div className="relative">
+        <div className="relative" onClickCapture={() => setUserPaused(true)} onFocusCapture={() => setUserPaused(true)}>
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={active.key}
@@ -183,9 +171,9 @@ export default function LiveProductShowcase({ start }: { start?: ShowcaseStart }
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.35, ease: [0.19, 1, 0.22, 1] }}
-              className="p-4 sm:p-5"
+              className="p-1 sm:p-5"
             >
-              {active.key === 'dispatch' && <DispatchPane reduced={reduced} active={!paused && visible} />}
+              {(active.key === 'sales' || active.key === 'dispatch' || active.key === 'workorders') && <ProductBoardDemo key={active.key} kind={active.key} playing={!paused} onInteract={pauseForInteraction} />}
               {active.key === 'calendar' && <CalendarPane reduced={reduced} active={!paused && visible} />}
               {active.key === 'overview' && <OverviewPane reduced={reduced} active={!paused && visible} initialSubTab={start?.subTab} />}
               {active.key === 'ai'       && <AiPane       reduced={reduced} active={!paused && visible} />}
@@ -194,7 +182,7 @@ export default function LiveProductShowcase({ start }: { start?: ShowcaseStart }
         </div>
 
         {/* Progress strip — shows cycle position */}
-        <div className="grid grid-cols-4 gap-1 px-3 pb-3">
+        <div className="grid grid-flow-col auto-cols-fr gap-1 px-3 pb-3">
           {PANES.map((p, i) => (
             <ProgressBar
               key={p.key}
@@ -276,267 +264,7 @@ function useTick(durationMs: number, active: boolean) {
   return tick
 }
 
-/* ================================================================== */
-/* PANE 1 — DISPATCH                                                   */
-/* ================================================================== */
-
-type Kind = 'employee' | 'trucking' | 'temp' | 'available' | 'off'
-
-type RosterEntry = {
-  id: string
-  name: string
-  role: string
-  kind: Kind
-  job?: { name: string }
-  offReason?: string
-}
-
-const ROSTER: RosterEntry[] = [
-  { id: 'a', name: 'Mike Carter',     role: 'Operator',         kind: 'employee', job: { name: 'Westbrook Tower B'   } },
-  { id: 'b', name: 'Tony Caruso',     role: 'Operator',         kind: 'employee', job: { name: 'North Bay Terminal'  } },
-  { id: 'c', name: 'Derek Williams',  role: 'Oiler',            kind: 'employee', job: { name: 'Westbrook Tower B'   } },
-  { id: 'd', name: 'Carlos Vasquez',  role: 'Operator',         kind: 'employee', job: { name: 'Crescent Bridge'     } },
-  { id: 'e', name: 'Frank DiMarco',   role: 'Operator',         kind: 'employee', job: { name: 'Belmont Substation'  } },
-  { id: 'f', name: 'JBM Heavy Haul',  role: 'Outside trucking', kind: 'trucking', job: { name: 'Belmont Substation'  } },
-  { id: 'g', name: 'Jimmy Reyes',     role: 'Oiler',            kind: 'employee', job: { name: 'North Bay Terminal'  } },
-  { id: 'h', name: 'Adam K.',         role: 'Day labor',        kind: 'temp',     job: { name: 'Westbrook Tower B'   } },
-  { id: 'i', name: 'Steve Petrowski', role: 'Operator',         kind: 'employee', job: { name: 'Summit Plaza Pour'   } },
-  { id: 'j', name: 'Rich Bauer',      role: 'Operator',         kind: 'available' },
-  { id: 'k', name: 'Pete Hernandez',  role: 'Operator',         kind: 'off',      offReason: 'Vacation' },
-  { id: 'l', name: 'Ryan Walsh',      role: 'Oiler',            kind: 'employee', job: { name: 'Crescent Bridge'     } },
-]
-
-const DISPATCH_DURATION = 8200
-const D_PRESS = 1100
-const D_FIRST_NOTIFY = 1500
-const D_NOTIFY_STAGGER = 80
-const D_FIRST_ACCEPT = 3700
-const D_ACCEPT_STAGGER = 130
-
-function dispatchPhaseFor(tick: number, idx: number, kind: Kind):
-  | 'idle' | 'sending' | 'notified' | 'accepted' {
-  const assigned = kind === 'employee' || kind === 'trucking' || kind === 'temp'
-  if (!assigned) return 'idle'
-  const notifyAt = D_FIRST_NOTIFY + idx * D_NOTIFY_STAGGER
-  const jitter = ((idx * 53) % 7) * 60
-  const acceptAt = D_FIRST_ACCEPT + idx * D_ACCEPT_STAGGER + jitter
-  if (tick < D_PRESS) return 'idle'
-  if (tick < notifyAt) return 'sending'
-  if (tick < acceptAt) return 'notified'
-  return 'accepted'
-}
-
-function DispatchPane({ reduced, active }: { reduced: boolean; active: boolean }) {
-  const tick = useTick(DISPATCH_DURATION, active && !reduced)
-  const realTick = reduced ? DISPATCH_DURATION : tick
-
-  const pressed = realTick >= D_PRESS
-  const notifiedCount = ROSTER.reduce((sum, e, i) => {
-    const p = dispatchPhaseFor(realTick, i, e.kind)
-    return p === 'notified' || p === 'accepted' ? sum + 1 : sum
-  }, 0)
-  const acceptedCount = ROSTER.reduce((sum, e, i) => {
-    return dispatchPhaseFor(realTick, i, e.kind) === 'accepted' ? sum + 1 : sum
-  }, 0)
-  const assignedTotal = ROSTER.filter(
-    (r) => r.kind === 'employee' || r.kind === 'trucking' || r.kind === 'temp',
-  ).length
-
-  return (
-    <div>
-      {/* Header row */}
-      <div className="flex items-center justify-between gap-3 mb-3">
-        <div>
-          <div className="text-base font-semibold text-white tracking-tight">
-            Daily Dispatch
-          </div>
-          <div className="text-[11px] text-white/45">
-            Employee status board · Tue · May 26
-          </div>
-        </div>
-        <button
-          type="button"
-          tabIndex={-1}
-          aria-hidden
-          className={[
-            'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-default',
-            pressed
-              ? 'bg-emerald-400 text-black shadow-[0_0_0_3px_rgba(52,211,153,0.18)]'
-              : 'bg-[var(--color-yellow)] text-black animate-[showcasePulse_2.2s_ease-in-out_infinite]',
-          ].join(' ')}
-        >
-          {pressed ? <Check size={13} strokeWidth={2.5} /> : <Send size={13} strokeWidth={2.25} />}
-          <span>{pressed ? `Sent · ${notifiedCount}/${assignedTotal}` : 'Send Notifications'}</span>
-        </button>
-      </div>
-
-      {/* Stat strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
-        <Stat label="Available" value={ROSTER.filter((r) => r.kind === 'available').length} tone="emerald" />
-        <Stat label="Assigned"  value={assignedTotal} tone="white" />
-        <Stat label="Off"       value={ROSTER.filter((r) => r.kind === 'off').length} tone="white" />
-        <Stat label="Notified"  value={notifiedCount} tone={notifiedCount === assignedTotal && pressed ? 'yellow' : 'white'} sub={acceptedCount > 0 ? `${acceptedCount} accepted` : undefined} />
-      </div>
-
-      {/* Roster grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-        {ROSTER.map((entry, i) => (
-          <DispatchCard key={entry.id} entry={entry} index={i} tick={realTick} />
-        ))}
-      </div>
-
-      <style>{`
-        @keyframes showcasePulse {
-          0%, 100% { box-shadow: 0 0 0 0 rgba(255,184,0,0.4); }
-          50%      { box-shadow: 0 0 0 6px rgba(255,184,0,0); }
-        }
-      `}</style>
-    </div>
-  )
-}
-
-function Stat({
-  label,
-  value,
-  tone,
-  sub,
-}: {
-  label: string
-  value: number | string
-  tone: 'white' | 'yellow' | 'emerald' | 'amber'
-  sub?: string
-}) {
-  const toneCls =
-    tone === 'yellow' ? 'text-[var(--color-yellow)]'
-    : tone === 'emerald' ? 'text-emerald-300'
-    : tone === 'amber' ? 'text-amber-300'
-    : 'text-white'
-  return (
-    <div className="rounded-xl bg-white/[0.03] border border-white/5 px-3 py-2.5">
-      <div className={['text-xl font-semibold tabular-nums leading-none', toneCls].join(' ')}>
-        {value}
-      </div>
-      <div className="mt-1.5 font-mono text-[9px] uppercase tracking-widest text-white/40 leading-tight">
-        {label}
-      </div>
-      {sub && (
-        <div className="mt-0.5 font-mono text-[9px] text-emerald-300/80 leading-tight">{sub}</div>
-      )}
-    </div>
-  )
-}
-
-function DispatchCard({
-  entry,
-  index,
-  tick,
-}: {
-  entry: RosterEntry
-  index: number
-  tick: number
-}) {
-  const phase = dispatchPhaseFor(tick, index, entry.kind)
-  const isOff = entry.kind === 'off'
-  const isAvail = entry.kind === 'available'
-  const isTrucking = entry.kind === 'trucking'
-  const isTemp = entry.kind === 'temp'
-
-  const border =
-    phase === 'accepted'   ? 'border-emerald-400/40 bg-emerald-500/[0.06]'
-    : phase === 'notified' ? 'border-[var(--color-yellow)]/45 bg-[var(--color-yellow)]/[0.06]'
-    : isTrucking ? 'border-sky-400/30 bg-sky-500/[0.05]'
-    : isTemp     ? 'border-amber-400/30 bg-amber-500/[0.05]'
-    : isAvail    ? 'border-emerald-400/20 bg-emerald-500/[0.03]'
-    : isOff      ? 'border-white/8 bg-white/[0.015]'
-    : 'border-white/10 bg-white/[0.025]'
-
-  return (
-    <motion.div
-      animate={phase === 'sending' ? { scale: [1, 1.02, 1] } : { scale: 1 }}
-      transition={{ duration: 0.4 }}
-      className={['relative rounded-lg border p-2.5 transition-colors duration-300 overflow-hidden', border].join(' ')}
-    >
-      <AnimatePresence>
-        {phase === 'notified' && (
-          <motion.span
-            key="ping"
-            initial={{ opacity: 0.65, scale: 0.85 }}
-            animate={{ opacity: 0, scale: 1.5 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.9, ease: 'easeOut' }}
-            className="pointer-events-none absolute inset-0 rounded-lg border border-[var(--color-yellow)]/60"
-          />
-        )}
-      </AnimatePresence>
-
-      <div className="relative flex items-start justify-between gap-1.5">
-        <div className="min-w-0 flex-1">
-          <div className={['text-[12px] font-semibold leading-tight truncate flex items-center gap-1',
-            isOff ? 'text-white/40' : 'text-white/90'].join(' ')}>
-            {isTrucking && <Truck size={11} className="shrink-0 text-sky-300/80" />}
-            <span className="truncate">{entry.name}</span>
-          </div>
-          <div className="text-[10px] text-white/40 truncate mt-0.5">{entry.role}</div>
-
-          {entry.job && (
-            <div className="mt-1.5 flex items-center gap-1 rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5">
-              <Briefcase size={9} className="shrink-0 text-[var(--color-yellow)]/80" />
-              <span className="text-[10px] text-white/70 truncate">{entry.job.name}</span>
-            </div>
-          )}
-
-          {isAvail && (
-            <div className="mt-1.5 inline-flex items-center gap-1 text-[10px] text-emerald-300/85">
-              <UserPlus size={10} /><span>Available</span>
-            </div>
-          )}
-          {isOff && (
-            <div className="mt-1.5 inline-flex items-center gap-1 text-[10px] text-white/35">
-              <UserX size={10} /><span>{entry.offReason || 'Off'}</span>
-            </div>
-          )}
-        </div>
-
-        <div className="shrink-0">
-          <AnimatePresence mode="wait" initial={false}>
-            {phase === 'notified' && (
-              <motion.span key="sent"
-                initial={{ opacity: 0, y: -3 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                transition={{ duration: 0.25 }}
-                className="font-mono text-[8px] uppercase tracking-widest rounded-full px-1.5 py-0.5 border border-[var(--color-yellow)]/40 bg-[var(--color-yellow)]/10 text-[var(--color-yellow)] whitespace-nowrap">
-                Sent
-              </motion.span>
-            )}
-            {phase === 'accepted' && (
-              <motion.span key="ack"
-                initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
-                transition={{ duration: 0.25 }}
-                className="inline-flex items-center gap-0.5 font-mono text-[8px] uppercase tracking-widest rounded-full px-1.5 py-0.5 border border-emerald-400/40 bg-emerald-500/10 text-emerald-300 whitespace-nowrap">
-                <Check size={9} strokeWidth={3} />Ack
-              </motion.span>
-            )}
-            {isTrucking && phase === 'idle' && (
-              <motion.span key="ot" initial={false}
-                className="font-mono text-[8px] uppercase tracking-widest rounded-full px-1.5 py-0.5 border border-sky-400/30 text-sky-300/80 whitespace-nowrap">
-                3rd-party
-              </motion.span>
-            )}
-            {isTemp && phase === 'idle' && (
-              <motion.span key="tp" initial={false}
-                className="font-mono text-[8px] uppercase tracking-widest rounded-full px-1.5 py-0.5 border border-amber-400/30 text-amber-300/80 whitespace-nowrap">
-                Temp
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </div>
-      </div>
-    </motion.div>
-  )
-}
-
-/* ================================================================== */
-/* PANE 2 — CALENDAR                                                   */
-/* ================================================================== */
+/* Calendar */
 
 type ChipColor = 'green' | 'blue' | 'red' | 'orange' | 'black' | 'purple' | 'yellow'
 
@@ -746,7 +474,7 @@ function CalendarPane({ reduced, active }: { reduced: boolean; active: boolean }
             {/* Day-of-week header */}
             <div className="grid grid-cols-7 gap-1 mb-1 px-1">
               {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => (
-                <div key={d} className="font-mono text-[9px] uppercase tracking-widest text-white/35 text-center">
+                <div key={d} className="font-medium text-xs text-white/65 text-center">
                   {d}
                 </div>
               ))}
@@ -883,7 +611,7 @@ function CalendarPane({ reduced, active }: { reduced: boolean; active: boolean }
                   <ModalField label="Equipment"    value="110 ton" />
                 </div>
                 <div className="mt-2 pt-2 border-t border-white/8">
-                  <div className="font-mono text-[8px] uppercase tracking-widest text-white/40 mb-0.5">
+                  <div className="font-medium text-xs text-white/65 mb-0.5">
                     Description
                   </div>
                   <div className="text-[10px] text-white/85">Set well pipe</div>
@@ -955,7 +683,7 @@ function ModalField({
 }) {
   return (
     <div className="min-w-0">
-      <div className="font-mono text-[8px] uppercase tracking-widest text-white/40 leading-none mb-0.5">
+      <div className="font-medium text-xs text-white/65 leading-none mb-0.5">
         {label}
       </div>
       <div className={['text-[10px] truncate', muted ? 'text-white/45 italic' : 'text-white/85'].join(' ')}>
@@ -981,16 +709,16 @@ function WeekView() {
         <div key={col.date} className="flex flex-col gap-1.5 sm:min-w-0">
           {/* Column header — inline row on mobile, stacked & centered on desktop */}
           <div className="flex items-baseline gap-2 pb-1.5 border-b border-white/10 sm:block sm:text-center sm:border-0 sm:pb-0">
-            <span className="sm:hidden font-mono text-[10px] uppercase tracking-widest text-white/55">{col.day}</span>
+            <span className="sm:hidden font-medium text-xs text-white/55">{col.day}</span>
             <span className="sm:hidden text-base font-bold text-white leading-none">{col.date}</span>
-            <span className="sm:hidden font-mono text-[9px] text-white/40 ml-auto">
+            <span className="sm:hidden font-medium text-xs text-white/65 ml-auto">
               {col.cards.length > 0 ? `${col.cards.length} jobs` : 'No jobs'}
             </span>
 
             <div className="hidden sm:block">
-              <div className="font-mono text-[9px] uppercase tracking-widest text-white/40">{col.day}</div>
+              <div className="font-medium text-xs text-white/65">{col.day}</div>
               <div className="text-lg font-bold text-white leading-none mt-0.5">{col.date}</div>
-              <div className="font-mono text-[8px] text-white/35 mt-0.5">
+              <div className="font-medium text-xs text-white/65 mt-0.5">
                 {col.cards.length > 0 ? `${col.cards.length} jobs` : ''}
               </div>
             </div>
@@ -1026,7 +754,7 @@ function WeekView() {
                     <span>{card.time}</span>
                   </div>
                   {card.tag && (
-                    <div className="mt-1 inline-flex items-center font-mono text-[8px] sm:text-[7px] uppercase tracking-widest text-white/45">
+                    <div className="mt-1 inline-flex items-center font-medium text-xs  text-white/65">
                       {card.tag}
                     </div>
                   )}
@@ -1194,9 +922,8 @@ function OverviewPane({ reduced, active, initialSubTab }: { reduced: boolean; ac
           <div className="text-base font-semibold text-white tracking-tight">Command Center</div>
           <div className="text-[11px] text-white/45">Owner-grade analytics · jobs, fleet, maintenance, cash</div>
         </div>
-        <div className="hidden sm:flex items-center gap-1.5 text-[10px] text-white/45 font-mono">
+        <div className="hidden sm:flex items-center gap-1.5 text-xs text-white/65 font-medium">
           <span className="relative flex w-1.5 h-1.5">
-            <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-50 animate-ping" />
             <span className="relative inline-flex w-1.5 h-1.5 rounded-full bg-emerald-400" />
           </span>
           <span>Live data</span>
@@ -1213,7 +940,7 @@ function OverviewPane({ reduced, active, initialSubTab }: { reduced: boolean; ac
               <div className="absolute top-0 left-0 right-0 h-px bg-emerald-400/50" />
               <div className="flex items-center gap-1.5 mb-1.5">
                 <Icon size={11} className="text-emerald-300/70" />
-                <span className="font-mono text-[9px] uppercase tracking-widest text-white/40">{k.label}</span>
+                <span className="font-medium text-xs text-white/65">{k.label}</span>
               </div>
               <div className={[
                 'text-xl sm:text-2xl font-semibold tabular-nums leading-none',
@@ -1221,7 +948,7 @@ function OverviewPane({ reduced, active, initialSubTab }: { reduced: boolean; ac
               ].join(' ')}>
                 {displayValue}
               </div>
-              <div className="mt-1 inline-flex items-center gap-1 font-mono text-[9px] text-emerald-300/80 leading-none">
+              <div className="mt-1 inline-flex items-center gap-1 font-medium text-xs text-emerald-300/80 leading-none">
                 <span>▲</span><span>{k.trend}</span>
               </div>
             </div>
@@ -1274,7 +1001,7 @@ function OverviewPane({ reduced, active, initialSubTab }: { reduced: boolean; ac
                 const heightPct = (b.value / max) * 100
                 return (
                   <div key={b.label} className="flex-1 flex flex-col items-center justify-end gap-1.5 min-w-0">
-                    <span className="font-mono text-[9px] text-white/55 tabular-nums">
+                    <span className="font-medium text-xs text-white/55 tabular-nums">
                       {b.value}{b.suffix ?? ''}
                     </span>
                     <motion.div
@@ -1284,7 +1011,7 @@ function OverviewPane({ reduced, active, initialSubTab }: { reduced: boolean; ac
                       className={['w-full rounded-t-sm bg-gradient-to-t', chartFill].join(' ')}
                       style={{ minHeight: '2px' }}
                     />
-                    <div className="font-mono text-[8px] text-white/40 truncate w-full text-center">{b.label}</div>
+                    <div className="font-medium text-xs text-white/65 truncate w-full text-center">{b.label}</div>
                   </div>
                 )
               })}
@@ -1317,7 +1044,7 @@ function OverviewPane({ reduced, active, initialSubTab }: { reduced: boolean; ac
                       <div className="text-[11px] font-semibold text-white truncate">{it.id}</div>
                       <div className="text-[9px] text-white/45 truncate">{it.desc}</div>
                     </div>
-                    <span className={['shrink-0 font-mono text-[8px] uppercase tracking-widest rounded-full border px-1.5 py-0.5', badgeBorder].join(' ')}>
+                    <span className={['shrink-0 font-medium text-xs rounded-full border px-1.5 py-0.5', badgeBorder].join(' ')}>
                       {it.badge}
                     </span>
                   </motion.div>
@@ -1395,9 +1122,6 @@ function AiPane({ reduced, active }: { reduced: boolean; active: boolean }) {
             <div className="text-[11px] text-white/45">Reads your data. Answers in plain language.</div>
           </div>
         </div>
-        <span className="hidden sm:inline-flex font-mono text-[9px] uppercase tracking-widest rounded-full border border-white/10 text-white/45 px-2 py-0.5">
-          Optional
-        </span>
       </div>
 
       <div className="space-y-2.5">
@@ -1442,7 +1166,7 @@ function AiPane({ reduced, active }: { reduced: boolean; active: boolean }) {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.3 }}
-                  className="mt-2 flex items-center gap-2 text-[10px] text-white/45 font-mono"
+                  className="mt-2 flex items-center gap-2 text-xs text-white/65 font-medium"
                 >
                   <span className="inline-flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
@@ -1464,7 +1188,7 @@ function AiPane({ reduced, active }: { reduced: boolean; active: boolean }) {
               transition={{ duration: 0.3 }}
               className="pt-1"
             >
-              <div className="font-mono text-[9px] uppercase tracking-widest text-white/40 mb-1.5">
+              <div className="font-medium text-xs text-white/65 mb-1.5">
                 Try next
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -1551,7 +1275,7 @@ function AiPane({ reduced, active }: { reduced: boolean; active: boolean }) {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 0.3 }}
-                    className="mt-2 flex items-center gap-2 text-[10px] text-white/45 font-mono"
+                    className="mt-2 flex items-center gap-2 text-xs text-white/65 font-medium"
                   >
                     <span className="inline-flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />

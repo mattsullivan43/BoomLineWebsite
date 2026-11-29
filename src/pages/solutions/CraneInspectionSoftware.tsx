@@ -1,26 +1,23 @@
 import SolutionPage, { type SolutionContent } from '../../components/SolutionPage'
 
-// Targets "crane inspection software" (+ crane inspection app). Daily
-// Inspections carries the `beta` tag on Home — keep it here. No OSHA
-// references (site rule).
+// Targets "crane inspection software" (+ crane inspection app). No OSHA references.
 const content: SolutionContent = {
-  eyebrow: 'Crane inspection software',
+
   h1: 'Crane inspection software for',
   h1Accent: 'The Field.',
   intro: [
     'Boomline is crane inspection software for daily and monthly inspections — filed in the field, converted to a PDF document, and kept on each crane’s record.',
-    'Inspections sit next to maintenance and work orders, so you see inspection gaps before they turn into downtime. Daily Inspections is in beta and rolling out now.',
+    'Inspections sit next to maintenance and work orders, so you see inspection gaps before they turn into downtime.',
   ],
   showcase: { pane: 'overview', subTab: 'maintenance' },
   features: {
-    eyebrow: 'Inspections',
+
     heading: 'Inspections tracked where the work happens.',
     intro: 'Crews file inspections from the field. The office and owners see the result on the crane’s record.',
     items: [
       {
         title: 'Daily and monthly inspections',
         body: 'Daily and monthly inspections tracked in the field and converted to a PDF document.',
-        tag: 'beta',
       },
       {
         title: 'Filed by the crew',
@@ -53,7 +50,7 @@ const content: SolutionContent = {
     ],
   },
   steps: {
-    eyebrow: 'How it works',
+
     heading: 'How crane inspections work in Boomline.',
     items: [
       {
@@ -75,7 +72,7 @@ const content: SolutionContent = {
     ],
   },
   comparison: {
-    eyebrow: 'Why switch',
+
     heading: 'Paper inspections get lost before anyone reads them.',
     intro: [
       'A paper inspection sheet has to make it from the crane back to the office, then into a file, before anyone can act on it. By the time someone notices a missed inspection, the crane may already be out on a job.',
@@ -110,7 +107,7 @@ const content: SolutionContent = {
     ],
   },
   related: {
-    eyebrow: 'Beyond inspections',
+
     heading: 'Connected to the rest of your operation.',
     items: [
       {
@@ -127,7 +124,7 @@ const content: SolutionContent = {
         title: 'Field tickets',
         body: 'Live digital job tickets with signatures, linked to the job for billing.',
         to: '/crane-field-ticket-software',
-        tag: 'beta',
+
       },
       {
         title: 'Crane maintenance',
@@ -143,7 +140,7 @@ const content: SolutionContent = {
     },
     {
       q: 'Does Boomline handle daily and monthly crane inspections?',
-      a: 'Yes. Daily and monthly inspections are tracked in the field and converted to a PDF document. Daily Inspections is in beta.',
+      a: 'Yes. Daily and monthly inspections are tracked in the field and converted to a PDF document.',
     },
     {
       q: 'Where are completed inspections stored?',

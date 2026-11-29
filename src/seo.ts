@@ -43,10 +43,6 @@ export const pages: PageMeta[] = [
         '@type': 'Organization',
         name: 'Boomline',
         url: 'https://boomline.co',
-        founder: [
-          { '@type': 'Person', name: 'Matt Sullivan', jobTitle: 'Co-founder, Technology' },
-          { '@type': 'Person', name: "Jason O'Donnell", jobTitle: 'Co-founder, Crane Operations' },
-        ],
       },
     },
   },

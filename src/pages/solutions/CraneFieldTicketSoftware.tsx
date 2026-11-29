@@ -1,10 +1,9 @@
 import SolutionPage, { type SolutionContent } from '../../components/SolutionPage'
 
 // Targets "crane field ticket software" (+ digital field tickets, crane job
-// ticket app, electronic job tickets). Field Tickets, Billing and Invoicing
-// carry the site's `beta` tag — keep it on every mention.
+// ticket app, electronic job tickets).
 const content: SolutionContent = {
-  eyebrow: 'Crane field ticket software',
+
   h1: 'Digital field tickets for',
   h1Accent: 'Crane Jobs.',
   intro: [
@@ -13,42 +12,40 @@ const content: SolutionContent = {
   ],
   showcase: true,
   features: {
-    eyebrow: 'Field tickets',
+
     heading: 'Every crane job ticket, captured in the field.',
     intro: 'Field tickets are built into the job, so the work your crew did and the invoice you send come from the same record.',
     items: [
       {
         title: 'Live digital job tickets',
         body: 'Tickets live on the job record — not on paper in a truck. The office sees them as soon as they’re filled out.',
-        tag: 'beta',
+
       },
       {
         title: 'First and second signatures',
         body: 'Capture the first and second signatures in the field, right on the ticket.',
-        tag: 'beta',
+
       },
       {
         title: 'Linked to the job for billing',
         body: 'Every ticket is tied to its job, so billing works from what actually happened on site.',
-        tag: 'beta',
+
       },
       {
         title: 'Exportable customer copy',
         body: 'Give the customer a clean copy of the ticket instead of a smudged carbon.',
-        tag: 'beta',
+
       },
       {
         title: 'Invoices from job data',
         body: 'Generate invoices from the job. Hourly, daily, or project-based. Email to the customer and track sent / paid.',
-        tag: 'beta',
       },
       {
         title: 'Standby, overtime, travel',
         body: 'Billing handles standby, overtime, travel, and mileage — all built in.',
-        tag: 'beta',
       },
       {
-        title: 'TimeSheets by job',
+        title: 'Timesheets by job',
         body: 'Weekly grid by employee. Standard time and overtime by job. Export to PDF.',
       },
       {
@@ -58,7 +55,7 @@ const content: SolutionContent = {
     ],
   },
   steps: {
-    eyebrow: 'How it works',
+
     heading: 'From the job site to the invoice.',
     items: [
       {
@@ -80,7 +77,7 @@ const content: SolutionContent = {
     ],
   },
   comparison: {
-    eyebrow: 'Why switch',
+
     heading: 'Paper field tickets cost crane companies money.',
     intro: [
       'A paper ticket has to survive the truck, the weather, and the drive back to the yard before anyone can bill from it. Every lost or unreadable ticket is a job that’s late to invoice — or never billed at all.',
@@ -115,7 +112,7 @@ const content: SolutionContent = {
     ],
   },
   related: {
-    eyebrow: 'Beyond field tickets',
+
     heading: 'Connected to the rest of your operation.',
     items: [
       {
@@ -127,13 +124,11 @@ const content: SolutionContent = {
         title: 'Billing & invoicing',
         body: 'Hourly, daily, or project-based billing. Invoices generated from job data.',
         to: '/features',
-        tag: 'beta',
       },
       {
         title: 'Crane inspections',
         body: 'Daily and monthly inspections, tracked in the field and converted to a PDF document.',
         to: '/crane-inspection-software',
-        tag: 'beta',
       },
       {
         title: 'Operator certifications',
@@ -153,7 +148,7 @@ const content: SolutionContent = {
     },
     {
       q: 'How do field tickets connect to invoicing?',
-      a: 'Every ticket is linked to its job, and invoices are generated from job data — hourly, daily, or project-based, with standby, overtime, travel, and mileage built in. Billing and Invoicing are in beta.',
+      a: 'Every ticket is linked to its job, and invoices are generated from job data — hourly, daily, or project-based, with standby, overtime, travel, and mileage built in.',
     },
     {
       q: 'Can the customer get a copy of the ticket?',

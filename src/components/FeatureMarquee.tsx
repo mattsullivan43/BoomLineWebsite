@@ -24,7 +24,7 @@ import {
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
-type Feature = { label: string; Icon: LucideIcon; tag?: string }
+type Feature = { label: string; Icon: LucideIcon }
 
 const features: Feature[] = [
   { label: 'Jobs', Icon: Briefcase },
@@ -32,11 +32,11 @@ const features: Feature[] = [
   { label: 'Unscheduled Jobs', Icon: Lightbulb },
   { label: 'Operations', Icon: Activity },
   { label: 'Quotes', Icon: Calculator },
-  { label: 'Billing', Icon: Receipt, tag: 'beta' },
-  { label: 'QuickBooks Sync', Icon: RefreshCw, tag: 'beta' },
-  { label: 'Field Tickets', Icon: FileSignature, tag: 'beta' },
-  { label: 'Voice AI', Icon: Mic, tag: 'optional' },
-  { label: 'TimeSheets', Icon: Clock },
+  { label: 'Billing', Icon: Receipt },
+  { label: 'QuickBooks Sync', Icon: RefreshCw },
+  { label: 'Field Tickets', Icon: FileSignature },
+  { label: 'Voice AI', Icon: Mic },
+  { label: 'Timesheets', Icon: Clock },
   { label: 'Time Off', Icon: CalendarOff },
   { label: 'Maintenance', Icon: Wrench },
   { label: 'Work Orders', Icon: ClipboardList },
@@ -88,18 +88,6 @@ export default function FeatureMarquee({
               <span className="text-sm sm:text-[15px] font-medium text-white/80 whitespace-nowrap tracking-tight">
                 {f.label}
               </span>
-              {f.tag && (
-                <span
-                  className={[
-                    'ml-1 font-mono text-[9px] uppercase tracking-widest rounded-full border px-2 py-0.5',
-                    f.tag === 'beta'
-                      ? 'text-[var(--color-yellow)] border-[var(--color-yellow)]/30 bg-[var(--color-yellow)]/[0.06]'
-                      : 'text-white/35 border-white/10',
-                  ].join(' ')}
-                >
-                  {f.tag}
-                </span>
-              )}
               <span aria-hidden className="ml-5 sm:ml-8 w-1 h-1 rounded-full bg-white/15" />
             </div>
           )

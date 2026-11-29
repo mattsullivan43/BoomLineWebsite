@@ -3,7 +3,7 @@ import SolutionPage, { type SolutionContent } from '../../components/SolutionPag
 // Targets "crane operator certification tracking" (+ crane operator
 // certification software). No OSHA references (site rule).
 const content: SolutionContent = {
-  eyebrow: 'Crane operator certification tracking',
+
   h1: 'Crane operator certification tracking that',
   h1Accent: 'Never Lapses.',
   intro: [
@@ -12,7 +12,7 @@ const content: SolutionContent = {
   ],
   showcase: { pane: 'overview', subTab: 'maintenance' },
   features: {
-    eyebrow: 'Certification tracking',
+
     heading: 'Every card, every record, every expiration date.',
     intro: 'Certifications live with the employee, so the office, the dispatcher, and the owner all see the same status.',
     items: [
@@ -51,7 +51,7 @@ const content: SolutionContent = {
     ],
   },
   steps: {
-    eyebrow: 'How it works',
+
     heading: 'How certification tracking works in Boomline.',
     items: [
       {
@@ -73,7 +73,7 @@ const content: SolutionContent = {
     ],
   },
   comparison: {
-    eyebrow: 'Why switch',
+
     heading: 'Spreadsheets don’t warn you before a card expires.',
     intro: [
       'Most crane companies track operator certifications in a spreadsheet, a binder, or someone’s memory. That works until a card lapses and nobody notices until a customer — or an operator on site — asks for it.',
@@ -108,7 +108,7 @@ const content: SolutionContent = {
     ],
   },
   related: {
-    eyebrow: 'Beyond certifications',
+
     heading: 'Connected to the rest of your operation.',
     items: [
       {
@@ -120,13 +120,12 @@ const content: SolutionContent = {
         title: 'Crane inspections',
         body: 'Daily and monthly inspections, tracked in the field and converted to a PDF document.',
         to: '/crane-inspection-software',
-        tag: 'beta',
       },
       {
         title: 'Field tickets',
         body: 'Live digital job tickets with signatures, linked to the job for billing.',
         to: '/crane-field-ticket-software',
-        tag: 'beta',
+
       },
       {
         title: 'Crane maintenance',

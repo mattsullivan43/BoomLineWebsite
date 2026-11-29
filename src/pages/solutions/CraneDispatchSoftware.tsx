@@ -4,7 +4,7 @@ import SolutionPage, { type SolutionContent } from '../../components/SolutionPag
 // dispatch board). Dispatch is a board, not drag-and-drop; one dispatch
 // reaches employees AND outside trucking — keep copy to those facts.
 const content: SolutionContent = {
-  eyebrow: 'Crane dispatch software',
+
   h1: 'Crane dispatch software built for',
   h1Accent: 'Crane Companies.',
   intro: [
@@ -13,7 +13,7 @@ const content: SolutionContent = {
   ],
   showcase: true,
   features: {
-    eyebrow: 'The dispatch board',
+
     heading: 'Everything crane dispatch needs, on one board.',
     intro: 'The board, the calendar, and the dispatch — in one place, built around how a crane company actually schedules work.',
     items: [
@@ -52,7 +52,7 @@ const content: SolutionContent = {
     ],
   },
   steps: {
-    eyebrow: 'How it works',
+
     heading: 'How crane dispatch and scheduling works in Boomline.',
     items: [
       {
@@ -74,7 +74,7 @@ const content: SolutionContent = {
     ],
   },
   comparison: {
-    eyebrow: 'Why switch',
+
     heading: 'Whiteboards and generic software weren’t built for crane dispatch.',
     intro: [
       'Most crane companies dispatch from a whiteboard, a spreadsheet, and a lot of phone calls — or from field-service software built for plumbers and HVAC crews.',
@@ -115,7 +115,7 @@ const content: SolutionContent = {
     ],
   },
   related: {
-    eyebrow: 'Beyond dispatch',
+
     heading: 'Connected to the rest of your operation.',
     items: [
       {
@@ -132,13 +132,12 @@ const content: SolutionContent = {
         title: 'Field tickets',
         body: 'Live digital job tickets with signatures, linked to the job for billing.',
         to: '/crane-field-ticket-software',
-        tag: 'beta',
+
       },
       {
         title: 'Crane inspections',
         body: 'Daily and monthly inspections, tracked in the field and converted to a PDF document.',
         to: '/crane-inspection-software',
-        tag: 'beta',
       },
     ],
   },

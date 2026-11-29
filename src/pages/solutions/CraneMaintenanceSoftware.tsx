@@ -4,16 +4,16 @@ import SolutionPage, { type SolutionContent } from '../../components/SolutionPag
 // order software). Copy sticks to what Features already claims for Equipment &
 // Maintenance. No OSHA references (site rule).
 const content: SolutionContent = {
-  eyebrow: 'Crane maintenance software',
+
   h1: 'Crane maintenance software that',
   h1Accent: 'Prevents Downtime.',
   intro: [
     'Boomline is crane maintenance software that tracks service intervals by hours, miles, or calendar days — and shows what’s overdue, what’s due soon, and what’s on track for every crane.',
     'Work orders, inspections, and the maintenance log all live on the crane’s record. Built with trusted field experts, for crane companies.',
   ],
-  showcase: { pane: 'overview', subTab: 'maintenance' },
+  showcase: { pane: 'workorders' },
   features: {
-    eyebrow: 'Maintenance',
+
     heading: 'Every crane, every interval, every work order.',
     intro: 'The shop, the office, and the owner see the same maintenance status — before a crane rolls out to a job.',
     items: [
@@ -40,7 +40,6 @@ const content: SolutionContent = {
       {
         title: 'Inspections on the record',
         body: 'Daily and monthly inspections tracked in the field and converted to a PDF document.',
-        tag: 'beta',
       },
       {
         title: 'Alerts',
@@ -53,7 +52,7 @@ const content: SolutionContent = {
     ],
   },
   steps: {
-    eyebrow: 'How it works',
+
     heading: 'How crane maintenance works in Boomline.',
     items: [
       {
@@ -75,7 +74,7 @@ const content: SolutionContent = {
     ],
   },
   comparison: {
-    eyebrow: 'Why switch',
+
     heading: 'A whiteboard in the shop doesn’t warn you before a crane is overdue.',
     intro: [
       'Most crane companies track maintenance on a shop whiteboard, a spreadsheet, or in a mechanic’s head. That works until a crane goes out overdue — or breaks down on a job.',
@@ -110,14 +109,13 @@ const content: SolutionContent = {
     ],
   },
   related: {
-    eyebrow: 'Beyond maintenance',
+
     heading: 'Connected to the rest of your operation.',
     items: [
       {
         title: 'Crane inspections',
         body: 'Daily and monthly inspections, tracked in the field and converted to a PDF document.',
         to: '/crane-inspection-software',
-        tag: 'beta',
       },
       {
         title: 'Crane dispatch',
@@ -133,7 +131,7 @@ const content: SolutionContent = {
         title: 'Field tickets',
         body: 'Live digital job tickets with signatures, linked to the job for billing.',
         to: '/crane-field-ticket-software',
-        tag: 'beta',
+
       },
     ],
   },
