@@ -7,12 +7,11 @@ const WEB3FORMS_ACCESS_KEY = '97f818eb-e4a2-42b7-ac4b-9b24d2d4588f'
 const ENDPOINT = 'https://api.web3forms.com/submit'
 // Boomline CRM: each request becomes a Lead card in our Sales pipeline. The
 // extra answers (role, location, cranes, employees, software) go in the card's Notes.
-// The key is a public identifier that can only create leads. Requests are
-// blocked by CORS until the API allows https://boomline.co on /api/widget/lead;
-// until then they wait in the retry queue below.
+// Keep prior destinations for retries of requests queued before the staging switch.
+const PREVIOUS_CRM_URL = 'https://api.boomline.app/api/widget/lead'
 const LEGACY_INTAKE_URL = 'https://0jfeh75ble.execute-api.us-east-1.amazonaws.com/intake'
-const CRM_LEAD_URL = 'https://api.boomline.app/api/widget/lead'
-const CRM_WIDGET_KEY = 'pk_0b5f3010a4a022614ebffcaf58fac039'
+const CRM_LEAD_URL = 'https://api-staging.boomline.app/api/widget/lead'
+const CRM_WIDGET_KEY = 'pk_95ea9823caa8bc773497f0d5cf3c7381'
 const PENDING_KEY = 'boomline_pending_demo_requests'
 
 // Older entries without a URL belonged to the retired sales app.
@@ -62,7 +61,7 @@ async function retryPending() {
   const stillPending: Pending[] = []
   for (const p of pending) {
     const destination = p.url ?? LEGACY_INTAKE_URL
-    if (destination !== CRM_LEAD_URL && destination !== LEGACY_INTAKE_URL) continue
+    if (![CRM_LEAD_URL, PREVIOUS_CRM_URL, LEGACY_INTAKE_URL].includes(destination)) continue
     if (!(await postJson(destination, p.body))) stillPending.push(p)
   }
   writePending(stillPending)
