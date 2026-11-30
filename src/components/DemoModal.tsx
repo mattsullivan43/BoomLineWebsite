@@ -461,7 +461,7 @@ function SuccessState({ onClose }: { onClose: () => void }) {
       </div>
       <h3 id="demo-modal-title" className="text-2xl font-bold text-white mb-2">Request sent</h3>
       <p className="text-sm text-white/55 max-w-xs mx-auto">
-        Thanks for reaching out. Jack Spence will call within one business day
+        Thanks for reaching out. Our team will call within one business day
         to learn about your workflow and schedule your demo.
       </p>
       <button

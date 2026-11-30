@@ -908,7 +908,7 @@ function OverviewPane({ reduced, active, initialSubTab }: { reduced: boolean; ac
   const progress = reduced ? 1 : Math.min(realTick / 1400, 1)
 
   const content = SUB_TAB_CONTENT[subTab]
-  const max = Math.max(...content.bars.map((b) => b.value))
+  const max = subTab === 'operations' ? 100 : Math.max(...content.bars.map((b) => b.value))
   const chartFill =
     content.chartTone === 'emerald' ? 'from-emerald-500/80 to-emerald-400'
     : content.chartTone === 'sky'   ? 'from-sky-500/80 to-sky-400'
@@ -996,21 +996,23 @@ function OverviewPane({ reduced, active, initialSubTab }: { reduced: boolean; ac
           <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
             <div className="text-xs font-semibold text-white mb-0.5">{content.chartTitle}</div>
             <div className="text-[10px] text-white/45 mb-3">{content.chartSub}</div>
-            <div className="flex items-end gap-2 h-28">
+            <div className="flex gap-2 pt-5">
               {content.bars.map((b, i) => {
                 const heightPct = (b.value / max) * 100
                 return (
-                  <div key={b.label} className="flex-1 flex flex-col items-center justify-end gap-1.5 min-w-0">
-                    <span className="font-medium text-xs text-white/55 tabular-nums">
-                      {b.value}{b.suffix ?? ''}
-                    </span>
-                    <motion.div
-                      initial={{ height: 0 }}
-                      animate={{ height: `${heightPct}%` }}
-                      transition={{ duration: 0.55, delay: i * 0.08, ease: [0.19, 1, 0.22, 1] }}
-                      className={['w-full rounded-t-sm bg-gradient-to-t', chartFill].join(' ')}
-                      style={{ minHeight: '2px' }}
-                    />
+                  <div key={b.label} className="flex-1 flex flex-col items-center gap-1.5 min-w-0">
+                    <div className="relative h-24 sm:h-32 w-full">
+                      <motion.div
+                        initial={reduced ? false : { height: 0 }}
+                        animate={{ height: `${heightPct}%` }}
+                        transition={{ duration: reduced ? 0 : 0.55, delay: reduced ? 0 : i * 0.08, ease: [0.19, 1, 0.22, 1] }}
+                        className={['absolute inset-x-0 bottom-0 rounded-t-sm bg-gradient-to-t', chartFill].join(' ')}
+                      >
+                        <span className="absolute inset-x-0 bottom-full mb-1 text-center font-medium text-xs text-white/55 tabular-nums">
+                          {b.value}{b.suffix ?? ''}
+                        </span>
+                      </motion.div>
+                    </div>
                     <div className="font-medium text-xs text-white/65 truncate w-full text-center">{b.label}</div>
                   </div>
                 )
