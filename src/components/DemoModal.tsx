@@ -347,7 +347,7 @@ export default function DemoModal({
                       />
                       <Field
                         label="Number of cranes"
-                        type="number"
+                        wholeNumber
                         value={form.craneCount}
                         onChange={(v) => update('craneCount', v)}
                         required
@@ -355,7 +355,7 @@ export default function DemoModal({
                       />
                       <Field
                         label="Number of employees"
-                        type="number"
+                        wholeNumber
                         value={form.employeeCount}
                         onChange={(v) => update('employeeCount', v)}
                         required
@@ -416,6 +416,7 @@ function Field({
   value,
   onChange,
   type = 'text',
+  wholeNumber,
   required,
   autoComplete,
   placeholder,
@@ -426,6 +427,7 @@ function Field({
   value: string
   onChange: (v: string) => void
   type?: string
+  wholeNumber?: boolean
   required?: boolean
   autoComplete?: string
   placeholder?: string
@@ -439,8 +441,9 @@ function Field({
       </span>
       <input
         type={type}
-        min={type === 'number' ? 0 : undefined}
-        step={type === 'number' ? 1 : undefined}
+        inputMode={wholeNumber ? 'numeric' : undefined}
+        pattern={wholeNumber ? '[0-9]+' : undefined}
+        title={wholeNumber ? 'Enter a whole number using digits only.' : undefined}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         required={required}
