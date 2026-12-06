@@ -35,7 +35,14 @@ jobs:
       # Also prerenders every route, writes 404.html and sitemap.xml
       # (see scripts/prerender.mjs).
       - name: Build
-        run: npm run build
+        env:
+          VITE_TURNSTILE_SITEKEY: ${{ vars.VITE_TURNSTILE_SITEKEY }}
+          VITE_LEAD_RELAY_URL: ${{ vars.VITE_LEAD_RELAY_URL }}
+        run: |
+          test -n "$VITE_TURNSTILE_SITEKEY"
+          [[ "$VITE_LEAD_RELAY_URL" =~ ^https://[a-z0-9]+\.execute-api\.us-east-1\.amazonaws\.com/api/boomline-lead$ ]]
+          node --test server/lead.test.mjs
+          npm run build
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

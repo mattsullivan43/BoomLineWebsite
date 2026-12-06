@@ -7,64 +7,41 @@ const WEB3FORMS_ACCESS_KEY = '97f818eb-e4a2-42b7-ac4b-9b24d2d4588f'
 const ENDPOINT = 'https://api.web3forms.com/submit'
 // Boomline CRM: each request becomes a Lead card in our Sales pipeline. The
 // extra answers (role, location, cranes, employees, software) go in the card's Notes.
-// Keep prior destinations for retries of requests queued before the staging switch.
-const PREVIOUS_CRM_URL = 'https://api.boomline.app/api/widget/lead'
-const LEGACY_INTAKE_URL = 'https://0jfeh75ble.execute-api.us-east-1.amazonaws.com/intake'
-const CRM_LEAD_URL = 'https://api-staging.boomline.app/api/widget/lead'
-const CRM_WIDGET_KEY = 'pk_291f9be7324e9c470696f9030568df8f'
-const PENDING_KEY = 'boomline_pending_demo_requests'
-
-// Older entries without a URL belonged to the retired sales app.
-type Pending = { url?: string; body: Record<string, string>; at: number }
-
-function readPending(): Pending[] {
-  try {
-    const items = JSON.parse(localStorage.getItem(PENDING_KEY) || '[]') as Pending[]
-    // Keep at most a week of unsent requests
-    return items.filter((p) => Date.now() - p.at < 7 * 86_400_000).slice(-10)
-  } catch {
-    return []
-  }
+type Challenge = {
+  render: (el: HTMLElement, options: Record<string, unknown>) => string
+  remove: (id: string) => void
 }
-
-function writePending(items: Pending[]) {
-  try {
-    if (items.length) localStorage.setItem(PENDING_KEY, JSON.stringify(items))
-    else localStorage.removeItem(PENDING_KEY)
-  } catch {
-    // Storage unavailable: Web3Forms still delivered the request by email
-  }
-}
-
-/** True when delivered, or rejected as invalid (no point retrying). False means retry later. */
-async function postJson(url: string, body: Record<string, string>): Promise<boolean> {
-  try {
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-      keepalive: true,
-    })
-    return res.ok || (res.status >= 400 && res.status < 500 && res.status !== 429)
-  } catch {
-    return false
-  }
-}
-
-async function sendWithRetry(url: string, body: Record<string, string>) {
-  if (!(await postJson(url, body))) writePending([...readPending(), { url, body, at: Date.now() }])
-}
-
-async function retryPending() {
-  const pending = readPending()
-  if (!pending.length) return
-  const stillPending: Pending[] = []
-  for (const p of pending) {
-    const destination = p.url ?? LEGACY_INTAKE_URL
-    if (![CRM_LEAD_URL, PREVIOUS_CRM_URL, LEGACY_INTAKE_URL].includes(destination)) continue
-    if (!(await postJson(destination, p.body))) stillPending.push(p)
-  }
-  writePending(stillPending)
+function WebsiteCheck({ onProof }: { onProof: (value: string) => void }) {
+  const host = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const win = window as Window & { turnstile?: Challenge }
+    let id: string | undefined
+    const render = () => {
+      if (!host.current || !win.turnstile || !import.meta.env.VITE_TURNSTILE_SITEKEY) return
+      id = win.turnstile.render(host.current, {
+        sitekey: import.meta.env.VITE_TURNSTILE_SITEKEY, action: 'lead', size: 'flexible',
+        callback: onProof, 'expired-callback': () => onProof(''), 'error-callback': () => onProof(''),
+      })
+    }
+    let script = document.querySelector<HTMLScriptElement>('#lead-check')
+    if (win.turnstile) render()
+    else {
+      if (!script) {
+        script = document.createElement('script')
+        script.id = 'lead-check'
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+        script.onerror = () => script?.remove()
+        document.head.append(script)
+      }
+      script.addEventListener('load', render)
+    }
+    return () => {
+      script?.removeEventListener('load', render)
+      if (id) win.turnstile?.remove(id)
+      onProof('')
+    }
+  }, [onProof])
+  return <div ref={host} />
 }
 
 type FormState = {
@@ -113,10 +90,8 @@ export default function DemoModal({
   // Honeypot: hidden from people, bots fill it in
   const [honeypot, setHoneypot] = useState('')
 
-  // Retry any request that couldn't reach the intake on an earlier visit
-  useEffect(() => {
-    retryPending()
-  }, [])
+  const [proof, setProof] = useState('')
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     if (!isOpen) {
@@ -162,8 +137,8 @@ export default function DemoModal({
 
     const fullName = `${form.firstName} ${form.lastName}`.trim()
 
-    void sendWithRetry(CRM_LEAD_URL, {
-      key: CRM_WIDGET_KEY,
+    const lead = {
+      proof,
       name: fullName,
       company: form.company,
       phone: form.phone,
@@ -177,7 +152,7 @@ export default function DemoModal({
         'Source: boomline.co demo form',
       ].join('\n'),
       website: honeypot,
-    })
+    }
 
     const payload = {
       access_key: WEB3FORMS_ACCESS_KEY,
@@ -196,20 +171,20 @@ export default function DemoModal({
     }
 
     try {
-      const res = await fetch(ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify(payload),
+      if (!proof) throw new Error('Website verification is required. Please retry or contact Boomline.')
+      const saved = await fetch(import.meta.env.VITE_LEAD_RELAY_URL || '/api/boomline-lead', {
+        redirect: 'error', credentials: 'omit',
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead),
       })
-      const data = await res.json().catch(() => null)
-      if (!res.ok || !data?.success) {
-        throw new Error(data?.message || 'Failed to submit. Try again.')
-      }
+      if (!saved.ok || (await saved.json()).success !== true) throw new Error('Could not confirm your request. Please contact Boomline.')
+      // Email is secondary. Never retry a saved CRM lead because email failed.
+      void fetch(ENDPOINT, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload), keepalive: true,
+      }).catch(() => {})
       setStatus('success')
     } catch (err) {
+      setAttempt(n => n + 1)
       setStatus('error')
       setErrorMsg(err instanceof Error ? err.message : 'Failed to submit.')
     }
@@ -373,6 +348,7 @@ export default function DemoModal({
                     </div>
                   </div>
 
+                  {step === 2 && <WebsiteCheck key={attempt} onProof={setProof} />}
                   {status === 'error' && (
                     <div className="text-sm text-rose-400 bg-rose-400/10 border border-rose-400/20 rounded-lg px-3 py-2">
                       {errorMsg}
