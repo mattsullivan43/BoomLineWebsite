@@ -11,7 +11,7 @@ const ENDPOINT = 'https://api.web3forms.com/submit'
 const PREVIOUS_CRM_URL = 'https://api.boomline.app/api/widget/lead'
 const LEGACY_INTAKE_URL = 'https://0jfeh75ble.execute-api.us-east-1.amazonaws.com/intake'
 const CRM_LEAD_URL = 'https://api-staging.boomline.app/api/widget/lead'
-const CRM_WIDGET_KEY = 'pk_95ea9823caa8bc773497f0d5cf3c7381'
+const CRM_WIDGET_KEY = 'pk_291f9be7324e9c470696f9030568df8f'
 const PENDING_KEY = 'boomline_pending_demo_requests'
 
 // Older entries without a URL belonged to the retired sales app.
