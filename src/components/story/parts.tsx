@@ -1,9 +1,10 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   Bell,
+  ChevronLeft,
+  ChevronRight,
   CircleCheck,
   ClipboardCheck,
-  Clock,
   Construction,
   FileSignature,
   GripVertical,
@@ -15,7 +16,7 @@ import {
   X,
 } from 'lucide-react'
 import { useEffect, useState, type PointerEvent as ReactPointerEvent } from 'react'
-import { CREW, type Crew, type Job, type JobStatus } from './storyData'
+import { CREW, type Crew, type CrewRole, type Job, type JobStatus } from './storyData'
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ')
 
@@ -122,121 +123,223 @@ export function Avatar({ crew, size = 26, fresh }: { crew: Crew; size?: number; 
   )
 }
 
-export type CardState = {
-  crew: string[]
-  fresh: string[]
+export type RowSlot = { role: CrewRole; crew: string | null; fresh: boolean }
+
+export type RowState = {
+  slots: RowSlot[]
   sent: boolean
-  showStatus: boolean
+  field: boolean
   selected: boolean
   dropTarget: boolean
   armed: boolean
 }
 
-export function CardFace({ job, compact, s }: { job: Job; compact: boolean; s: CardState }) {
+function TimeBox({ job, compact }: { job: Job; compact: boolean }) {
   return (
-    <div
+    <span className={cx('grid shrink-0 place-items-center rounded-xl bg-black/35 font-mono leading-none text-white', compact ? 'h-10 w-11' : 'h-14 w-14')}>
+      <span className="text-center">
+        <span className={cx('block font-bold', compact ? 'text-[13px]' : 'text-[16px]')}>{job.time}</span>
+        <span className="mt-1 block text-[9px] text-white/50">{job.ampm}</span>
+      </span>
+    </span>
+  )
+}
+
+function SlotBox({
+  label,
+  value,
+  open,
+  fresh,
+  compact,
+  openFor,
+  grow,
+}: {
+  label: string
+  value: string
+  open?: boolean
+  fresh?: boolean
+  compact: boolean
+  openFor?: string
+  grow?: boolean
+}) {
+  return (
+    <span
+      data-open-slot={openFor}
       className={cx(
-        'flex h-full w-full flex-col rounded-2xl border bg-[#1f2728] text-left transition-[border-color,box-shadow,transform] duration-200',
-        compact ? 'p-3' : 'p-4',
-        s.dropTarget
-          ? 'border-[var(--color-yellow)] shadow-[0_0_0_4px_rgba(255,184,0,.18)]'
-          : s.selected
-            ? 'border-[var(--color-yellow)]/80 shadow-[0_20px_50px_-20px_rgba(255,184,0,.45)]'
-            : s.armed
-              ? 'border-dashed border-[var(--color-yellow)]/60'
-              : 'border-white/10 shadow-[0_18px_40px_-18px_rgba(0,0,0,.8)] group-hover:border-white/25',
+        'flex min-w-0 flex-col justify-center rounded-xl border',
+        compact ? 'h-[42px] px-2' : 'h-[58px] px-3',
+        grow ? 'flex-[1.35]' : 'flex-1',
+        open ? 'border-dashed border-[var(--color-yellow)]/75 bg-[var(--color-yellow)]/[.09]' : 'border-white/12 bg-[#121819]',
       )}
     >
-      <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1 text-[12px] font-bold tabular-nums text-[var(--color-yellow)]">
-          <Clock size={12} /> {job.time}
-        </span>
-        <AnimatePresence mode="popLayout" initial={false}>
-          {s.sent ? (
-            <motion.span key="s" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
-              className="inline-flex items-center gap-1 rounded-full bg-emerald-400/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
-              <CircleCheck size={11} /> Sent
-            </motion.span>
-          ) : null}
-        </AnimatePresence>
-      </div>
-      <p className={cx('mt-1.5 font-semibold leading-tight text-white', compact ? 'text-[13px]' : 'text-[15px]')}>{job.title}</p>
-      <p className="mt-1 flex items-center gap-1 text-[11px] text-white/50"><MapPin size={11} className="shrink-0" /><span className="truncate">{job.site}</span></p>
-      <p className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-md bg-white/[.06] px-2 py-1 text-[11px] font-medium text-white/80">
-        <Construction size={12} className="text-[var(--color-yellow)]" /> {job.crane}
-      </p>
+      <span className={cx('truncate text-[9px] font-bold uppercase tracking-wide', open ? 'text-[var(--color-yellow)]' : 'text-white/45')}>{label}</span>
+      <span className={cx('truncate font-semibold', compact ? 'text-[11px]' : 'text-[13px]', open ? 'text-white/85' : fresh ? 'text-[var(--color-yellow)]' : 'text-white')}>
+        {open ? '+ Assign' : value}
+      </span>
+    </span>
+  )
+}
 
-      <div className={cx('mt-auto', compact ? 'pt-2' : 'pt-3')}>
-        {s.crew.length ? (
-          <div className="flex flex-col gap-1.5">
-            {s.crew.slice(0, compact ? 2 : 3).map((id) => (
-              <motion.div key={id} layout initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} className="flex items-center gap-2">
-                <Avatar crew={CREW[id]} size={compact ? 20 : 24} fresh={s.fresh.includes(id)} />
-                {!compact && (
-                  <span className="min-w-0 text-[12px] leading-tight">
-                    <span className="block truncate text-white/90">{CREW[id].name}</span>
-                    <span className="block text-[10px] text-white/45">{CREW[id].role}</span>
-                  </span>
-                )}
-                {compact && <span className="truncate text-[11px] text-white/80">{CREW[id].name.split(' ')[0]} · {CREW[id].role}</span>}
-              </motion.div>
-            ))}
-            {compact && s.crew.length > 2 && <span className="text-[10px] text-white/45">+{s.crew.length - 2} more</span>}
+function RowStatus({ job, s, compact }: { job: Job; s: RowState; compact: boolean }) {
+  const open = s.slots.filter((x) => !x.crew).length
+  const pill = (cls: string, text: string, key: string) => (
+    <motion.span key={key} initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
+      className={cx('inline-flex w-fit items-center gap-1 rounded-full px-2 py-0.5 font-semibold', compact ? 'text-[9px]' : 'text-[10px]', cls)}>
+      {text}
+    </motion.span>
+  )
+  return (
+    <AnimatePresence mode="popLayout" initial={false}>
+      {s.sent && s.field ? (
+        <motion.span key="f" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }}><StatusChip status={job.status} compact /></motion.span>
+      ) : open ? (
+        pill('bg-[#ff4d4f]/15 text-[#ff7b7b]', `Not ready, ${open} open`, 'n' + open)
+      ) : s.sent ? (
+        pill('bg-emerald-400/15 text-emerald-300', 'Sent', 's')
+      ) : (
+        pill('bg-emerald-400/15 text-emerald-300', 'Ready', 'r')
+      )}
+    </AnimatePresence>
+  )
+}
+
+/** One job, laid out like a row on Daily Dispatch. */
+export function JobRow({ job, compact, s }: { job: Job; compact: boolean; s: RowState }) {
+  const firstOpen = s.slots.findIndex((x) => !x.crew)
+  const frame = cx(
+    'h-full w-full rounded-2xl border bg-[#182021] text-left transition-[border-color,box-shadow] duration-200',
+    s.dropTarget
+      ? 'border-[var(--color-yellow)] shadow-[0_0_0_4px_rgba(255,184,0,.18)]'
+      : s.selected
+        ? 'border-[var(--color-yellow)]/80 shadow-[0_20px_50px_-24px_rgba(255,184,0,.5)]'
+        : s.armed
+          ? 'border-dashed border-[var(--color-yellow)]/60'
+          : 'border-white/10 shadow-[0_18px_40px_-22px_rgba(0,0,0,.8)] group-hover:border-white/25',
+  )
+  const slots = s.slots.map((slot, i) => (
+    <SlotBox key={i} label={slot.role} value={slot.crew ? CREW[slot.crew].name : ''} open={!slot.crew} fresh={slot.fresh}
+      compact={compact} openFor={i === firstOpen ? job.id : undefined} />
+  ))
+  if (compact)
+    return (
+      <div className={cx(frame, 'flex flex-col gap-2 p-2.5')}>
+        <div className="flex items-start gap-2">
+          <TimeBox job={job} compact />
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[13px] font-semibold leading-tight text-white">{job.title}</p>
+            <p className="truncate text-[10px] text-white/50">{job.site}</p>
           </div>
-        ) : (
-          <p className="rounded-lg border border-dashed border-white/15 px-2 py-2 text-center text-[11px] text-white/40">Needs crew</p>
-        )}
-        <AnimatePresence>
-          {s.showStatus && (
-            <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-2">
-              <StatusChip status={job.status} compact={compact} />
-            </motion.div>
-          )}
-        </AnimatePresence>
+          <div className="shrink-0"><RowStatus job={job} s={s} compact /></div>
+        </div>
+        <div className="flex gap-1.5">
+          <SlotBox label="Crane" value={job.unit.split(' · ')[0]} compact grow />
+          {slots}
+        </div>
+      </div>
+    )
+  return (
+    <div className={cx(frame, 'flex items-center gap-3 px-3')}>
+      <TimeBox job={job} compact={false} />
+      <div className="w-[170px] min-w-0 shrink-0">
+        <p className="truncate text-[14px] font-semibold leading-tight text-white">{job.title}</p>
+        <p className="mb-1 truncate text-[11px] text-white/50">{job.site}</p>
+        <RowStatus job={job} s={s} compact={false} />
+      </div>
+      <div className="flex min-w-0 flex-1 gap-2">
+        <SlotBox label="Crane" value={job.unit} compact={false} grow />
+        {slots}
+        {s.slots.length < 2 && <span className="flex-1" />}
       </div>
     </div>
   )
 }
 
-export function BoardHeader({
+export function DispatchHeader({
   compact,
   enabled,
+  toSend,
   sent,
   onSend,
 }: {
   compact: boolean
   enabled: boolean
+  toSend: number
   sent: boolean
   onSend: () => void
 }) {
-  const ready = !sent
-  const label = sent ? 'Sent' : 'Send the day'
-  return (
-    <div className="flex h-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#182021] px-3">
-      <div className="flex min-w-0 items-center gap-2">
-        <span className="grid h-7 w-7 place-items-center rounded-lg bg-[var(--color-yellow-soft)] text-[var(--color-yellow)]"><Send size={14} /></span>
-        <span className={cx('font-semibold text-white', compact ? 'text-[13px]' : 'text-[15px]')}>Tomorrow&rsquo;s board</span>
+  const ready = toSend > 0
+  const button = (
+    <button
+      type="button"
+      disabled={!enabled || !ready}
+      onClick={onSend}
+      className={cx(
+        'relative inline-flex items-center justify-center gap-1.5 rounded-xl font-semibold transition-colors',
+        compact ? 'h-9 w-full text-[12px]' : 'h-10 px-4 text-[13px]',
+        ready ? 'bg-[var(--color-yellow)] text-[#161819] hover:bg-[#ffd061]' : sent ? 'bg-emerald-400/15 text-emerald-300' : 'bg-white/[.06] text-white/40',
+        enabled && ready ? 'cursor-pointer' : 'cursor-default',
+      )}
+    >
+      {ready && enabled && <span className="absolute inset-0 animate-ping rounded-xl bg-[var(--color-yellow)]/35" aria-hidden="true" />}
+      {ready || !sent ? <Send size={14} /> : <CircleCheck size={14} />}
+      <span className="relative">{ready ? `Send ${toSend} notification${toSend === 1 ? '' : 's'}` : sent ? 'Notifications sent' : 'Send notifications'}</span>
+    </button>
+  )
+  const title = (
+    <span className="flex items-center gap-2 text-white">
+      <Send size={compact ? 18 : 22} />
+      <span className={cx('font-[var(--font-display)] font-bold tracking-tight', compact ? 'text-[20px]' : 'text-[26px]')}>Daily Dispatch</span>
+    </span>
+  )
+  if (compact)
+    return (
+      <div className="flex h-full flex-col justify-between gap-2">
+        <div className="flex items-center justify-between">
+          {title}
+          <span className="rounded-lg border border-white/15 px-2.5 py-1 text-[11px] text-white/75">Tomorrow</span>
+        </div>
+        {button}
       </div>
-      <button
-        type="button"
-        disabled={!enabled || !ready}
-        onClick={onSend}
-        className={cx(
-          'relative inline-flex items-center gap-1.5 rounded-full font-semibold transition-colors',
-          compact ? 'px-3 py-1.5 text-[11px]' : 'px-4 py-2 text-[12px]',
-          ready ? 'bg-[var(--color-yellow)] text-[#161819] hover:bg-[#ffd061]' : 'bg-emerald-400/15 text-emerald-300',
-          enabled && ready ? 'cursor-pointer' : 'cursor-default',
-        )}
-      >
-        {ready && enabled && <span className="absolute inset-0 animate-ping rounded-full bg-[var(--color-yellow)]/40" aria-hidden="true" />}
-        {ready ? <Send size={12} /> : <CircleCheck size={13} />}
-        <span className="relative">{label}</span>
-      </button>
+    )
+  return (
+    <div className="flex h-full items-center justify-between gap-4">
+      <div className="flex items-center gap-4">
+        {title}
+        <span className="flex items-center gap-2 rounded-xl border border-white/15 px-3 py-1.5 text-[12px] text-white/80"><ChevronLeft size={13} /> Tomorrow <ChevronRight size={13} /></span>
+        <span className="flex overflow-hidden rounded-xl border border-white/15 text-[12px]">
+          <span className="bg-[var(--color-yellow)] px-3 py-1.5 font-semibold text-[#161819]">Jobs</span>
+          <span className="px-3 py-1.5 text-white/60">Crew</span>
+          <span className="px-3 py-1.5 text-white/60">Week</span>
+        </span>
+      </div>
+      {button}
     </div>
   )
 }
 
-export function Tray({
+export function DispatchSummary({ compact, done, total, open, available }: { compact: boolean; done: number; total: number; open: number; available: number }) {
+  const chip = (cls: string, text: string) => <span className={cx('rounded-full px-2.5 py-1 font-semibold', compact ? 'text-[9px]' : 'text-[11px]', cls)}>{text}</span>
+  return (
+    <div className={cx('flex h-full items-center gap-4 rounded-2xl border border-white/10 bg-[#182021]', compact ? 'px-3' : 'px-4')}>
+      <div className="min-w-0 flex-1">
+        <p className="text-white">
+          <span className={cx('font-bold', compact ? 'text-[15px]' : 'text-[19px]')}>{done} of {total}</span>
+          <span className={cx('ml-1.5 text-white/55', compact ? 'text-[10px]' : 'text-[12px]')}>{compact ? 'dispatched' : 'jobs fully dispatched'}</span>
+        </p>
+        <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/10">
+          <motion.div className="h-full rounded-full bg-[var(--color-yellow)]" animate={{ width: `${(done / total) * 100}%` }} transition={{ type: 'spring', stiffness: 120, damping: 20 }} />
+        </div>
+      </div>
+      <div className={cx('flex shrink-0 gap-1.5', compact && 'flex-col items-end')}>
+        {chip(open ? 'bg-[#ff4d4f]/15 text-[#ff7b7b]' : 'bg-emerald-400/15 text-emerald-300', `${open} crew slot${open === 1 ? '' : 's'} open`)}
+        {!compact && chip('bg-emerald-400/15 text-emerald-300', `${available} crew available`)}
+      </div>
+    </div>
+  )
+}
+
+/** Available crew, like the panel at the side of Daily Dispatch. */
+export function CrewPanel({
   ids,
   armed,
   compact,
@@ -251,37 +354,58 @@ export function Tray({
   onChipPointerDown: (id: string, e: ReactPointerEvent<HTMLButtonElement>) => void
   onChipClick: (id: string) => void
 }) {
-  return (
-    <div className="flex h-full items-center gap-3 rounded-xl border border-dashed border-white/15 bg-white/[.02] px-3">
-      <div className="shrink-0">
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-white/50">Unassigned</p>
-        <p className="text-[11px] text-white/40">{ids.length ? (compact ? 'Tap, then tap a job' : 'Drag onto a job') : 'Everyone is placed'}</p>
+  const chip = (id: string) => {
+    const c = CREW[id]
+    return (
+      <button
+        key={id}
+        data-chip={id}
+        type="button"
+        disabled={!enabled}
+        aria-pressed={armed === id}
+        aria-label={`${c.name}, ${c.role}`}
+        onPointerDown={(e) => onChipPointerDown(id, e)}
+        onClick={() => onChipClick(id)}
+        style={{ touchAction: 'none' }}
+        className={cx(
+          'flex select-none items-center gap-2 rounded-xl border text-left transition-colors',
+          compact ? 'px-2 py-1.5' : 'w-full px-3 py-2.5',
+          enabled ? 'cursor-grab active:cursor-grabbing' : 'cursor-default',
+          armed === id ? 'border-[var(--color-yellow)] bg-[var(--color-yellow-soft)]' : 'border-transparent bg-white/[.03] hover:border-white/20',
+        )}
+      >
+        <span className="h-7 w-1 shrink-0 rounded-full bg-[var(--color-yellow)]/70" />
+        <span className="min-w-0 flex-1">
+          <span className={cx('block truncate font-semibold text-white', compact ? 'text-[11px]' : 'text-[13px]')}>{c.name}</span>
+          <span className="block text-[10px] text-white/45">{c.role}</span>
+        </span>
+        {!compact && <GripVertical size={14} className="text-white/30" />}
+      </button>
+    )
+  }
+  if (compact)
+    return (
+      <div className="flex h-full items-center gap-2 rounded-2xl border border-white/10 bg-[#182021] px-3">
+        <div className="w-[92px] shrink-0">
+          <p className="text-[10px] font-bold uppercase tracking-wide text-[var(--color-yellow)]">Available · {ids.length}</p>
+          <p className="text-[10px] leading-tight text-white/45">{ids.length ? 'Tap a name, then a job' : 'Everyone is placed'}</p>
+        </div>
+        <div className="flex min-w-0 flex-1 gap-1.5">{ids.map(chip)}</div>
       </div>
-      <div className="flex min-w-0 flex-1 flex-wrap gap-2">
-        {ids.map((id) => {
-          const c = CREW[id]
-          return (
-            <button
-              key={id}
-              type="button"
-              disabled={!enabled}
-              aria-pressed={armed === id}
-              onPointerDown={(e) => onChipPointerDown(id, e)}
-              onClick={() => onChipClick(id)}
-              style={{ touchAction: 'none' }}
-              className={cx(
-                'inline-flex select-none items-center gap-1.5 rounded-full border py-1 pl-1 pr-3 text-[12px] font-medium transition-colors',
-                enabled ? 'cursor-grab active:cursor-grabbing' : 'cursor-default',
-                armed === id ? 'border-[var(--color-yellow)] bg-[var(--color-yellow-soft)] text-white' : 'border-white/15 bg-[#202829] text-white/85 hover:border-white/35',
-              )}
-            >
-              <Avatar crew={c} size={22} fresh />
-              {compact ? c.name.split(' ')[0] : c.name}
-              <span className="text-white/45">· {c.role}</span>
-              {!compact && <GripVertical size={12} className="text-white/30" />}
-            </button>
-          )
-        })}
+    )
+  return (
+    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#182021]">
+      <div className="grid grid-cols-3 border-b border-white/10 text-center text-[12px]">
+        <span className="border-b-2 border-[var(--color-yellow)] py-2.5 font-semibold text-white">Crew · {ids.length}</span>
+        <span className="py-2.5 text-white/50">Cranes</span>
+        <span className="py-2.5 text-white/50">Equipment</span>
+      </div>
+      <div className="flex items-center justify-between px-4 pb-2 pt-3">
+        <span className="text-[11px] font-bold uppercase tracking-wide text-[var(--color-yellow)]">Available · {ids.length}</span>
+        <span className="text-[11px] text-white/45">Drag onto a slot</span>
+      </div>
+      <div className="flex-1 space-y-1.5 px-3">
+        {ids.length ? ids.map(chip) : <p className="px-1 py-6 text-center text-[12px] text-white/45">Everyone is placed.</p>}
       </div>
     </div>
   )
@@ -350,7 +474,7 @@ export function Phone({
               <p className="text-[12px] font-bold text-[var(--color-yellow)]">{job.time}</p>
               <p className="text-[15px] font-semibold leading-tight text-white">{job.title}</p>
               <p className="mt-1 flex items-center gap-1 text-[11px] text-white/55"><MapPin size={11} /> {job.site}</p>
-              <p className="mt-1 flex items-center gap-1 text-[11px] text-white/55"><Construction size={11} /> {job.crane}</p>
+              <p className="mt-1 flex items-center gap-1 text-[11px] text-white/55"><Construction size={11} /> {job.unit}</p>
               <div className="mt-3 flex -space-x-1.5">
                 {crew.map((id) => <Avatar key={id} crew={CREW[id]} size={20} />)}
               </div>

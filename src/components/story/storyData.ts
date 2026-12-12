@@ -1,6 +1,6 @@
 // Sample data for the home page scroll story. Names and sites are made up.
 
-export type CrewRole = 'Operator' | 'Rigger' | 'Oiler' | 'Driver'
+export type CrewRole = 'Operator' | 'Rigger' | 'Oiler' | 'Truck Driver'
 
 export type Crew = {
   id: string
@@ -11,16 +11,15 @@ export type Crew = {
 
 export const CREW: Record<string, Crew> = {
   dl: { id: 'dl', name: 'Drew Lane', initials: 'DL', role: 'Operator' },
-  tr: { id: 'tr', name: 'Taylor Reed', initials: 'TR', role: 'Rigger' },
   mk: { id: 'mk', name: 'Mike Kowalski', initials: 'MK', role: 'Operator' },
-  ao: { id: 'ao', name: 'Ana Ortiz', initials: 'AO', role: 'Operator' },
   cb: { id: 'cb', name: 'Chris Bell', initials: 'CB', role: 'Rigger' },
-  jb: { id: 'jb', name: 'Jamal Brooks', initials: 'JB', role: 'Driver' },
+  ao: { id: 'ao', name: 'Ana Ortiz', initials: 'AO', role: 'Operator' },
+  jb: { id: 'jb', name: 'Jamal Brooks', initials: 'JB', role: 'Truck Driver' },
   sp: { id: 'sp', name: 'Sam Patel', initials: 'SP', role: 'Oiler' },
   jp: { id: 'jp', name: 'Jordan Price', initials: 'JP', role: 'Rigger' },
 }
 
-/** Crew nobody has placed yet. Visitors drag these onto jobs. */
+/** Available crew nobody has placed yet. Visitors drag these onto open slots. */
 export const TRAY: string[] = ['sp', 'jp']
 
 export type StatusTone = 'ok' | 'warn' | 'info'
@@ -28,13 +27,17 @@ export type JobStatus = { label: string; tone: StatusTone; kind: 'inspection' | 
 
 export type ScrapKind = 'sticky' | 'text' | 'call' | 'sheet'
 
+/** A crew slot on a job. crew null = open ("Assign"). */
+export type Slot = { role: CrewRole; crew: string | null }
+
 export type Job = {
   id: string
   time: string
+  ampm: 'AM' | 'PM'
   title: string
   site: string
-  crane: string
-  crew: string[]
+  unit: string
+  slots: Slot[]
   status: JobStatus
   scrap: { kind: ScrapKind; lines: string[]; from?: string }
 }
@@ -42,41 +45,54 @@ export type Job = {
 export const JOBS: Job[] = [
   {
     id: 'riverfront',
-    time: '7:00 AM',
+    time: '6:00',
+    ampm: 'AM',
     title: 'Riverfront steel erection',
     site: '120 River Road',
-    crane: '250T all-terrain',
-    crew: ['dl', 'tr'],
+    unit: 'Unit 250 · 250T all-terrain',
+    slots: [
+      { role: 'Operator', crew: 'dl' },
+      { role: 'Oiler', crew: null },
+    ],
     status: { label: 'Daily inspection done', tone: 'ok', kind: 'inspection' },
-    scrap: { kind: 'sticky', lines: ['RIVERFRONT', '250 · 7am', 'need oiler??'] },
+    scrap: { kind: 'sticky', lines: ['RIVERFRONT', '250 · 6am', 'need oiler??'] },
   },
   {
     id: 'westside',
-    time: '6:30 AM',
+    time: '6:30',
+    ampm: 'AM',
     title: 'Westside rooftop HVAC',
     site: '48 Mercer Ave',
-    crane: '90T rough terrain',
-    crew: ['mk', 'cb'],
+    unit: 'Unit 90 · 90T rough terrain',
+    slots: [
+      { role: 'Operator', crew: 'mk' },
+      { role: 'Rigger', crew: 'cb' },
+    ],
     status: { label: 'Field ticket signed', tone: 'ok', kind: 'ticket' },
     scrap: { kind: 'text', from: 'Dave · Westside GC', lines: ['can u get the 90 out here tmrw 6:30?'] },
   },
   {
     id: 'bridge',
-    time: '8:00 AM',
+    time: '8:00',
+    ampm: 'AM',
     title: 'Bridge bearing lift',
     site: 'Hwy 9 overpass',
-    crane: '160T truck crane',
-    crew: ['ao'],
+    unit: 'Unit 160 · 160T truck crane',
+    slots: [
+      { role: 'Operator', crew: 'ao' },
+      { role: 'Rigger', crew: null },
+    ],
     status: { label: 'Operator card · 6 days', tone: 'warn', kind: 'cert' },
     scrap: { kind: 'call', lines: ['Missed call (3)', 'Bridge job · site super', '6:52 PM'] },
   },
   {
     id: 'northyard',
-    time: '10:00 AM',
+    time: '10:00',
+    ampm: 'AM',
     title: 'North yard transfer',
     site: 'North yard',
-    crane: '30T boom truck',
-    crew: ['jb'],
+    unit: 'Unit 30 · 30T boom truck',
+    slots: [{ role: 'Truck Driver', crew: 'jb' }],
     status: { label: 'Invoice ready', tone: 'info', kind: 'invoice' },
     scrap: { kind: 'sheet', lines: ['N. yard → transfer', '30T boom truck 10:00', "who's driving??"] },
   },
@@ -113,29 +129,32 @@ export type StoryLayout = {
   kind: 'wide' | 'tall'
   W: number
   H: number
+  header: Rect
+  summary: Rect
+  /** One rect per job row. */
   slots: Rect[]
   scraps: Rect[]
   drift: { x: number; y: number }[]
   decor: Rect[]
+  /** Available crew: the panel beside the rows (wide) or the strip under them (tall). */
   tray: Rect
-  header: Rect
   phone: Rect
 }
 
-// Wide: the board is 845 wide; the phone sits beside it once the day is sent.
-// Board coordinates are relative to the board, which starts shifted right
-// (centered) and slides left when the phone arrives.
+// Same arrangement as the product's Daily Dispatch: header with the send
+// button, the dispatched summary, one row per job, available crew at the side.
 export const WIDE: StoryLayout = {
   kind: 'wide',
   W: 1180,
-  H: 470,
-  header: { x: 0, y: 0, w: 845, h: 48 },
-  slots: [0, 1, 2, 3].map((i) => ({ x: i * 215, y: 62, w: 200, h: 246 })),
+  H: 530,
+  header: { x: 0, y: 0, w: 1180, h: 44 },
+  summary: { x: 0, y: 54, w: 820, h: 64 },
+  slots: [0, 1, 2, 3].map((i) => ({ x: 0, y: 128 + i * 100, w: 820, h: 90 })),
   scraps: [
-    { x: -150, y: 40, w: 210, h: 150, r: -7 },
-    { x: 170, y: -6, w: 240, h: 118, r: 4 },
-    { x: 470, y: 200, w: 220, h: 116, r: -4 },
-    { x: 780, y: 70, w: 220, h: 140, r: 6 },
+    { x: 40, y: 150, w: 210, h: 150, r: -7 },
+    { x: 330, y: 90, w: 240, h: 118, r: 4 },
+    { x: 560, y: 300, w: 220, h: 116, r: -4 },
+    { x: 880, y: 170, w: 220, h: 140, r: 6 },
   ],
   drift: [
     { x: -14, y: 10 },
@@ -144,24 +163,25 @@ export const WIDE: StoryLayout = {
     { x: 16, y: -6 },
   ],
   decor: [
-    { x: 60, y: 250, w: 170, h: 92, r: 9 },
-    { x: 560, y: 20, w: 160, h: 96, r: -8 },
+    { x: 150, y: 360, w: 170, h: 92, r: 9 },
+    { x: 660, y: 60, w: 160, h: 96, r: -8 },
   ],
-  tray: { x: 0, y: 324, w: 845, h: 64 },
-  phone: { x: 920, y: 0, w: 232, h: 470 },
+  tray: { x: 840, y: 54, w: 340, h: 464 },
+  phone: { x: 912, y: 56, w: 236, h: 470 },
 }
 
 export const TALL: StoryLayout = {
   kind: 'tall',
   W: 400,
-  H: 560,
-  header: { x: 0, y: 0, w: 400, h: 40 },
-  slots: [0, 1, 2, 3].map((i) => ({ x: (i % 2) * 206, y: 50 + Math.floor(i / 2) * 206, w: 194, h: 196 })),
+  H: 712,
+  header: { x: 0, y: 0, w: 400, h: 84 },
+  summary: { x: 0, y: 92, w: 400, h: 50 },
+  slots: [0, 1, 2, 3].map((i) => ({ x: 0, y: 150 + i * 124, w: 400, h: 116 })),
   scraps: [
-    { x: -6, y: 30, w: 190, h: 136, r: -6 },
-    { x: 182, y: 120, w: 210, h: 108, r: 5 },
-    { x: 8, y: 262, w: 190, h: 104, r: 4 },
-    { x: 196, y: 330, w: 196, h: 132, r: -7 },
+    { x: -6, y: 150, w: 190, h: 136, r: -6 },
+    { x: 182, y: 240, w: 210, h: 108, r: 5 },
+    { x: 8, y: 390, w: 190, h: 104, r: 4 },
+    { x: 196, y: 470, w: 196, h: 132, r: -7 },
   ],
   drift: [
     { x: 6, y: 8 },
@@ -170,9 +190,9 @@ export const TALL: StoryLayout = {
     { x: -8, y: -4 },
   ],
   decor: [
-    { x: 196, y: -4, w: 150, h: 86, r: -4 },
-    { x: 30, y: 440, w: 150, h: 86, r: 7 },
+    { x: 196, y: 100, w: 150, h: 86, r: -4 },
+    { x: 30, y: 580, w: 150, h: 86, r: 7 },
   ],
-  tray: { x: 0, y: 466, w: 400, h: 70 },
-  phone: { x: 80, y: 40, w: 240, h: 500 },
+  tray: { x: 0, y: 646, w: 400, h: 66 },
+  phone: { x: 80, y: 100, w: 240, h: 520 },
 }

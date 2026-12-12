@@ -1,6 +1,5 @@
 import { Button } from 'konsta/react'
 import {
-  animate,
   AnimatePresence,
   interpolate,
   motion,
@@ -11,10 +10,10 @@ import {
   useTransform,
   type MotionValue,
 } from 'framer-motion'
-import { ChevronDown, MessageSquare, PhoneMissed, Voicemail } from 'lucide-react'
+import { ArrowDown, MessageSquare, PhoneMissed, Pointer, Voicemail } from 'lucide-react'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { AT, BEATS, CREW, DECOR, JOBS, TALL, TRAY, WIDE, type Job, type Rect, type StoryLayout } from './storyData'
-import { BoardHeader, CardFace, DecorFace, Phone, ScrapFace, Tray, TypedCaption, type CardState } from './parts'
+import { CrewPanel, DecorFace, DispatchHeader, DispatchSummary, JobRow, Phone, ScrapFace, TypedCaption, type RowSlot, type RowState } from './parts'
 
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 // Scroll-linked values are computed in JS on purpose. Framer can hand plain
@@ -47,7 +46,7 @@ function FlyingCard({
   i: number
   layout: StoryLayout
   p: MotionValue<number>
-  state: CardState
+  state: RowState
   interactive: boolean
   intro: boolean
   onActivate: (id: string) => void
@@ -97,7 +96,7 @@ function FlyingCard({
         className={interactive ? 'group absolute inset-0 cursor-pointer rounded-2xl' : 'pointer-events-none absolute inset-0'}
         style={{ opacity: cardOpacity }}
       >
-        <CardFace job={job} compact={layout.kind === 'tall'} s={state} />
+        <JobRow job={job} compact={layout.kind === 'tall'} s={state} />
       </motion.div>
     </motion.div>
   )
@@ -207,6 +206,46 @@ function RotatingWord({ still }: { still: boolean }) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Telling the visitor what to do                                      */
+/* ------------------------------------------------------------------ */
+
+// Styled like the product's outlined buttons (e.g. "Copy from previous day").
+function ScrollPrompt({ text, onClick }: { text: string; onClick: () => void }) {
+  return (
+    <motion.button
+      type="button"
+      onClick={onClick}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 8 }}
+      transition={{ duration: 0.3 }}
+      className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-white/20 bg-[#182021] px-4 text-[13px] font-semibold text-white hover:border-white/40"
+    >
+      <ArrowDown size={15} />
+      {text}
+    </motion.button>
+  )
+}
+
+/** A hand that shows how to drag a person onto a job, until the visitor tries. */
+function Coach({ from, to, label }: { from: { x: number; y: number }; to: { x: number; y: number }; label: string }) {
+  return (
+    <motion.div
+      className="pointer-events-none absolute left-0 top-0 z-30"
+      initial={{ x: from.x, y: from.y, opacity: 0 }}
+      animate={{ x: [from.x, from.x, to.x, to.x, to.x], y: [from.y, from.y, to.y, to.y, to.y], opacity: [0, 1, 1, 1, 0] }}
+      transition={{ duration: 2.6, times: [0, 0.15, 0.6, 0.85, 1], repeat: Infinity, repeatDelay: 0.6, ease: 'easeInOut' }}
+      aria-hidden="true"
+    >
+      <span className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-[var(--color-yellow)] bg-[#202829]/95 px-3 py-1 text-[12px] font-medium text-white shadow-2xl">
+        {label}
+      </span>
+      <Pointer size={30} className="absolute left-2 top-1 fill-white text-[#161819] drop-shadow-[0_4px_8px_rgba(0,0,0,.6)]" />
+    </motion.div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
 /* The story                                                           */
 /* ------------------------------------------------------------------ */
 
@@ -251,7 +290,9 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
   const scale = box ? Math.min(box.w / layout.W, box.h / layout.H, 1.15) : 0.8
 
   // Visitor state.
-  const [extra, setExtra] = useState<Record<string, string[]>>({})
+  // Visitor placements in order: [crew, job]. Unsent ones wait for the Send button.
+  const [placements, setPlacements] = useState<[string, string][]>([])
+  const [pendingIds, setPendingIds] = useState<string[]>([])
   const [selected, setSelected] = useState<string | null>(null)
   const [userSent, setUserSent] = useState(false)
   const [armed, setArmed] = useState<string | null>(null)
@@ -259,6 +300,17 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
   const [closedAuto, setClosedAuto] = useState(false)
   const [drag, setDrag] = useState<{ id: string; x: number; y: number; ox: number; oy: number; moved: boolean; over: string | null } | null>(null)
   const justDragged = useRef(false)
+  const [interacted, setInteracted] = useState(false)
+
+  // "Keep scrolling" shows when the visitor stops partway through.
+  const [idle, setIdle] = useState(true)
+  const idleTimer = useRef<number | undefined>(undefined)
+  useMotionValueEvent(scrollYProgress, 'change', () => {
+    setIdle(false)
+    window.clearTimeout(idleTimer.current)
+    idleTimer.current = window.setTimeout(() => setIdle(true), 1400)
+  })
+  useEffect(() => () => window.clearTimeout(idleTimer.current), [])
 
   const intro = prog < 0.08
   const formed = prog >= AT.formed
@@ -267,9 +319,26 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
   const field = prog >= AT.field
   const beatIdx = BEATS.reduce((acc, b, i) => (prog >= b.start ? i : acc), 0)
 
-  const placed = useMemo(() => new Set(Object.values(extra).flat()), [extra])
+  const placed = useMemo(() => new Set(placements.map(([c]) => c)), [placements])
   const trayIds = TRAY.filter((id) => !placed.has(id))
-  const crewFor = useCallback((job: Job) => [...(crewShown ? job.crew : []), ...(extra[job.id] ?? [])], [crewShown, extra])
+  // A placed person takes the job's open slot for their role, else any open slot, else a new one.
+  const rowSlots = useCallback((job: Job): RowSlot[] => {
+    const out: RowSlot[] = job.slots.map((x) => ({ role: x.role, crew: crewShown ? x.crew : null, fresh: false }))
+    for (const [c, j] of placements) {
+      if (j !== job.id) continue
+      let i = out.findIndex((x) => !x.crew && x.role === CREW[c].role)
+      if (i < 0) i = out.findIndex((x) => !x.crew)
+      if (i < 0) out.push({ role: CREW[c].role, crew: c, fresh: true })
+      else out[i] = { ...out[i], crew: c, fresh: true }
+    }
+    return out
+  }, [crewShown, placements])
+  const crewFor = useCallback((job: Job) => rowSlots(job).flatMap((x) => (x.crew ? [x.crew] : [])), [rowSlots])
+  const rows = JOBS.map(rowSlots)
+  const openSlots = rows.reduce((n, r) => n + r.filter((x) => !x.crew).length, 0)
+  const doneJobs = rows.filter((r) => r.every((x) => x.crew)).length
+  const filled = rows.reduce((n, r) => n + r.filter((x) => x.crew).length, 0)
+  const toSend = sent ? pendingIds.length : filled
 
   // Notices on the phone fade on their own.
   useEffect(() => {
@@ -284,34 +353,38 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
   }, [sent])
 
   // Wide: the board sits centered until the phone comes in beside it.
-  const phoneOpen = layout.kind === 'wide' ? sent || selected !== null : selected !== null || (prog >= AT.sent && !field && !closedAuto)
-  const boardX = useMotionValue(160)
-  useEffect(() => {
-    const target = layout.kind === 'wide' && !phoneOpen ? 160 : 0
-    const c = animate(boardX, target, { type: 'spring', stiffness: 120, damping: 22 })
-    return () => c.stop()
-  }, [layout.kind, phoneOpen, boardX])
+  // The phone covers the crew panel (wide) or the board (tall), so it shows for the
+  // dispatch and field scenes, or while the visitor has a job open.
+  const phoneOpen = selected !== null || (prog >= AT.sent && prog < (layout.kind === 'wide' ? AT.yours : AT.field) && !closedAuto)
+  const boardX = useMotionValue(0)
 
   const assign = useCallback((crewId: string, jobId: string) => {
-    setExtra((cur) => {
-      const next: Record<string, string[]> = {}
-      for (const [k, v] of Object.entries(cur)) next[k] = v.filter((x) => x !== crewId)
-      next[jobId] = [...(next[jobId] ?? []), crewId]
-      return next
-    })
+    setPlacements((cur) => [...cur.filter(([c]) => c !== crewId), [crewId, jobId]])
+    if (sent) setPendingIds((cur) => (cur.includes(crewId) ? cur : [...cur, crewId]))
     setArmed(null)
-    setSelected(jobId)
-    if (sent) setNotice(`${CREW[crewId].name.split(' ')[0]} added to your crew`)
+    setInteracted(true)
+
   }, [sent])
 
   const activate = useCallback((jobId: string) => {
     if (armed) return assign(armed, jobId)
+    setInteracted(true)
     setSelected((cur) => (cur === jobId ? null : jobId))
   }, [armed, assign])
 
   const send = () => {
-    setUserSent(true)
-    if (!selected) setSelected(JOBS[0].id)
+    setInteracted(true)
+    if (!sent) {
+      setUserSent(true)
+      if (!selected) setSelected(JOBS[0].id)
+      return
+    }
+    const last = placements.find(([c]) => c === pendingIds[pendingIds.length - 1])
+    setPendingIds([])
+    if (last) {
+      setSelected(last[1])
+      setNotice(`${CREW[last[0]].name.split(' ')[0]} added to your crew`)
+    }
   }
 
   // Drag crew from the tray onto a card, in board coordinates.
@@ -327,6 +400,7 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
 
   const onChipPointerDown = (id: string, e: ReactPointerEvent<HTMLButtonElement>) => {
     if (!formed || e.button !== 0) return
+    setInteracted(true)
     const pt = toBoard(e.clientX, e.clientY)
     setDrag({ id, x: pt.x, y: pt.y, ox: e.clientX, oy: e.clientY, moved: false, over: null })
   }
@@ -361,6 +435,23 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
       window.removeEventListener('pointercancel', up)
     }
   }, [drag, toBoard, hit, assign])
+
+  const lastBeat = beatIdx === BEATS.length - 1
+  const coachOn = !isStatic && lastBeat && !interacted && !drag && trayIds.length > 0
+  const [coach, setCoach] = useState<{ from: { x: number; y: number }; to: { x: number; y: number } } | null>(null)
+  useEffect(() => {
+    if (!coachOn) return
+    const t = window.setTimeout(() => {
+      const root = canvasRef.current
+      const chip = root?.querySelector<HTMLElement>(`[data-chip="${trayIds[0]}"]`)
+      const slot = root?.querySelector<HTMLElement>('[data-open-slot]')
+      if (!chip || !slot) return
+      const a = chip.getBoundingClientRect()
+      const b = slot.getBoundingClientRect()
+      setCoach({ from: toBoard(a.left + a.width / 2, a.top + a.height / 2), to: toBoard(b.left + b.width / 2, b.top + b.height / 2) })
+    }, 700) // after the board has settled
+    return () => window.clearTimeout(t)
+  }, [coachOn, trayIds, toBoard])
 
   const jumpTo = (start: number) => {
     const el = sectionRef.current
@@ -431,14 +522,9 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
             )}
           </motion.div>
           {!isStatic && (
-            <motion.span
-              animate={{ y: [0, 8, 0] }}
-              transition={{ repeat: Infinity, duration: 1.6 }}
-              className="absolute bottom-6 flex flex-col items-center gap-1 text-[11px] uppercase tracking-[0.2em] text-white/45"
-              aria-hidden="true"
-            >
-              Scroll <ChevronDown size={16} />
-            </motion.span>
+            <div className="absolute bottom-16 left-1/2 -translate-x-1/2 sm:bottom-20">
+              <ScrollPrompt text="Scroll to see how it works" onClick={() => jumpTo(BEATS[1].start - 0.02)} />
+            </div>
           )}
         </motion.div>
         {!isStatic && <PingRain on={intro && mounted} />}
@@ -447,7 +533,7 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
         <div className={isStatic ? 'relative z-10 mx-auto w-full max-w-6xl px-6 pt-8 sm:px-8' : 'relative z-10 mx-auto w-full max-w-6xl px-6 pt-20 sm:px-8 sm:pt-24'}>
           <div className={intro && !isStatic ? 'invisible' : ''} aria-live="polite">
             <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--color-yellow)]">
-              {String(beatIdx + 1).padStart(2, '0')} / {String(BEATS.length).padStart(2, '0')} · {BEATS[beatIdx].label}
+              Step {beatIdx + 1} of {BEATS.length} · {BEATS[beatIdx].label}
             </p>
             <div className="min-h-[3.6rem] max-w-2xl sm:min-h-[3.2rem]">
               <TypedCaption key={BEATS[beatIdx].caption} text={BEATS[beatIdx].caption} instant={isStatic} />
@@ -464,7 +550,10 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
             <div ref={canvasRef} style={{ width: L.W, height: L.H, transform: `scale(${scale})`, transformOrigin: 'top left', position: 'relative' }}>
               <motion.div style={{ x: boardX, position: 'absolute', inset: 0 }}>
                 <motion.div style={{ position: 'absolute', left: L.header.x, top: L.header.y, width: L.header.w, height: L.header.h, opacity: chromeOpacity }}>
-                  <BoardHeader compact={!wide} enabled={formed} sent={sent} onSend={send} />
+                  <DispatchHeader compact={!wide} enabled={formed} toSend={toSend} sent={sent} onSend={send} />
+                </motion.div>
+                <motion.div style={{ position: 'absolute', left: L.summary.x, top: L.summary.y, width: L.summary.w, height: L.summary.h, opacity: chromeOpacity }}>
+                  <DispatchSummary compact={!wide} done={doneJobs} total={JOBS.length} open={openSlots} available={trayIds.length} />
                 </motion.div>
                 {DECOR.map((d, i) => <Decor key={d.id} d={d} rect={L.decor[i]} p={p} />)}
                 {JOBS.map((job, i) => (
@@ -475,13 +564,12 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
                     layout={L}
                     p={p}
                     intro={!isStatic}
-                    interactive={formed && !(!wide && phoneOpen)}
+                    interactive={formed && (wide || !phoneOpen)}
                     onActivate={(id) => !justDragged.current && activate(id)}
                     state={{
-                      crew: crewFor(job),
-                      fresh: extra[job.id] ?? [],
+                      slots: rows[i],
                       sent,
-                      showStatus: field,
+                      field,
                       selected: selected === job.id,
                       dropTarget: drag?.moved ? drag.over === job.id : false,
                       armed: armed !== null,
@@ -489,15 +577,20 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
                   />
                 ))}
                 <motion.div style={{ position: 'absolute', left: L.tray.x, top: L.tray.y, width: L.tray.w, height: L.tray.h, opacity: chromeOpacity }}>
-                  <Tray
+                  <CrewPanel
                     ids={trayIds}
                     armed={armed}
                     compact={!wide}
                     enabled={formed}
                     onChipPointerDown={onChipPointerDown}
-                    onChipClick={(id) => !justDragged.current && setArmed((a) => (a === id ? null : id))}
+                    onChipClick={(id) => {
+                      if (justDragged.current) return
+                      setInteracted(true)
+                      setArmed((a) => (a === id ? null : id))
+                    }}
                   />
                 </motion.div>
+                {coachOn && coach && <Coach from={coach.from} to={coach.to} label={CREW[trayIds[0]].name} />}
                 {drag?.moved && (
                   <div className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-1/2" style={{ left: drag.x, top: drag.y }}>
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-yellow)] bg-[#202829] py-1 pl-1 pr-3 text-[12px] font-medium text-white shadow-2xl">
@@ -525,7 +618,7 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
                       sent={sent}
                       field={field}
                       notice={notice}
-                      onClose={wide ? undefined : () => { setSelected(null); setClosedAuto(true) }}
+                      onClose={() => { setSelected(null); setClosedAuto(true) }}
                     />
                   </motion.div>
                 )}
@@ -533,6 +626,22 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
             </div>
           </motion.div>
         </div>
+
+        {/* Nudge when the visitor stops partway */}
+        {!isStatic && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-16 z-30 flex justify-center sm:bottom-20">
+            <AnimatePresence>
+              {!intro && idle && !drag && (!lastBeat || interacted) && (
+                <div className="pointer-events-auto">
+                  <ScrollPrompt
+                    text={lastBeat ? 'Keep scrolling for the full platform' : `Keep scrolling · Next: ${BEATS[beatIdx + 1].label}`}
+                    onClick={() => (lastBeat ? window.scrollBy({ top: window.innerHeight, behavior: 'smooth' }) : jumpTo(BEATS[beatIdx + 1].start))}
+                  />
+                </div>
+              )}
+            </AnimatePresence>
+          </div>
+        )}
 
         {/* Scene rail */}
         {!isStatic && (
