@@ -13,17 +13,17 @@ const SRC = Object.entries(found).sort(([a], [b]) => Number(a.includes('.local.'
 // final photo: anchors sit on the boom, the cabs and the wheels.
 type Readout = { at: [number, number]; card: [number, number]; label: string; value: string; ok?: boolean }
 const READOUTS: Readout[] = [
-  { at: [47, 24], card: [30, -8], label: 'Daily inspection', value: 'Submitted 5:41 AM', ok: true },
+  { at: [46, 27], card: [30, -8], label: 'Daily inspection', value: 'Submitted 5:41 AM', ok: true },
   { at: [74, 48], card: [62, 6], label: 'Operator', value: 'Drew Lane · card valid', ok: true },
-  { at: [32, 60], card: [-6, 88], label: 'Dispatched', value: 'Riverfront steel · 6:00 AM' },
-  { at: [83, 86], card: [58, 99], label: 'Service', value: '42 hrs to next' },
+  { at: [30, 70], card: [-6, 90], label: 'Dispatched', value: 'Riverfront steel · 6:00 AM' },
+  { at: [82, 88], card: [58, 99], label: 'Service', value: '42 hrs to next' },
 ]
 
 export default function HeroCrane({ animate, compact }: { animate: boolean; compact: boolean }) {
   if (!SRC) return null
   return (
     <motion.div
-      className="relative aspect-[1309/844] w-full"
+      className="relative aspect-[8/5] w-full"
       // Drives in from the right, brakes, and settles on its suspension
       initial={animate ? { x: '75vw' } : false}
       animate={{ x: ['75vw', '-1.5%', '0%'], rotate: [0, -0.6, 0] }}
