@@ -24,9 +24,10 @@ export default function HeroCrane({ animate, compact }: { animate: boolean; comp
   return (
     <motion.div
       className="relative aspect-[1309/844] w-full"
-      initial={animate ? { opacity: 0, x: 60, scale: 0.97 } : false}
-      animate={{ opacity: 1, x: 0, scale: 1 }}
-      transition={{ duration: 1.2, delay: 0.3, ease: [0.19, 1, 0.22, 1] }}
+      // Drives in from the right, brakes, and settles on its suspension
+      initial={animate ? { x: '75vw' } : false}
+      animate={{ x: ['75vw', '-1.5%', '0%'], rotate: [0, -0.6, 0] }}
+      transition={{ duration: 2.4, delay: 0.2, times: [0, 0.8, 1], ease: ['easeOut', 'easeInOut'] }}
       aria-hidden="true"
     >
       {/* Page colour under the photo, so its black background blends away (lighten) */}
@@ -56,7 +57,7 @@ export default function HeroCrane({ animate, compact }: { animate: boolean; comp
                 vectorEffect="non-scaling-stroke"
                 initial={animate ? { pathLength: 0 } : false}
                 animate={{ pathLength: 1 }}
-                transition={{ delay: 1.4 + i * 0.3, duration: 0.5 }}
+                transition={{ delay: 2.2 + i * 0.3, duration: 0.5 }}
               />
             ))}
           </svg>
@@ -74,7 +75,7 @@ export default function HeroCrane({ animate, compact }: { animate: boolean; comp
                 style={{ left: `${r.card[0]}%`, top: `${r.card[1]}%` }}
                 initial={animate ? { opacity: 0, y: 8 } : false}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.6 + i * 0.3, duration: 0.5 }}
+                transition={{ delay: 2.4 + i * 0.3, duration: 0.5 }}
               >
                 <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--color-yellow)]">{r.label}</span>
                 <span className="flex items-center gap-1.5 text-[13px] font-semibold text-white">

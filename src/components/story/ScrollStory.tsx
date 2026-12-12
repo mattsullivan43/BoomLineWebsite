@@ -414,7 +414,7 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
           <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(255,255,255,.025)_0_1px,transparent_1px_4px)]" aria-hidden="true" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,.55))]" aria-hidden="true" />
 
-          <div className="relative mx-auto flex h-full max-w-6xl flex-col justify-start px-6 pt-28 sm:px-8 md:justify-center md:pt-0">
+          <div className="relative flex h-full max-w-[46rem] flex-col justify-start px-6 pt-28 sm:px-10 md:justify-center md:pt-0 lg:pl-16 xl:pl-20">
             <motion.p
               initial={{ opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
