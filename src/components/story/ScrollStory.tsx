@@ -392,9 +392,15 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
     const k = Math.min(1, Math.max(0, v / 0.11))
     return Math.pow(28, Math.pow(k, 1.5))
   })
-  const glass = useRange(p, [0.07, 0.1], [0, 1])
+  const glass = useRange<number>(p, [0.07, 0.1], [0, 0.55])
+  // The camera turns round in the seat: the crane view swings away, the view out of the windshield swings in
+  const TURN_ORIGIN = '50% 50% -900px'
+  const turnAway = useRange<number>(p, [0.09, 0.115], [0, -85])
+  const turnIn = useRange<number>(p, [0.1, 0.13], [85, 0])
+  const wiper = useRange<number>(p, [0.112, 0.122, 0.132], [-6, -60, -6])
+  const wiperOn = useRange<number>(p, [0.106, 0.11, 0.132, 0.138], [0, 1, 1, 0])
   // In the seat: the cab display boots up around the story (corners snap in, a scan line sweeps)
-  const hud = useRange<number>(p, [0.1, 0.115, 0.2, 0.26], [0, 1, 1, 0])
+  const hud = useRange<number>(p, [0.1, 0.11, 0.2, 0.26], [0, 1, 1, 0])
   const hudInset = useRange(p, [0.1, 0.12], ['18%', '0%'])
   const scanY = useRange(p, [0.105, 0.135], ['0%', '100%'])
   const scanOn = useRange<number>(p, [0.104, 0.108, 0.13, 0.136], [0, 1, 1, 0])
@@ -419,8 +425,8 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
   const cabPull = useRange<number>(p, [0, 0.08], [0, 1])
   const cabX = useTransform(cabPull, (k) => k * cabShift.x)
   const cabY = useTransform(cabPull, (k) => k * cabShift.y)
-  const introOpacity = useRange(p, [0.1, 0.125], [1, 0])
-  const boardDim = useRange(p, [0.105, 0.135], [0, 1])
+  const introOpacity = useRange(p, [0.1, 0.116], [1, 0])
+  const boardDim = useRange(p, [0.108, 0.13], [0, 1])
   const boardIn = useRange(p, [0.105, 0.145], [1.12, 1])
   const chromeOpacity = useRange(p, [0.2, 0.32], [0, 1])
   const barWidth = useRange(p, [0, 1], ['0%', '100%'])
@@ -431,17 +437,22 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
 
   return (
     <section ref={sectionRef} aria-label="How Boomline runs a crane company's day" className="relative" style={{ height: isStatic ? undefined : '600vh' }}>
-      <div className={isStatic ? 'relative flex min-h-[100svh] flex-col overflow-hidden' : 'sticky top-0 flex h-[100svh] flex-col overflow-hidden'} data-stage>
+      <div className={isStatic ? 'relative flex min-h-[100svh] flex-col overflow-hidden' : 'sticky top-0 flex h-[100svh] flex-col overflow-hidden'} style={isStatic ? undefined : { perspective: 1100 }} data-stage>
         {/* Backdrop */}
         <div className="pointer-events-none absolute inset-0 grid-bg mask-fade opacity-70" aria-hidden="true" />
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[70vh] w-[70vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,184,0,.12),transparent)]" aria-hidden="true" />
 
         {/* In the operator's seat: the cab display boots up around the story */}
         {!isStatic && (
-          <motion.div className="pointer-events-none absolute inset-0 z-[1]" style={{ opacity: hud }} aria-hidden="true">
+          <motion.div className="pointer-events-none absolute inset-0 z-[1]" style={{ opacity: hud, rotateY: turnIn, transformOrigin: TURN_ORIGIN }} aria-hidden="true">
             {/* cab pillars at the edges of the view */}
             <div className="absolute inset-y-0 left-0 w-[6vw] bg-[linear-gradient(90deg,#050707,transparent)]" />
             <div className="absolute inset-y-0 right-0 w-[6vw] bg-[linear-gradient(270deg,#050707,transparent)]" />
+            {/* the windshield: cab frame, and the wiper sweeping once as the display comes on */}
+            <div className="absolute inset-[1.5%] rounded-[2.5rem] border-[14px] border-[#070a0b] shadow-[inset_0_0_0_1px_rgba(255,184,0,.25),inset_0_0_80px_rgba(0,0,0,.6)]" />
+            <motion.div className="absolute bottom-[3%] left-[22%] h-[3px] w-[38vw] origin-left rounded-full bg-[#070a0b] shadow-[0_1px_0_rgba(255,255,255,.08)]" style={{ rotate: wiper, opacity: wiperOn }}>
+              <span className="absolute right-0 top-1/2 h-[6px] w-[40%] -translate-y-1/2 rounded-full bg-[#070a0b]" />
+            </motion.div>
             <motion.div className="absolute inset-x-[3%] bottom-[11%] top-[19%] sm:inset-x-[6%] sm:top-[18%]" style={{ margin: hudInset }}>
               {['left-0 top-0 border-l-2 border-t-2', 'right-0 top-0 border-r-2 border-t-2', 'bottom-0 left-0 border-b-2 border-l-2', 'bottom-0 right-0 border-b-2 border-r-2'].map((c) => (
                 <span key={c} className={`absolute h-10 w-10 border-[var(--color-yellow)] ${c}`} />
@@ -457,7 +468,7 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
 
         {/* The opening: full screen, before the first scroll */}
         <motion.div
-          style={isStatic ? undefined : { opacity: introOpacity, pointerEvents: intro ? 'auto' : 'none', visibility: prog > 0.13 ? 'hidden' : 'visible' }}
+          style={isStatic ? undefined : { opacity: introOpacity, rotateY: turnAway, transformOrigin: TURN_ORIGIN, pointerEvents: intro ? 'auto' : 'none', visibility: prog > 0.13 ? 'hidden' : 'visible' }}
           className={isStatic ? 'relative z-20 h-[100svh] min-h-[560px]' : 'absolute inset-0 z-20'}
         >
           <div className="absolute inset-0 bg-[var(--color-bg)]" aria-hidden="true" />
@@ -562,7 +573,7 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
         <div ref={areaRef} className="relative z-0 mx-auto mt-3 w-full max-w-[1240px] flex-1 px-3 sm:px-6" style={{ minHeight: isStatic ? 520 : 0 }}>
           <motion.div
             className="absolute left-1/2 top-1/2"
-            style={{ width: L.W * scale, height: L.H * scale, x: '-50%', y: '-50%', opacity: isStatic ? 1 : boardDim, scale: isStatic ? 1 : boardIn, visibility: box ? 'visible' : 'hidden' }}
+            style={{ width: L.W * scale, height: L.H * scale, x: '-50%', y: '-50%', opacity: isStatic ? 1 : boardDim, scale: isStatic ? 1 : boardIn, rotateY: isStatic ? 0 : turnIn, visibility: box ? 'visible' : 'hidden' }}
           >
             <div ref={canvasRef} style={{ width: L.W, height: L.H, transform: `scale(${scale})`, transformOrigin: 'top left', position: 'relative' }}>
               <motion.div style={{ x: boardX, position: 'absolute', inset: 0 }}>
