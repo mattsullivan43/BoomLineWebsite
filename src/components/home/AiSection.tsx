@@ -76,7 +76,7 @@ const CAPABILITIES = [
   { icon: Sparkles, title: 'Ask the whole company', body: 'Questions answered from your own jobs, fleet, invoices and people, not the internet.' },
   { icon: FileScan, title: 'Paper to digital', body: 'Your paper inspection sheets become digital checklists, read by AI and checked by us.' },
   { icon: GraduationCap, title: 'Safety quizzes, written', body: 'Training questions drafted from your own safety topics, ready to review and assign.' },
-  { icon: Link2, title: 'Connect your own AI', body: 'Connect your own ChatGPT or Claude to Boomline, with your approval and your permissions.' },
+  { icon: Link2, title: 'Connect your own AI', body: 'Connect your own ChatGPT, Claude or Grok to Boomline, with your approval and your permissions.' },
 ]
 
 type Phase = 'typing' | 'reading' | 'plan' | 'done'
@@ -310,7 +310,7 @@ export default function AiSection({ asPage = false }: { asPage?: boolean }) {
             ['Works in', 'Dispatch, shop, office and field'],
             ['Works from', 'Your company’s own records'],
             ['Asks first', 'Nothing changes until you confirm'],
-            ['Connect your own AI', 'ChatGPT or Claude, with your approval'],
+            ['Connect your own AI', 'ChatGPT, Claude or Grok, with your approval'],
           ].map(([k, v]) => (
             <div key={k}>
               <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">{k}</dt>
