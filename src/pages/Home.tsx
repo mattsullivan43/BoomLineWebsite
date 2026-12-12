@@ -1,8 +1,7 @@
 import { Button } from 'konsta/react'
 import { useState } from 'react'
-import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import logo from '../assets/boomline-logo.webp'
+import ScrollStory from '../components/story/ScrollStory'
 import FeatureMarquee from '../components/FeatureMarquee'
 import LiveProductShowcase from '../components/LiveProductShowcase'
 import { useDemo } from '../contexts/DemoContext'
@@ -83,77 +82,7 @@ export default function Home() {
   const [selectedRole, setSelectedRole] = useState<string | null>(roles[0].label)
   return (
     <>
-      {/* HERO */}
-      <section className="relative overflow-hidden pt-28 pb-8 sm:pt-32 sm:pb-12">
-        <div className="relative max-w-6xl mx-auto px-6 sm:px-8">
-          <div className="grid md:grid-cols-12 gap-6 items-center rounded-[2rem] border border-white/10 bg-[var(--color-bg-2)] px-5 py-8 sm:p-10 lg:p-12">
-            <div className="md:col-span-7">
-              <motion.h1
-                initial={false}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.05, ease: [0.19, 1, 0.22, 1] }}
-                className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.04em] leading-[1.05] text-white text-balance"
-              >
-                The operating system for{' '}
-                <span
-                  style={{ fontFamily: 'var(--font-accent)', letterSpacing: '0.005em' }}
-                  className="font-semibold text-[var(--color-yellow)]"
-                >
-                  Crane Rental.
-                </span>
-              </motion.h1>
-
-              <motion.p
-                initial={false}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.15, ease: [0.19, 1, 0.22, 1] }}
-                className="mt-6 text-base sm:text-lg text-white/60 max-w-xl leading-relaxed"
-              >
-                Built with trusted field experts, for crane companies.
-                Dispatch, equipment, inspections, certifications, and more
-                &mdash; turn on what you need today, add the rest as you grow.
-              </motion.p>
-
-              <motion.div
-                initial={false}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.25, ease: [0.19, 1, 0.22, 1] }}
-                className="mt-8 flex flex-wrap items-center gap-3"
-              >
-                <Button type="button" inline rounded onClick={openDemo} className="booking-action">
-                Book a demo
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                </Button>
-                <a
-                  href="#features"
-                  className="secondary-action"
-                >
-                  See the platform
-                </a>
-              </motion.div>
-
-            </div>
-
-            <motion.div
-              initial={false}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, delay: 0.2, ease: [0.19, 1, 0.22, 1] }}
-              className="md:col-span-5 flex justify-center md:justify-end"
-            >
-              <div className="relative w-full max-w-[260px] sm:max-w-[340px] md:max-w-[440px]">
-                <img
-                  src={logo}
-                  alt="Boomline"
-                  width={597}
-                  height={600}
-                  fetchPriority="high"
-                  className="relative w-full h-auto"
-                />
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
+      <ScrollStory onDemo={openDemo} />
 
       <FeatureMarquee />
 
