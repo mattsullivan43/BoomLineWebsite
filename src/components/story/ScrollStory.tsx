@@ -10,7 +10,8 @@ import {
   useTransform,
   type MotionValue,
 } from 'framer-motion'
-import { ArrowDown, MessageSquare, PhoneMissed, Pointer, Voicemail } from 'lucide-react'
+import { ArrowDown, Pointer } from 'lucide-react'
+import HeroCrane from './HeroCrane'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { AT, BEATS, CREW, DECOR, JOBS, TALL, TRAY, WIDE, type Job, type Rect, type StoryLayout } from './storyData'
 import { CrewPanel, DecorFace, DispatchHeader, DispatchSummary, JobRow, Phone, ScrapFace, TypedCaption, type RowSlot, type RowState } from './parts'
@@ -26,7 +27,6 @@ function useRange<T extends number | string>(p: MotionValue<number>, input: numb
   return useTransform(p, (v) => f(v))
 }
 
-const WORDS = ['texts.', 'whiteboards.', 'missed calls.', 'sticky notes.', 'spreadsheets.']
 
 /* ------------------------------------------------------------------ */
 /* One job: a scrap of paper that flies into its slot on the board     */
@@ -110,98 +110,6 @@ function Decor({ d, rect, p }: { d: (typeof DECOR)[number]; rect: Rect; p: Motio
     <motion.div style={{ position: 'absolute', left: 0, top: 0, x: rect.x, y, rotate, opacity, width: rect.w, height: rect.h }} aria-hidden="true">
       <DecorFace {...d} />
     </motion.div>
-  )
-}
-
-/* ------------------------------------------------------------------ */
-/* Notifications that keep arriving while the visitor reads the hook   */
-/* ------------------------------------------------------------------ */
-
-const PINGS = [
-  { icon: PhoneMissed, tone: 'text-[#ff6b6b] bg-[#ff4d4f]/15', title: 'Missed call', body: 'Site super · Bridge job' },
-  { icon: MessageSquare, tone: 'text-sky-300 bg-sky-400/15', title: 'Dave · Westside GC', body: 'still good for 6:30??' },
-  { icon: Voicemail, tone: 'text-violet-300 bg-violet-400/15', title: 'Voicemail (2)', body: 'Riverfront PM' },
-  { icon: MessageSquare, tone: 'text-sky-300 bg-sky-400/15', title: 'Mike K.', body: 'who has the 90 tmrw' },
-  { icon: PhoneMissed, tone: 'text-[#ff6b6b] bg-[#ff4d4f]/15', title: 'Missed call (4)', body: 'Unknown number' },
-  { icon: MessageSquare, tone: 'text-sky-300 bg-sky-400/15', title: 'Yard', body: 'boom truck back yet?' },
-]
-
-function PingRain({ on }: { on: boolean }) {
-  const [items, setItems] = useState<{ id: number; k: number; side: number; top: number }[]>([])
-  useEffect(() => {
-    if (!on) return
-    let n = 0
-    const tick = () => {
-      n += 1
-      const id = n
-      setItems((xs) => [...xs.slice(-4), { id, k: n % PINGS.length, side: n % 2, top: 18 + ((n * 37) % 58) }])
-    }
-    const first = window.setTimeout(tick, 900)
-    const iv = window.setInterval(tick, 1300)
-    return () => {
-      window.clearTimeout(first)
-      window.clearInterval(iv)
-    }
-  }, [on])
-  return (
-    <div className="pointer-events-none absolute inset-0 z-10 hidden overflow-hidden md:block" aria-hidden="true">
-      <AnimatePresence>
-        {(on ? items : []).map((it) => {
-          const ping = PINGS[it.k]
-          return (
-            <motion.div
-              key={it.id}
-              initial={{ opacity: 0, y: 30, scale: 0.9, x: it.side ? 40 : -40 }}
-              animate={{ opacity: 1, y: 0, scale: 1, x: 0 }}
-              exit={{ opacity: 0, y: -40, transition: { duration: 0.5 } }}
-              transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-              className="absolute flex w-60 items-center gap-2.5 rounded-2xl bg-[#232b2c]/90 p-2.5 shadow-[0_20px_40px_-15px_rgba(0,0,0,.8)] ring-1 ring-white/10 backdrop-blur"
-              style={{ top: `${it.top}%`, [it.side ? 'right' : 'left']: '3%' }}
-            >
-              <motion.span
-                animate={{ rotate: [0, -12, 12, -8, 8, 0] }}
-                transition={{ duration: 0.5, delay: 0.15 }}
-                className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${ping.tone}`}
-              >
-                <ping.icon size={17} />
-              </motion.span>
-              <span className="min-w-0 text-[12px] leading-tight">
-                <span className="block font-semibold text-white">{ping.title}</span>
-                <span className="block truncate text-white/55">{ping.body}</span>
-              </span>
-              <span className="ml-auto self-start text-[10px] text-white/35">now</span>
-            </motion.div>
-          )
-        })}
-      </AnimatePresence>
-    </div>
-  )
-}
-
-function RotatingWord({ still }: { still: boolean }) {
-  const [i, setI] = useState(0)
-  useEffect(() => {
-    if (still) return
-    const iv = window.setInterval(() => setI((v) => (v + 1) % WORDS.length), 1700)
-    return () => window.clearInterval(iv)
-  }, [still])
-  return (
-    <span className="relative inline-grid justify-items-center overflow-hidden align-bottom">
-      {/* Widest word reserves the space so the line never jumps. */}
-      <span className="invisible col-start-1 row-start-1">missed calls.</span>
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
-          key={WORDS[i]}
-          initial={{ y: '100%', opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: '-100%', opacity: 0 }}
-          transition={{ duration: 0.45, ease: [0.19, 1, 0.22, 1] }}
-          className="col-start-1 row-start-1 text-[var(--color-yellow)]"
-        >
-          {WORDS[i]}
-        </motion.span>
-      </AnimatePresence>
-    </span>
   )
 }
 
@@ -475,11 +383,9 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
   }
 
   // Scroll-linked pieces.
-  const introOpacity = useRange(p, [0.015, 0.08], [1, 0])
-  const introScale = useRange(p, [0, 0.08], [1, 0.92])
-  const introY = useRange(p, [0, 0.08], [0, -60])
-  const boardDim = useRange(p, [0, 0.08], [0.45, 1])
-  const boardBlur = useRange(p, [0, 0.08], ['blur(2px)', 'blur(0px)'])
+  const introOpacity = useRange(p, [0.02, 0.09], [1, 0])
+  const introScale = useRange(p, [0, 0.09], [1, 1.18]) // push into the crane
+  const boardDim = useRange(p, [0.05, 0.1], [0, 1])
   const chromeOpacity = useRange(p, [0.2, 0.32], [0, 1])
   const barWidth = useRange(p, [0, 1], ['0%', '100%'])
 
@@ -494,49 +400,83 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
         <div className="pointer-events-none absolute inset-0 grid-bg mask-fade opacity-70" aria-hidden="true" />
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[70vh] w-[70vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,184,0,.12),transparent)]" aria-hidden="true" />
 
-        {/* The hook: full screen, before the first scroll */}
+        {/* The opening: full screen, before the first scroll */}
         <motion.div
-          style={isStatic ? undefined : { opacity: introOpacity, scale: introScale, y: introY, pointerEvents: intro ? 'auto' : 'none', visibility: prog > 0.1 ? 'hidden' : 'visible' }}
-          className={isStatic ? 'relative z-20 px-6 pt-28 text-center' : 'absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center'}
+          style={isStatic ? undefined : { opacity: introOpacity, scale: introScale, pointerEvents: intro ? 'auto' : 'none', visibility: prog > 0.1 ? 'hidden' : 'visible' }}
+          className={isStatic ? 'relative z-20 h-[100svh] min-h-[560px]' : 'absolute inset-0 z-20'}
         >
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-5 rounded-full border border-white/15 bg-white/[.04] px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/70 sm:text-xs sm:tracking-[0.18em]"
-          >
-            The operating system for crane rental
-          </motion.p>
-          <h1 className="max-w-6xl text-balance font-bold leading-[0.95] tracking-[-0.04em] text-white" style={{ fontSize: 'clamp(2.5rem, 6.4vw, 6.25rem)' }}>
-            Stop running your crane company on
-            <br />
-            <RotatingWord still={isStatic || !intro} />
-          </h1>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5, duration: 0.6 }}
-            className="mt-6 max-w-xl text-base leading-relaxed text-white/65 sm:text-lg"
-          >
-            Dispatch, equipment, inspections, certifications and billing on one board, built with the people who run crane companies.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7, duration: 0.6 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-3"
-          >
-            <Button type="button" inline rounded onClick={onDemo} className="booking-action">
-              Book a demo
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </Button>
-            {!isStatic && (
-              <ScrollPrompt big text="Scroll to see how it works" onClick={() => jumpTo(BEATS[1].start - 0.02)} />
-            )}
-          </motion.div>
+          <div className="absolute inset-0 bg-[var(--color-bg)]" aria-hidden="true" />
+          <div className={wide ? 'absolute right-[-3%] top-1/2 w-[60vw] max-w-[1150px] -translate-y-[44%]' : 'absolute inset-x-[-6%] bottom-14'}>
+            <HeroCrane animate={!isStatic && mounted} compact={!wide} />
+          </div>
+          {/* Keep the words readable over the drawing */}
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,var(--color-bg)_28%,rgba(16,22,23,.6)_55%,transparent_80%)] md:bg-[linear-gradient(90deg,var(--color-bg)_0%,rgba(16,22,23,.88)_34%,transparent_62%)]" aria-hidden="true" />
+          <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(255,255,255,.025)_0_1px,transparent_1px_4px)]" aria-hidden="true" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,.55))]" aria-hidden="true" />
 
+          <div className="relative mx-auto flex h-full max-w-6xl flex-col justify-start px-6 pt-28 sm:px-8 md:justify-center md:pt-0">
+            <motion.p
+              initial={{ opacity: 0, x: -8 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="mb-6 w-fit border-l-2 border-[var(--color-yellow)] pl-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-yellow)] sm:text-xs"
+            >
+              The operating system for crane rental
+            </motion.p>
+            <h1 className="max-w-[15ch] font-bold uppercase leading-[0.92] tracking-[-0.02em] text-white" style={{ fontSize: 'clamp(2.6rem, 5.4vw, 5.25rem)' }}>
+              {['Cranes evolved.', 'Crane software didn’t.'].map((line, i) => (
+                <motion.span
+                  key={line}
+                  className="block"
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.35 + i * 0.25, ease: [0.19, 1, 0.22, 1] }}
+                >
+                  {line}
+                </motion.span>
+              ))}
+              <motion.span
+                className="block text-[var(--color-yellow)]"
+                initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                transition={{ duration: 0.9, delay: 1.2, ease: [0.19, 1, 0.22, 1] }}
+              >
+                Until now.
+              </motion.span>
+            </h1>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.6, duration: 0.6 }}
+              className="mt-6 max-w-md text-base leading-relaxed text-white/70 sm:text-lg"
+            >
+              Modern dispatch, live equipment records and field paperwork, built for crane rental with the people who run it.
+            </motion.p>
+            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.8, duration: 0.5 }} className="mt-8">
+              <Button type="button" inline rounded onClick={onDemo} className="booking-action">
+                Book a demo
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </Button>
+            </motion.div>
+          </div>
+
+          {!isStatic && (
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between px-6 pb-6 sm:px-8 sm:pb-8">
+              <button type="button" onClick={() => jumpTo(BEATS[1].start - 0.02)}
+                className="group inline-flex cursor-pointer items-center gap-2 text-[15px] font-semibold text-white">
+                <span className="border-b border-white/40 pb-0.5 group-hover:border-[var(--color-yellow)]">Scroll to reveal</span>
+                <motion.span animate={{ y: [0, 4, 0] }} transition={{ repeat: Infinity, duration: 1.4 }} className="text-[var(--color-yellow)]" aria-hidden="true">
+                  <ArrowDown size={17} />
+                </motion.span>
+              </button>
+              <button type="button" onClick={skip}
+                className="group inline-flex cursor-pointer items-center gap-1.5 text-[14px] font-medium text-white/70 hover:text-white">
+                <span className="border-b border-white/30 pb-0.5 group-hover:border-white">Skip intro</span>
+                <ArrowDown size={15} aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </motion.div>
-        {!isStatic && <PingRain on={intro && mounted} />}
 
         {/* Caption for the current scene */}
         <div className={isStatic ? 'relative z-10 mx-auto w-full max-w-6xl px-6 pt-8 sm:px-8' : 'relative z-10 mx-auto w-full max-w-6xl px-6 pt-20 sm:px-8 sm:pt-24'}>
@@ -554,7 +494,7 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
         <div ref={areaRef} className="relative z-0 mx-auto mt-3 w-full max-w-[1240px] flex-1 px-3 sm:px-6" style={{ minHeight: isStatic ? 520 : 0 }}>
           <motion.div
             className="absolute left-1/2 top-1/2"
-            style={{ width: L.W * scale, height: L.H * scale, x: '-50%', y: '-50%', opacity: isStatic ? 1 : boardDim, filter: isStatic ? undefined : boardBlur, visibility: box ? 'visible' : 'hidden' }}
+            style={{ width: L.W * scale, height: L.H * scale, x: '-50%', y: '-50%', opacity: isStatic ? 1 : boardDim, visibility: box ? 'visible' : 'hidden' }}
           >
             <div ref={canvasRef} style={{ width: L.W, height: L.H, transform: `scale(${scale})`, transformOrigin: 'top left', position: 'relative' }}>
               <motion.div style={{ x: boardX, position: 'absolute', inset: 0 }}>
@@ -644,8 +584,8 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
           </motion.div>
         </div>
 
-        {/* Skip the story */}
-        {!isStatic && (
+        {/* Skip the story (the opening has its own) */}
+        {!isStatic && !intro && (
           <button
             type="button"
             onClick={skip}
@@ -673,7 +613,7 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
 
         {/* Scene rail */}
         {!isStatic && (
-          <nav aria-label="Story scenes" className="relative z-10 mx-auto mb-3 w-full max-w-6xl px-6 sm:px-8">
+          <nav aria-label="Story scenes" className={`relative z-10 mx-auto mb-3 w-full max-w-6xl px-6 transition-opacity sm:px-8 ${intro ? 'invisible opacity-0' : 'opacity-100'}`}>
             <div className="relative mb-2 h-[2px] overflow-hidden rounded-full bg-white/10">
               <motion.div className="absolute inset-y-0 left-0 bg-[var(--color-yellow)]" style={{ width: barWidth }} />
             </div>

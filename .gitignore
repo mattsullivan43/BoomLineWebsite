@@ -28,3 +28,6 @@ dist-ssr
 
 # Legacy assets (preserved in git history at commit c5dfa35)
 _legacy/
+
+# Stand-in hero images for local preview only (not licensed for the site)
+src/assets/*.local.*
