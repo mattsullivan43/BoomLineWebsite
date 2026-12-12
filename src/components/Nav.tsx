@@ -7,6 +7,7 @@ import { useDemo } from '../contexts/DemoContext'
 const links = [
   { to: '/', label: 'Home' },
   { to: '/features', label: 'Features' },
+  { to: '/ai', label: 'AI' },
   { to: '/about', label: 'About' },
 ]
 

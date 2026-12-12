@@ -47,6 +47,13 @@ export const pages: PageMeta[] = [
     },
   },
   {
+    path: '/ai',
+    title: 'Boomline AI | AI Built Into Crane Rental Software | Boomline',
+    description:
+      'Boomline AI works inside dispatch, the shop, the office and the field: it assigns crews, opens work orders and drafts invoices from your own records, and waits for your OK.',
+    source: 'src/pages/Ai.tsx',
+  },
+  {
     path: '/demo',
     title: 'Book a Demo | Crane Rental Software | Boomline',
     description:

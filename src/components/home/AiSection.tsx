@@ -218,7 +218,8 @@ function Demo({ s, auto, onFinished }: { s: Scenario; auto: boolean; onFinished:
   )
 }
 
-export default function AiSection() {
+export default function AiSection({ asPage = false }: { asPage?: boolean }) {
+  const Title = asPage ? 'h1' : 'h2'
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { amount: 0.35 })
   const [idx, setIdx] = useState(0)
@@ -233,20 +234,21 @@ export default function AiSection() {
   }
 
   return (
-    <section id="ai" aria-labelledby="ai-title" className="relative overflow-hidden border-t border-white/5 py-16 sm:py-24">
+    <section id="ai" aria-labelledby="ai-title" className={`relative overflow-hidden py-16 sm:py-24 ${asPage ? 'pt-28 sm:pt-36' : 'border-t border-white/5'}`}>
       <div className="pointer-events-none absolute -right-40 top-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(255,184,0,.10),transparent)]" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-6xl gap-12 px-6 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
         <div>
           <p className="mb-5 w-fit border-l-2 border-[var(--color-yellow)] pl-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-yellow)] sm:text-xs">
-            Boomline AI · built into the platform
+            Crane software foundation · modern AI
           </p>
-          <h2 id="ai-title" className="font-bold uppercase leading-[0.92] tracking-[-0.02em] text-white" style={{ fontSize: 'clamp(2.4rem, 5vw, 4.5rem)' }}>
-            AI that does the work.
-            <span className="block text-white/45">Not just talks about it.</span>
-          </h2>
+          <Title id="ai-title" className="font-bold uppercase leading-[0.92] tracking-[-0.02em] text-white" style={{ fontSize: 'clamp(2.4rem, 5vw, 4.5rem)' }}>
+            Built for cranes.
+            <span className="block text-[var(--color-yellow)]">Powered by modern AI.</span>
+          </Title>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-white/70 sm:text-lg">
-            Boomline AI works inside your dispatch board, shop, office and field paperwork. Say what needs to happen and it does
-            it in your records. You stay in charge: it shows you the plan and waits for your OK.
+            Boomline is crane rental software first: dispatch, equipment, inspections, certifications and billing, built with
+            the people who run crane companies. Modern AI runs on that foundation, so it knows your jobs, cranes and crews, and
+            it does the work, not just the talking. It shows you the plan and waits for your OK.
           </p>
 
           <div role="tablist" aria-label="Examples" className="mt-8 flex flex-wrap gap-2">

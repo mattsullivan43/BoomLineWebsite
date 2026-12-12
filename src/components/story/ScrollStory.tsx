@@ -450,7 +450,7 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
               transition={{ delay: 1.6, duration: 0.6 }}
               className="mt-6 max-w-md text-base leading-relaxed text-white/70 sm:text-lg"
             >
-              Modern dispatch, live equipment records and field paperwork, built for crane rental with the people who run it.
+              Crane rental software built from the ground up, with modern AI built in. Dispatch, equipment and field paperwork on one platform.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.8, duration: 0.5 }} className="mt-8">
               <Button type="button" inline rounded onClick={onDemo} className="booking-action">

@@ -1,4 +1,3 @@
-import AiSection from '../components/home/AiSection'
 import { Button } from 'konsta/react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -84,7 +83,6 @@ export default function Home() {
   return (
     <>
       <ScrollStory onDemo={openDemo} />
-      <AiSection />
 
       <FeatureMarquee />
 
