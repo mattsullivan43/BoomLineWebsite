@@ -1,29 +1,21 @@
-import { createContext, useContext, useState } from 'react'
+import { createContext, useContext, useMemo } from 'react'
 import type { ReactNode } from 'react'
-import DemoModal from '../components/DemoModal'
+import { useNavigate } from 'react-router-dom'
 
 type DemoCtx = {
   open: () => void
-  close: () => void
 }
 
-const Ctx = createContext<DemoCtx>({ open: () => {}, close: () => {} })
+// Every "Book a demo" goes to the /demo page: details first, then a time.
+const Ctx = createContext<DemoCtx>({ open: () => {} })
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useDemo() {
   return useContext(Ctx)
 }
 
 export function DemoProvider({ children }: { children: ReactNode }) {
-  const [isOpen, setIsOpen] = useState(false)
-  return (
-    <Ctx.Provider
-      value={{
-        open: () => setIsOpen(true),
-        close: () => setIsOpen(false),
-      }}
-    >
-      {children}
-      <DemoModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
-    </Ctx.Provider>
-  )
+  const navigate = useNavigate()
+  const value = useMemo(() => ({ open: () => navigate('/demo') }), [navigate])
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

@@ -47,6 +47,13 @@ export const pages: PageMeta[] = [
     },
   },
   {
+    path: '/demo',
+    title: 'Book a Demo | Crane Rental Software | Boomline',
+    description:
+      'Book a Boomline demo. Show us how your crane company runs a day today, see the same day on one board, and pick a time that works.',
+    source: 'src/pages/Demo.tsx',
+  },
+  {
     path: '/crane-dispatch-software',
     title: 'Crane Dispatch & Scheduling Software | Boomline',
     description:

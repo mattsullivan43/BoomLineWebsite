@@ -186,7 +186,7 @@ function RotatingWord({ still }: { still: boolean }) {
     return () => window.clearInterval(iv)
   }, [still])
   return (
-    <span className="relative inline-grid overflow-hidden align-bottom">
+    <span className="relative inline-grid justify-items-center overflow-hidden align-bottom">
       {/* Widest word reserves the space so the line never jumps. */}
       <span className="invisible col-start-1 row-start-1">missed calls.</span>
       <AnimatePresence mode="popLayout" initial={false}>
@@ -210,7 +210,7 @@ function RotatingWord({ still }: { still: boolean }) {
 /* ------------------------------------------------------------------ */
 
 // Styled like the product's outlined buttons (e.g. "Copy from previous day").
-function ScrollPrompt({ text, onClick }: { text: string; onClick: () => void }) {
+function ScrollPrompt({ text, onClick, big }: { text: string; onClick: () => void; big?: boolean }) {
   return (
     <motion.button
       type="button"
@@ -219,9 +219,15 @@ function ScrollPrompt({ text, onClick }: { text: string; onClick: () => void }) 
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 8 }}
       transition={{ duration: 0.3 }}
-      className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-white/20 bg-[#182021] px-4 text-[13px] font-semibold text-white hover:border-white/40"
+      className={
+        big
+          ? 'inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-xl border border-[var(--color-yellow)]/70 bg-[#182021] px-5 text-[15px] font-semibold text-white shadow-[0_0_40px_-12px_rgba(255,184,0,.5)] hover:border-[var(--color-yellow)]'
+          : 'inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-white/20 bg-[#182021] px-4 text-[13px] font-semibold text-white hover:border-white/40'
+      }
     >
-      <ArrowDown size={15} />
+      <motion.span animate={{ y: [0, 3, 0] }} transition={{ repeat: Infinity, duration: 1.4, ease: 'easeInOut' }} className="text-[var(--color-yellow)]" aria-hidden="true">
+        <ArrowDown size={big ? 18 : 15} />
+      </motion.span>
       {text}
     </motion.button>
   )
@@ -453,6 +459,13 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
     return () => window.clearTimeout(t)
   }, [coachOn, trayIds, toBoard])
 
+  const skip = () => {
+    const el = sectionRef.current
+    if (!el) return
+    // 'instant': the site's CSS smooth scrolling would otherwise play the whole story on the way past.
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + el.offsetHeight, behavior: 'instant' })
+  }
+
   const jumpTo = (start: number) => {
     const el = sectionRef.current
     if (!el || isStatic) return
@@ -494,8 +507,10 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
           >
             The operating system for crane rental
           </motion.p>
-          <h1 className="max-w-6xl text-balance font-bold leading-[0.95] tracking-[-0.04em] text-white" style={{ fontSize: 'clamp(2.75rem, 8.2vw, 7.5rem)' }}>
-            Stop running your crane company on <RotatingWord still={isStatic || !intro} />
+          <h1 className="max-w-6xl text-balance font-bold leading-[0.95] tracking-[-0.04em] text-white" style={{ fontSize: 'clamp(2.5rem, 6.4vw, 6.25rem)' }}>
+            Stop running your crane company on
+            <br />
+            <RotatingWord still={isStatic || !intro} />
           </h1>
           <motion.p
             initial={{ opacity: 0 }}
@@ -516,16 +531,10 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </Button>
             {!isStatic && (
-              <button type="button" onClick={() => jumpTo(BEATS[1].start - 0.02)} className="secondary-action cursor-pointer">
-                Watch the day come together
-              </button>
+              <ScrollPrompt big text="Scroll to see how it works" onClick={() => jumpTo(BEATS[1].start - 0.02)} />
             )}
           </motion.div>
-          {!isStatic && (
-            <div className="absolute bottom-16 left-1/2 -translate-x-1/2 sm:bottom-20">
-              <ScrollPrompt text="Scroll to see how it works" onClick={() => jumpTo(BEATS[1].start - 0.02)} />
-            </div>
-          )}
+
         </motion.div>
         {!isStatic && <PingRain on={intro && mounted} />}
 
@@ -577,6 +586,13 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
                   />
                 ))}
                 <motion.div style={{ position: 'absolute', left: L.tray.x, top: L.tray.y, width: L.tray.w, height: L.tray.h, opacity: chromeOpacity }}>
+                  <motion.div
+                    className="h-full"
+                    animate={{ opacity: wide && phoneOpen ? 0 : 1 }}
+                    transition={{ duration: 0.2 }}
+                    style={{ pointerEvents: wide && phoneOpen ? 'none' : undefined }}
+                    inert={wide && phoneOpen}
+                  >
                   <CrewPanel
                     ids={trayIds}
                     armed={armed}
@@ -589,6 +605,7 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
                       setArmed((a) => (a === id ? null : id))
                     }}
                   />
+                  </motion.div>
                 </motion.div>
                 {coachOn && coach && <Coach from={coach.from} to={coach.to} label={CREW[trayIds[0]].name} />}
                 {drag?.moved && (
@@ -626,6 +643,17 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
             </div>
           </motion.div>
         </div>
+
+        {/* Skip the story */}
+        {!isStatic && (
+          <button
+            type="button"
+            onClick={skip}
+            className="absolute right-4 top-[5.25rem] z-30 inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-white/20 bg-[#182021]/90 px-3 text-[12px] font-semibold text-white/80 hover:border-white/40 hover:text-white sm:right-8 sm:top-24"
+          >
+            Skip <ArrowDown size={13} />
+          </button>
+        )}
 
         {/* Nudge when the visitor stops partway */}
         {!isStatic && (

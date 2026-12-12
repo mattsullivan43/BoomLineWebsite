@@ -9,6 +9,7 @@ const Home = lazy(() => import('./pages/Home'))
 const About = lazy(() => import('./pages/About'))
 const Features = lazy(() => import('./pages/Features'))
 const Terms = lazy(() => import('./pages/Terms'))
+const Demo = lazy(() => import('./pages/Demo'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 const CraneDispatchSoftware = lazy(() => import('./pages/solutions/CraneDispatchSoftware'))
 const CraneFieldTicketSoftware = lazy(() => import('./pages/solutions/CraneFieldTicketSoftware'))
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/features" element={<Features />} />
           <Route path="/about" element={<About />} />
+          <Route path="/demo" element={<Demo />} />
           <Route path="/crane-dispatch-software" element={<CraneDispatchSoftware />} />
           <Route path="/crane-field-ticket-software" element={<CraneFieldTicketSoftware />} />
           <Route path="/crane-certification-tracking" element={<CraneCertificationTracking />} />

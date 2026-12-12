@@ -491,12 +491,12 @@ export function Phone({
             {sent && field && (
               <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-2 space-y-1.5">
                 {[
-                  { icon: ClipboardCheck, text: 'Daily inspection', done: 'Submitted' },
+                  { icon: ClipboardCheck, text: 'Inspection', done: 'Submitted' },
                   { icon: FileSignature, text: 'Field ticket', done: 'Signed' },
                 ].map((r) => (
                   <div key={r.text} className="flex items-center justify-between rounded-xl bg-[#1f2728] px-3 py-2 text-[11px] ring-1 ring-white/10">
-                    <span className="flex items-center gap-1.5 text-white/85"><r.icon size={12} /> {r.text}</span>
-                    <span className="flex items-center gap-1 font-semibold text-emerald-300"><CircleCheck size={11} /> {r.done}</span>
+                    <span className="flex items-center gap-1.5 whitespace-nowrap text-white/85"><r.icon size={12} /> {r.text}</span>
+                    <span className="flex items-center gap-1 whitespace-nowrap font-semibold text-emerald-300"><CircleCheck size={11} /> {r.done}</span>
                   </div>
                 ))}
               </motion.div>

@@ -167,7 +167,7 @@ export const WIDE: StoryLayout = {
     { x: 660, y: 60, w: 160, h: 96, r: -8 },
   ],
   tray: { x: 840, y: 54, w: 340, h: 464 },
-  phone: { x: 912, y: 56, w: 236, h: 470 },
+  phone: { x: 892, y: 54, w: 236, h: 464 }, // centered over the crew panel, which hides under it
 }
 
 export const TALL: StoryLayout = {
