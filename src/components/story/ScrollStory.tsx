@@ -392,7 +392,7 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
     const k = Math.min(1, Math.max(0, v / 0.11))
     return Math.pow(28, Math.pow(k, 1.5))
   })
-  const glass = useRange<number>(p, [0.07, 0.1], [0, 0.55])
+  const glass = useRange<number>(p, [0.075, 0.1], [0, 0.85])
   // The camera turns round in the seat: the crane view swings away, the view out of the windshield swings in
   const TURN_ORIGIN = '50% 50% -900px'
   const turnAway = useRange<number>(p, [0.09, 0.115], [0, -85])
@@ -409,23 +409,34 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
   const craneRef = useRef<HTMLDivElement>(null)
   const [cabShift, setCabShift] = useState({ x: 0, y: 0 })
   useEffect(() => {
+    // Layout positions only (offsetLeft/Top ignore transforms and the scroll position).
     const measure = () => {
-      const box = craneRef.current?.parentElement?.getBoundingClientRect()
-      const stage = craneRef.current?.closest('[data-stage]')?.getBoundingClientRect()
-      if (!box || !stage || !box.width) return
-      setCabShift({
-        x: stage.left + stage.width / 2 - (box.left + 0.7325 * box.width),
-        y: stage.top + stage.height / 2 - (box.top + 0.484 * box.height),
+      const box = craneRef.current?.parentElement
+      const layer = box?.offsetParent as HTMLElement | null
+      if (!box || !layer || !box.offsetWidth) return
+      const w = box.offsetWidth
+      const h = box.offsetHeight
+      const [tx, ty] = [...getComputedStyle(box).translate.split(' '), '0', '0'].slice(0, 2).map((v, i) => {
+        const n = parseFloat(v) || 0
+        return v.endsWith('%') ? (n / 100) * (i === 0 ? w : h) : n
       })
+      const cabX = box.offsetLeft + tx + 0.7325 * w
+      const cabY = box.offsetTop + ty + 0.486 * h
+      setCabShift({ x: layer.offsetWidth / 2 - cabX, y: layer.offsetHeight / 2 - cabY })
     }
     measure()
+    const ro = new ResizeObserver(measure)
+    if (craneRef.current?.parentElement) ro.observe(craneRef.current.parentElement)
     window.addEventListener('resize', measure)
-    return () => window.removeEventListener('resize', measure)
+    return () => {
+      ro.disconnect()
+      window.removeEventListener('resize', measure)
+    }
   }, [layout.kind])
   const cabPull = useRange<number>(p, [0, 0.08], [0, 1])
   const cabX = useTransform(cabPull, (k) => k * cabShift.x)
   const cabY = useTransform(cabPull, (k) => k * cabShift.y)
-  const introOpacity = useRange(p, [0.1, 0.116], [1, 0])
+  const introOpacity = useRange(p, [0.096, 0.108], [1, 0])
   const boardDim = useRange(p, [0.108, 0.13], [0, 1])
   const boardIn = useRange(p, [0.105, 0.145], [1.12, 1])
   const chromeOpacity = useRange(p, [0.2, 0.32], [0, 1])
@@ -469,7 +480,7 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
         {/* The opening: full screen, before the first scroll */}
         <motion.div
           style={isStatic ? undefined : { opacity: introOpacity, rotateY: turnAway, transformOrigin: TURN_ORIGIN, pointerEvents: intro ? 'auto' : 'none', visibility: prog > 0.13 ? 'hidden' : 'visible' }}
-          className={isStatic ? 'relative z-20 h-[100svh] min-h-[560px]' : 'absolute inset-0 z-20'}
+          className={isStatic ? 'relative z-20 h-[100svh] min-h-[560px]' : 'absolute inset-0 z-20 overflow-hidden'}
         >
           <div className="absolute inset-0 bg-[var(--color-bg)]" aria-hidden="true" />
           <div className={wide ? 'absolute right-[-3%] top-1/2 w-[60vw] max-w-[1150px] -translate-y-[44%]' : 'absolute inset-x-[-6%] bottom-14'}>
