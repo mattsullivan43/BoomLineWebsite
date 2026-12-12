@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, type MotionValue } from 'framer-motion'
 
 // The opening crane: a cut-out photo on black with live readouts pinned to it.
 //
@@ -19,7 +19,7 @@ const READOUTS: Readout[] = [
   { at: [82, 88], card: [58, 99], label: 'Service', value: '42 hrs to next' },
 ]
 
-export default function HeroCrane({ animate, compact }: { animate: boolean; compact: boolean }) {
+export default function HeroCrane({ animate, compact, overlay }: { animate: boolean; compact: boolean; overlay?: MotionValue<number> }) {
   if (!SRC) return null
   return (
     <motion.div
@@ -42,6 +42,7 @@ export default function HeroCrane({ animate, compact }: { animate: boolean; comp
         className="relative h-full w-full select-none object-contain mix-blend-lighten [mask-image:radial-gradient(ellipse_75%_75%_at_50%_50%,#000_70%,transparent_100%)]"
       />
       {!compact && (
+        <motion.div className="pointer-events-none absolute inset-0" style={overlay ? { opacity: overlay } : undefined}>
         <>
           <svg className="absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none">
             {READOUTS.map((r, i) => (
@@ -86,6 +87,7 @@ export default function HeroCrane({ animate, compact }: { animate: boolean; comp
             </div>
           ))}
         </>
+        </motion.div>
       )}
     </motion.div>
   )

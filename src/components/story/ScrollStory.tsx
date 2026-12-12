@@ -12,6 +12,7 @@ import {
 } from 'framer-motion'
 import { ArrowDown, Pointer } from 'lucide-react'
 import HeroCrane from './HeroCrane'
+
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { AT, BEATS, CREW, DECOR, JOBS, TALL, TRAY, WIDE, type Job, type Rect, type StoryLayout } from './storyData'
 import { CrewPanel, DecorFace, DispatchHeader, DispatchSummary, JobRow, Phone, ScrapFace, TypedCaption, type RowSlot, type RowState } from './parts'
@@ -226,7 +227,7 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
   })
   useEffect(() => () => window.clearTimeout(idleTimer.current), [])
 
-  const intro = prog < 0.08
+  const intro = prog < 0.105
   const formed = prog >= AT.formed
   const crewShown = prog >= AT.crew
   const sent = prog >= AT.sent || userSent
@@ -383,9 +384,44 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
   }
 
   // Scroll-linked pieces.
-  const introOpacity = useRange(p, [0.02, 0.09], [1, 0])
-  const introScale = useRange(p, [0, 0.09], [1, 1.18]) // push into the crane
-  const boardDim = useRange(p, [0.05, 0.1], [0, 1])
+  // The opening: the words clear, the camera pushes into the operator's cab, and the story opens through the glass
+  const textFade = useRange(p, [0, 0.035], [1, 0])
+  const textX = useRange(p, [0, 0.04], [0, -80])
+  const readoutFade = useRange<number>(p, [0, 0.02], [1, 0])
+  const cabZoom = useTransform(p, (v) => {
+    const k = Math.min(1, Math.max(0, v / 0.11))
+    return Math.pow(28, Math.pow(k, 1.5))
+  })
+  const glass = useRange(p, [0.07, 0.1], [0, 1])
+  // In the seat: the cab display boots up around the story (corners snap in, a scan line sweeps)
+  const hud = useRange<number>(p, [0.1, 0.115, 0.2, 0.26], [0, 1, 1, 0])
+  const hudInset = useRange(p, [0.1, 0.12], ['18%', '0%'])
+  const scanY = useRange(p, [0.105, 0.135], ['0%', '100%'])
+  const scanOn = useRange<number>(p, [0.104, 0.108, 0.13, 0.136], [0, 1, 1, 0])
+  // Bring the cab window to the middle of the screen as the camera pushes in.
+  // Measured on the crane's positioning box, which the zoom does not move.
+  const craneRef = useRef<HTMLDivElement>(null)
+  const [cabShift, setCabShift] = useState({ x: 0, y: 0 })
+  useEffect(() => {
+    const measure = () => {
+      const box = craneRef.current?.parentElement?.getBoundingClientRect()
+      const stage = craneRef.current?.closest('[data-stage]')?.getBoundingClientRect()
+      if (!box || !stage || !box.width) return
+      setCabShift({
+        x: stage.left + stage.width / 2 - (box.left + 0.7325 * box.width),
+        y: stage.top + stage.height / 2 - (box.top + 0.484 * box.height),
+      })
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [layout.kind])
+  const cabPull = useRange<number>(p, [0, 0.08], [0, 1])
+  const cabX = useTransform(cabPull, (k) => k * cabShift.x)
+  const cabY = useTransform(cabPull, (k) => k * cabShift.y)
+  const introOpacity = useRange(p, [0.1, 0.125], [1, 0])
+  const boardDim = useRange(p, [0.105, 0.135], [0, 1])
+  const boardIn = useRange(p, [0.105, 0.145], [1.12, 1])
   const chromeOpacity = useRange(p, [0.2, 0.32], [0, 1])
   const barWidth = useRange(p, [0, 1], ['0%', '100%'])
 
@@ -394,27 +430,59 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
   const L = layout
 
   return (
-    <section ref={sectionRef} aria-label="How Boomline runs a crane company's day" className="relative" style={{ height: isStatic ? undefined : '540vh' }}>
-      <div className={isStatic ? 'relative flex min-h-[100svh] flex-col overflow-hidden' : 'sticky top-0 flex h-[100svh] flex-col overflow-hidden'}>
+    <section ref={sectionRef} aria-label="How Boomline runs a crane company's day" className="relative" style={{ height: isStatic ? undefined : '600vh' }}>
+      <div className={isStatic ? 'relative flex min-h-[100svh] flex-col overflow-hidden' : 'sticky top-0 flex h-[100svh] flex-col overflow-hidden'} data-stage>
         {/* Backdrop */}
         <div className="pointer-events-none absolute inset-0 grid-bg mask-fade opacity-70" aria-hidden="true" />
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[70vh] w-[70vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,184,0,.12),transparent)]" aria-hidden="true" />
 
+        {/* In the operator's seat: the cab display boots up around the story */}
+        {!isStatic && (
+          <motion.div className="pointer-events-none absolute inset-0 z-[1]" style={{ opacity: hud }} aria-hidden="true">
+            {/* cab pillars at the edges of the view */}
+            <div className="absolute inset-y-0 left-0 w-[6vw] bg-[linear-gradient(90deg,#050707,transparent)]" />
+            <div className="absolute inset-y-0 right-0 w-[6vw] bg-[linear-gradient(270deg,#050707,transparent)]" />
+            <motion.div className="absolute inset-x-[3%] bottom-[11%] top-[19%] sm:inset-x-[6%] sm:top-[18%]" style={{ margin: hudInset }}>
+              {['left-0 top-0 border-l-2 border-t-2', 'right-0 top-0 border-r-2 border-t-2', 'bottom-0 left-0 border-b-2 border-l-2', 'bottom-0 right-0 border-b-2 border-r-2'].map((c) => (
+                <span key={c} className={`absolute h-10 w-10 border-[var(--color-yellow)] ${c}`} />
+              ))}
+              <div className="absolute left-4 right-4 top-2 hidden justify-between font-mono sm:flex text-[10px] uppercase tracking-[0.2em] text-[var(--color-yellow)]/80">
+                <span>Boomline · cab display</span>
+                <span className="hidden sm:inline">Unit 250 · 5:41 AM · online</span>
+              </div>
+              <motion.div className="absolute inset-x-0 h-px bg-[var(--color-yellow)] shadow-[0_0_18px_4px_rgba(255,184,0,.45)]" style={{ top: scanY, opacity: scanOn }} />
+            </motion.div>
+          </motion.div>
+        )}
+
         {/* The opening: full screen, before the first scroll */}
         <motion.div
-          style={isStatic ? undefined : { opacity: introOpacity, scale: introScale, pointerEvents: intro ? 'auto' : 'none', visibility: prog > 0.1 ? 'hidden' : 'visible' }}
+          style={isStatic ? undefined : { opacity: introOpacity, pointerEvents: intro ? 'auto' : 'none', visibility: prog > 0.13 ? 'hidden' : 'visible' }}
           className={isStatic ? 'relative z-20 h-[100svh] min-h-[560px]' : 'absolute inset-0 z-20'}
         >
           <div className="absolute inset-0 bg-[var(--color-bg)]" aria-hidden="true" />
           <div className={wide ? 'absolute right-[-3%] top-1/2 w-[60vw] max-w-[1150px] -translate-y-[44%]' : 'absolute inset-x-[-6%] bottom-14'}>
-            <HeroCrane animate={!isStatic && mounted} compact={!wide} />
+            <motion.div ref={craneRef} style={isStatic ? undefined : { x: cabX, y: cabY, scale: cabZoom, transformOrigin: '73.25% 48.4%' }}>
+              <HeroCrane animate={!isStatic && mounted} compact={!wide} overlay={isStatic ? undefined : readoutFade} />
+            </motion.div>
           </div>
+          {/* Through the cab glass: tint as the camera arrives, then the story opens */}
+          {!isStatic && (
+            <motion.div
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,184,0,.10),transparent_60%),linear-gradient(var(--color-bg),var(--color-bg))]"
+              style={{ opacity: glass }}
+              aria-hidden="true"
+            />
+          )}
           {/* Keep the words readable over the drawing */}
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,var(--color-bg)_28%,rgba(16,22,23,.6)_55%,transparent_80%)] md:bg-[linear-gradient(90deg,var(--color-bg)_0%,rgba(16,22,23,.88)_34%,transparent_62%)]" aria-hidden="true" />
+          <motion.div style={isStatic ? undefined : { opacity: textFade }} className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,var(--color-bg)_28%,rgba(16,22,23,.6)_55%,transparent_80%)] md:bg-[linear-gradient(90deg,var(--color-bg)_0%,rgba(16,22,23,.88)_34%,transparent_62%)]" aria-hidden="true" />
           <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(255,255,255,.025)_0_1px,transparent_1px_4px)]" aria-hidden="true" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,.55))]" aria-hidden="true" />
 
-          <div className="relative flex h-full max-w-[46rem] flex-col justify-start px-6 pt-28 sm:px-10 md:justify-center md:pt-0 lg:pl-16 xl:pl-20">
+          <motion.div
+            style={isStatic ? undefined : { opacity: textFade, x: textX }}
+            className="relative flex h-full max-w-[46rem] flex-col justify-start px-6 pt-28 sm:px-10 md:justify-center md:pt-0 lg:pl-16 xl:pl-20"
+          >
             <motion.p
               initial={{ opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
@@ -458,11 +526,11 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </Button>
             </motion.div>
-          </div>
+          </motion.div>
 
           {!isStatic && (
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between px-6 pb-6 sm:px-8 sm:pb-8">
-              <button type="button" onClick={() => jumpTo(BEATS[1].start - 0.02)}
+            <motion.div style={{ opacity: textFade }} className="absolute inset-x-0 bottom-0 flex items-end justify-between px-6 pb-6 sm:px-8 sm:pb-8">
+              <button type="button" onClick={() => jumpTo(0.15)}
                 className="group inline-flex cursor-pointer items-center gap-2 text-[15px] font-semibold text-white">
                 <span className="border-b border-white/40 pb-0.5 group-hover:border-[var(--color-yellow)]">Scroll to reveal</span>
                 <motion.span animate={{ y: [0, 4, 0] }} transition={{ repeat: Infinity, duration: 1.4 }} className="text-[var(--color-yellow)]" aria-hidden="true">
@@ -474,7 +542,7 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
                 <span className="border-b border-white/30 pb-0.5 group-hover:border-white">Skip intro</span>
                 <ArrowDown size={15} aria-hidden="true" />
               </button>
-            </div>
+            </motion.div>
           )}
         </motion.div>
 
@@ -494,7 +562,7 @@ export default function ScrollStory({ onDemo }: { onDemo: () => void }) {
         <div ref={areaRef} className="relative z-0 mx-auto mt-3 w-full max-w-[1240px] flex-1 px-3 sm:px-6" style={{ minHeight: isStatic ? 520 : 0 }}>
           <motion.div
             className="absolute left-1/2 top-1/2"
-            style={{ width: L.W * scale, height: L.H * scale, x: '-50%', y: '-50%', opacity: isStatic ? 1 : boardDim, visibility: box ? 'visible' : 'hidden' }}
+            style={{ width: L.W * scale, height: L.H * scale, x: '-50%', y: '-50%', opacity: isStatic ? 1 : boardDim, scale: isStatic ? 1 : boardIn, visibility: box ? 'visible' : 'hidden' }}
           >
             <div ref={canvasRef} style={{ width: L.W, height: L.H, transform: `scale(${scale})`, transformOrigin: 'top left', position: 'relative' }}>
               <motion.div style={{ x: boardX, position: 'absolute', inset: 0 }}>
