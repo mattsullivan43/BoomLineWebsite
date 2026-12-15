@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { canonicalUrl, metaFor, notFoundMeta } from '../seo'
+import { canonicalUrl, metaFor, notFoundMeta, SITE_URL } from '../seo'
 
 // Keeps <head> in sync on client-side navigation. The initial values are
 // baked into each prerendered HTML file by scripts/prerender.mjs.
@@ -22,6 +22,10 @@ export default function RouteMeta() {
     setAttr('meta[property="og:description"]', 'content', description)
     setAttr('meta[name="twitter:title"]', 'content', title)
     setAttr('meta[name="twitter:description"]', 'content', description)
+    const image = page?.image ?? `${SITE_URL}/og-image.png`
+    setAttr('meta[property="og:type"]', 'content', page?.ogType ?? 'website')
+    setAttr('meta[property="og:image"]', 'content', image)
+    setAttr('meta[name="twitter:image"]', 'content', image)
     if (page) {
       setAttr('link[rel="canonical"]', 'href', canonicalUrl(page.path))
       setAttr('meta[property="og:url"]', 'content', canonicalUrl(page.path))

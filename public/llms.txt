@@ -9,6 +9,7 @@ Generic field-service software wasn't built for crane rental. It doesn't properl
 - [Home](https://boomline.co/): The operating system for crane rental.
 - [Features](https://boomline.co/features): Everything from dispatch to the back office.
 - [About](https://boomline.co/about): Software written by people who actually run cranes.
+- [Blog](https://boomline.co/blog): Practical guides for crane rental companies on inspections, operator certification, dispatch, field tickets and maintenance.
 - [Terms & Conditions](https://boomline.co/terms)
 - [Privacy Policy](https://boomline.app/privacy)
 

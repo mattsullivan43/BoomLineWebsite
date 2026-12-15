@@ -50,6 +50,7 @@ export default function Footer() {
               {solutionLinks.map((link) => (
                 <li key={link.to}><Link to={link.to} className="hover:text-white">{link.label}</Link></li>
               ))}
+              <li><Link to="/blog" className="hover:text-white">Blog</Link></li>
             </ul>
           </div>
 

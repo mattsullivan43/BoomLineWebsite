@@ -4,9 +4,11 @@
 //
 // Output uses flat files (dist/features.html, not dist/features/index.html)
 // so GitHub Pages serves /features directly instead of 301-ing to /features/.
+// Blog posts follow the same rule one level down: dist/blog.html for /blog and
+// dist/blog/<slug>.html for /blog/<slug>.
 
 import { execSync } from 'node:child_process'
-import { readFileSync, writeFileSync, rmSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
@@ -22,9 +24,15 @@ const template = readFileSync(path.join(dist, 'index.html'), 'utf8')
 const manifestPath = path.join(dist, '.vite', 'manifest.json')
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
 
+// Virtual modules (blog post bodies) are keyed by their sanitized id.
+function manifestKey(source) {
+  if (manifest[source]) return source
+  return Object.keys(manifest).find((k) => manifest[k].src === source || manifest[k].name === source.replace(/[^\w-]+/g, '_'))
+}
+
 // The page's own chunk plus the shared chunks it imports, so the browser
 // fetches them alongside the main bundle instead of after it.
-function preloadsFor(source) {
+function preloadsFor(...sources) {
   const files = new Set()
   const walk = (key) => {
     const entry = manifest[key]
@@ -32,8 +40,11 @@ function preloadsFor(source) {
     files.add(entry.file)
     for (const imp of entry.imports ?? []) walk(imp)
   }
-  walk(source)
-  if (!files.size) throw new Error(`No chunk in the Vite manifest for ${source}`)
+  for (const source of sources) {
+    const key = manifestKey(source)
+    if (!key) throw new Error(`No chunk in the Vite manifest for ${source}`)
+    walk(key)
+  }
   return [...files].map((f) => `<link rel="modulepreload" crossorigin href="/${f}" />`)
 }
 
@@ -57,12 +68,30 @@ function headTags({ title, description, canonical, robots, extra = [] }) {
     .join('\n    ')
 }
 
-function fill(head, html) {
+// Tags that index.html carries for every page; pages that set `ogType` or
+// `image` (blog posts) get their own values swapped in.
+const OG_TYPE = '<meta property="og:type" content="website" />'
+const SITE_IMAGE = `${SITE_URL}/og-image.png`
+const IMAGE_SIZE = /\s*<meta property="og:image:(width|height|alt)"[^>]*>/g
+
+function fill(head, html, page = {}) {
   if (!template.includes('<!--app-head-->') || !template.includes('<!--app-html-->')) {
     throw new Error('index.html is missing <!--app-head--> or <!--app-html--> placeholders')
   }
-  return template.replace('<!--app-head-->', head).replace('<!--app-html-->', html)
+  let out = template
+  if (page.ogType) {
+    if (!out.includes(OG_TYPE)) throw new Error('index.html is missing the og:type tag')
+    out = out.replace(OG_TYPE, `<meta property="og:type" content="${page.ogType}" />`)
+  }
+  if (page.image) {
+    if (!out.includes(SITE_IMAGE)) throw new Error('index.html is missing the og:image tag')
+    // The size / alt tags describe the site image, not this page's.
+    out = out.replaceAll(`content="${SITE_IMAGE}"`, `content="${esc(page.image)}"`).replace(IMAGE_SIZE, '')
+  }
+  return out.replace('<!--app-head-->', () => head).replace('<!--app-html-->', () => html)
 }
+
+const fileFor = (pagePath) => (pagePath === '/' ? 'index.html' : `${pagePath.slice(1)}.html`)
 
 for (const page of pages) {
   const html = await render(page.path)
@@ -73,7 +102,13 @@ for (const page of pages) {
     canonical: canonicalUrl(page.path),
     robots: 'index, follow, max-image-preview:large',
     extra: [
-      ...preloadsFor(page.source),
+      ...preloadsFor(page.source, ...(page.chunks ?? [])),
+      ...(page.article
+        ? [
+            `<meta property="article:published_time" content="${esc(page.article.published)}" />`,
+            `<meta property="article:modified_time" content="${esc(page.article.modified)}" />`,
+          ]
+        : []),
       ...[page.jsonLd ?? []]
         .flat()
         .map(
@@ -82,8 +117,9 @@ for (const page of pages) {
         ),
     ],
   })
-  const file = page.path === '/' ? 'index.html' : `${page.path.slice(1)}.html`
-  writeFileSync(path.join(dist, file), fill(head, html))
+  const file = fileFor(page.path)
+  mkdirSync(path.dirname(path.join(dist, file)), { recursive: true })
+  writeFileSync(path.join(dist, file), fill(head, html, page))
   console.log(`prerendered ${page.path} → dist/${file}`)
 }
 
@@ -102,7 +138,8 @@ const notFoundHead = headTags({ ...notFoundMeta, robots: 'noindex' }) + '\n    '
 writeFileSync(path.join(dist, '404.html'), fill(notFoundHead, ''))
 console.log('wrote dist/404.html')
 
-// Sitemap, with <lastmod> from each page's last commit.
+// Sitemap, with <lastmod> from each page's last commit. Blog pages carry
+// their own date (a post's date_modified), so the entries come from the posts.
 function lastmod(source) {
   try {
     const d = execSync(`git log -1 --format=%cs -- "${source}"`, { cwd: root }).toString().trim()
@@ -117,7 +154,7 @@ const urls = pages
   .map(
     (p) => `  <url>
     <loc>${canonicalUrl(p.path)}</loc>
-    <lastmod>${lastmod(p.source)}</lastmod>
+    <lastmod>${p.lastmod ?? lastmod(p.source)}</lastmod>
   </url>`,
   )
   .join('\n')
@@ -132,40 +169,47 @@ ${urls}
 console.log(`wrote dist/sitemap.xml (${pages.length} URLs, ${SITE_URL})`)
 
 // Publish guard. Draft copy marks anything the owner still has to supply
-// (screenshots, unconfirmed product claims, approvals) with "[PLACEHOLDER ...]".
+// (screenshots, unconfirmed product claims, approvals) with "[PLACEHOLDER ...]",
+// and blog drafts mark open questions with "[CHECK ...]".
 // CI builds are what get deployed, so in CI (GitHub Actions sets CI=true) a
 // marker left in any generated page or in the sitemap fails the build and
 // nothing is published. Local builds only warn, so the draft can be previewed.
-// Replacing every placeholder with final content is what lets the build pass;
+// Replacing every marker with final content is what lets the build pass;
 // do not weaken this check to get a deploy through.
-const generated = [
-  ...pages.map((p) => (p.path === '/' ? 'index.html' : `${p.path.slice(1)}.html`)),
-  '404.html',
-  'sitemap.xml',
+//
+// Blog posts are scanned twice: the prerendered page (body, <head> tags and
+// JSON-LD) and the post's own Markdown file, front matter included. Draft
+// posts are not built at all, so their markers do not trip this.
+const MARKERS = ['[PLACEHOLDER', '[CHECK']
+const scanned = [
+  ...pages.map((p) => ({ label: `dist/${fileFor(p.path)}  (page ${p.path})`, file: path.join(dist, fileFor(p.path)) })),
+  { label: 'dist/404.html', file: path.join(dist, '404.html') },
+  { label: 'dist/sitemap.xml', file: path.join(dist, 'sitemap.xml') },
+  ...pages
+    .filter((p) => p.contentFile)
+    .map((p) => ({ label: `${p.contentFile}  (published post ${p.path})`, file: path.join(root, p.contentFile) })),
 ]
-const withPlaceholders = generated
-  .map((file) => {
-    const text = readFileSync(path.join(dist, file), 'utf8')
-    if (!text.includes('[PLACEHOLDER')) return null
-    const markers = [...new Set(text.match(/\[PLACEHOLDER[^\]<]*\]?/g))].map((m) =>
-      m.length > 90 ? `${m.slice(0, 90)}…` : m,
-    )
-    return { file, markers }
+const unfilled = scanned
+  .map(({ label, file }) => {
+    const text = readFileSync(file, 'utf8')
+    const markers = MARKERS.flatMap((marker) => {
+      if (!text.includes(marker)) return []
+      const pattern = new RegExp(`${marker.replace('[', '\\[')}[^\\]<]*\\]?`, 'g')
+      return [...new Set(text.match(pattern))].map((m) => (m.length > 90 ? `${m.slice(0, 90)}…` : m))
+    })
+    return markers.length ? { label, markers } : null
   })
   .filter(Boolean)
 
-if (withPlaceholders.length) {
+if (unfilled.length) {
   const inCi = Boolean(process.env.CI)
-  const report = withPlaceholders
-    .map(
-      ({ file, markers }) =>
-        `  dist/${file} (${markers.length}):\n${markers.map((m) => `    - ${m}`).join('\n')}`,
-    )
+  const report = unfilled
+    .map(({ label, markers }) => `  ${label} (${markers.length}):\n${markers.map((m) => `    - ${m}`).join('\n')}`)
     .join('\n')
   console[inCi ? 'error' : 'warn'](
-    `\n${inCi ? 'ERROR' : 'WARNING'}: unfilled [PLACEHOLDER ...] markers in the generated site:\n${report}\n` +
+    `\n${inCi ? 'ERROR' : 'WARNING'}: unfilled [PLACEHOLDER ...] / [CHECK ...] markers in the generated site:\n${report}\n` +
       (inCi
-        ? 'Refusing to build for deploy. Replace every placeholder with final content, then build again.\n'
+        ? 'Refusing to build for deploy. Replace every marker with final content (or set the post back to status: draft), then build again.\n'
         : 'This build must not be published. When CI is set this is an error and the build fails.\n'),
   )
   if (inCi) process.exitCode = 1
