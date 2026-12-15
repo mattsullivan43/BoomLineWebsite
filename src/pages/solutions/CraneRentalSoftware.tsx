@@ -217,7 +217,7 @@ export default function CraneRentalSoftware() {
             You don’t have to switch everything on day one. Start with dispatch, or with inspections
             and certifications, or run the full platform from the start. Features are flipped on as
             you’re ready, and you can add or drop them as your operation changes. Boomline runs on
-            iOS and the web, with Android in beta.
+            iOS, Android and the web.
           </p>
           <h3 className="mt-10 text-xl font-semibold text-white tracking-tight">
             Fast onboarding, minimal learning curve

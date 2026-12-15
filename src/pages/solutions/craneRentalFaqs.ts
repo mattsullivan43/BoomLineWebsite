@@ -33,7 +33,7 @@ export const craneRentalFaqs = [
   },
   {
     q: 'What devices does Boomline run on?',
-    a: 'Boomline runs on iOS and the web, with Android in beta. Dispatchers and crews can use a phone, tablet or desktop.',
+    a: 'Boomline runs on iOS, Android and the web, so dispatchers and crews can use a phone, tablet or desktop.',
   },
   {
     q: 'How much does Boomline cost?',
