@@ -114,68 +114,6 @@ const content: SolutionContent = {
       },
     ],
   },
-  // Competitor cells come from each vendor's own public website on the date in
-  // the intro. Re-check them before changing the date.
-  competitors: {
-    heading: 'How Boomline compares to other crane dispatch software',
-    intro:
-      'Looking at crane dispatch software? Here is how the dispatch boards compare, based on what each company says publicly on its website as of December 15, 2026.',
-    columns: ['Boomline', 'CraneHQ', 'Visual Dispatch (RapidWorks)'],
-    rows: [
-      {
-        label: 'Dispatch board',
-        cells: [
-          'One board for the day: crews, cranes and job sites',
-          'Drag-and-drop board for crews and equipment',
-          'Dispatching dashboard showing cranes, support equipment and personnel on one screen',
-        ],
-      },
-      {
-        label: 'Conflict handling',
-        cells: [
-          'Time off shows on the board so you don’t double-book',
-          'Warns about double bookings',
-          'Not stated on the page reviewed',
-        ],
-      },
-      {
-        label: 'Sending the dispatch',
-        cells: [
-          'One push to every employee and outside trucking partner',
-          'Not stated on the page reviewed',
-          'Electronic job tickets and dispatch to the team',
-        ],
-      },
-      {
-        label: 'Outside trucking',
-        cells: [
-          'Tracked and dispatched alongside your own crews',
-          'Not stated on the page reviewed',
-          'Not stated on the page reviewed',
-        ],
-      },
-      {
-        label: 'Work not scheduled yet',
-        cells: ['Unscheduled Jobs pipeline', 'Job pipeline', 'Approved quotes flow to dispatch'],
-      },
-      {
-        label: 'Certifications at assignment',
-        cells: [
-          'Alerts before certifications expire',
-          'Shows certifications and expiry dates when you assign operators',
-          'Certification records with update notifications',
-        ],
-      },
-      {
-        label: 'Where it fits',
-        cells: [
-          'Crane companies that want to start with dispatch and add modules as they grow',
-          'Crane, rigging and heavy-haul fleets; early access',
-          'Established crane rental dispatch; reports 700+ customers',
-        ],
-      },
-    ],
-  },
   related: {
 
     heading: 'Connected to the rest of your operation.',
