@@ -135,7 +135,7 @@ const content: SolutionContent = {
     },
     {
       q: 'What devices do crews use for field tickets?',
-      a: 'Boomline runs on iOS, Android (beta), and the web, so crews can use a phone, tablet, or desktop.',
+      a: 'Boomline runs on iOS, Android and the web, so crews can use a phone, tablet, or desktop.',
     },
   ],
   cta: {
