@@ -251,6 +251,8 @@ export default function Features() {
           >
             Everything from dispatch to the back office. Start small or
             run the full platform — we flip features on as you grow.
+            Looking for the overview? See Boomline&rsquo;s{' '}
+            <Link to="/crane-rental-software" className="text-white underline underline-offset-4 hover:text-[var(--color-yellow)]">crane rental software</Link>.
           </motion.p>
 
           <motion.div
@@ -294,7 +296,9 @@ export default function Features() {
           </h2>
           <p className="mt-6 text-white/60 max-w-xl mx-auto">
             Book a platform walkthrough and we&rsquo;ll walk through Boomline on
-            real crane company workflows.
+            real crane company workflows. Or start with the overview of
+            Boomline&rsquo;s{' '}
+            <Link to="/crane-rental-software" className="text-white underline underline-offset-4 hover:text-[var(--color-yellow)]">crane rental software</Link>.
           </p>
           <div className="mt-7 flex items-center justify-center gap-3 flex-wrap">
             <Button type="button" inline rounded onClick={openDemo} className="booking-action">

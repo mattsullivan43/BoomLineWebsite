@@ -74,9 +74,13 @@ for (const page of pages) {
     robots: 'index, follow, max-image-preview:large',
     extra: [
       ...preloadsFor(page.source),
-      page.jsonLd &&
-        `<script type="application/ld+json">${JSON.stringify(page.jsonLd).replace(/</g, '\\u003c')}</script>`,
-    ].filter(Boolean),
+      ...[page.jsonLd ?? []]
+        .flat()
+        .map(
+          (block) =>
+            `<script type="application/ld+json">${JSON.stringify(block).replace(/</g, '\\u003c')}</script>`,
+        ),
+    ],
   })
   const file = page.path === '/' ? 'index.html' : `${page.path.slice(1)}.html`
   writeFileSync(path.join(dist, file), fill(head, html))
@@ -126,6 +130,46 @@ ${urls}
 `,
 )
 console.log(`wrote dist/sitemap.xml (${pages.length} URLs, ${SITE_URL})`)
+
+// Publish guard. Draft copy marks anything the owner still has to supply
+// (screenshots, unconfirmed product claims, approvals) with "[PLACEHOLDER ...]".
+// CI builds are what get deployed, so in CI (GitHub Actions sets CI=true) a
+// marker left in any generated page or in the sitemap fails the build and
+// nothing is published. Local builds only warn, so the draft can be previewed.
+// Replacing every placeholder with final content is what lets the build pass;
+// do not weaken this check to get a deploy through.
+const generated = [
+  ...pages.map((p) => (p.path === '/' ? 'index.html' : `${p.path.slice(1)}.html`)),
+  '404.html',
+  'sitemap.xml',
+]
+const withPlaceholders = generated
+  .map((file) => {
+    const text = readFileSync(path.join(dist, file), 'utf8')
+    if (!text.includes('[PLACEHOLDER')) return null
+    const markers = [...new Set(text.match(/\[PLACEHOLDER[^\]<]*\]?/g))].map((m) =>
+      m.length > 90 ? `${m.slice(0, 90)}…` : m,
+    )
+    return { file, markers }
+  })
+  .filter(Boolean)
+
+if (withPlaceholders.length) {
+  const inCi = Boolean(process.env.CI)
+  const report = withPlaceholders
+    .map(
+      ({ file, markers }) =>
+        `  dist/${file} (${markers.length}):\n${markers.map((m) => `    - ${m}`).join('\n')}`,
+    )
+    .join('\n')
+  console[inCi ? 'error' : 'warn'](
+    `\n${inCi ? 'ERROR' : 'WARNING'}: unfilled [PLACEHOLDER ...] markers in the generated site:\n${report}\n` +
+      (inCi
+        ? 'Refusing to build for deploy. Replace every placeholder with final content, then build again.\n'
+        : 'This build must not be published. When CI is set this is an error and the build fails.\n'),
+  )
+  if (inCi) process.exitCode = 1
+}
 
 rmSync(ssrDir, { recursive: true, force: true })
 rmSync(path.join(dist, '.vite'), { recursive: true, force: true })

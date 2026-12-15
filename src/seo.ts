@@ -2,6 +2,8 @@
 // (scripts/prerender.mjs), the generated sitemap, and client-side head
 // updates on navigation (components/RouteMeta.tsx).
 
+import { craneRentalFaqs } from './pages/solutions/craneRentalFaqs'
+
 export const SITE_URL = 'https://boomline.co'
 
 export type PageMeta = {
@@ -10,8 +12,8 @@ export type PageMeta = {
   description: string
   /** Page component file: sitemap <lastmod> and the chunk to preload. */
   source: string
-  /** Extra JSON-LD for this page (site-wide schema lives in index.html). */
-  jsonLd?: object
+  /** Extra JSON-LD for this page: one block or several (site-wide schema lives in index.html). */
+  jsonLd?: object | object[]
 }
 
 export const pages: PageMeta[] = [
@@ -45,6 +47,44 @@ export const pages: PageMeta[] = [
         url: 'https://boomline.co',
       },
     },
+  },
+  {
+    path: '/crane-rental-software',
+    title: 'Crane Rental Software for Crane Companies | Boomline',
+    description:
+      'Boomline is crane rental software built with field experts: dispatch, field tickets, maintenance, inspections, certifications and billing. Book a demo.',
+    source: 'src/pages/solutions/CraneRentalSoftware.tsx',
+    // No "offers"/price fields (the site shows no prices) and no
+    // "aggregateRating" (no confirmed reviews).
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: 'Boomline',
+        url: 'https://boomline.co/crane-rental-software',
+        description:
+          'Boomline is crane rental software for dispatch and scheduling, quotes, field tickets, equipment maintenance, inspections, operator certifications, and invoicing, built with field experts for crane companies.',
+        applicationCategory: 'BusinessApplication',
+        applicationSubCategory: 'Crane Rental Management',
+        operatingSystem: 'iOS, Web, Android (beta)',
+        installUrl: 'https://apps.apple.com/us/app/boomline/id6764630978',
+        image: 'https://boomline.co/og-image.png',
+        publisher: {
+          '@type': 'Organization',
+          name: 'Boomline',
+          url: 'https://boomline.co',
+        },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: craneRentalFaqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+    ],
   },
   {
     path: '/crane-dispatch-software',

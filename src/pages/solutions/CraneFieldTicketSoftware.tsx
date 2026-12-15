@@ -1,13 +1,17 @@
-import SolutionPage, { type SolutionContent } from '../../components/SolutionPage'
+import SolutionPage, { PlatformLink, type SolutionContent } from '../../components/SolutionPage'
 
 // Targets "crane field ticket software" (+ digital field tickets, crane job
 // ticket app, electronic job tickets).
 const content: SolutionContent = {
 
+  name: 'Crane Field Ticket Software',
   h1: 'Digital field tickets for',
   h1Accent: 'Crane Jobs.',
   intro: [
-    'Boomline is crane field ticket software that replaces paper job tickets. Tickets live on the job, signatures are captured in the field, and every ticket is linked to the job for billing.',
+    <>
+      Boomline is crane field ticket software that replaces paper job tickets. Tickets live on the job, signatures are captured in the field, and every ticket is linked to the job for billing. Boomline’s crane field ticket software is part of our complete{' '}
+      <PlatformLink>crane rental software</PlatformLink> platform.
+    </>,
     'No more tickets lost in a truck cab, unreadable carbon copies, or chasing signatures after the fact. Field Tickets is in beta and rolling out now.',
   ],
   showcase: true,

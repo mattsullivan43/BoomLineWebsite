@@ -46,6 +46,7 @@ export default function Footer() {
               Solutions
             </h4>
             <ul className="flex flex-col gap-2 text-xs text-white/50">
+              <li><Link to="/crane-rental-software" className="hover:text-white">Crane Rental Software</Link></li>
               {solutionLinks.map((link) => (
                 <li key={link.to}><Link to={link.to} className="hover:text-white">{link.label}</Link></li>
               ))}
