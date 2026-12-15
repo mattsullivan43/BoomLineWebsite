@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
+import { loaders, posts } from 'virtual:blog-index'
 import Layout from './components/Layout'
 import RouteMeta from './components/RouteMeta'
 
@@ -17,6 +18,20 @@ const CraneCertificationTracking = lazy(() => import('./pages/solutions/CraneCer
 const CraneInspectionSoftware = lazy(() => import('./pages/solutions/CraneInspectionSoftware'))
 const CraneMaintenanceSoftware = lazy(() => import('./pages/solutions/CraneMaintenanceSoftware'))
 
+const Blog = lazy(() => import('./pages/Blog'))
+
+// One route per published post (drafts are not in `posts`, so their URLs fall
+// through to NotFound). Each post's HTML is its own chunk, loaded with the
+// shared post template.
+const blogPosts = posts.map((post) => ({
+  post,
+  Page: lazy(async () => {
+    const [template, body] = await Promise.all([import('./pages/BlogPost'), loaders[post.slug]()])
+    const BlogPost = template.default
+    return { default: () => <BlogPost post={post} body={body.default} /> }
+  }),
+}))
+
 export default function App() {
   return (
     <>
@@ -32,6 +47,10 @@ export default function App() {
           <Route path="/crane-certification-tracking" element={<CraneCertificationTracking />} />
           <Route path="/crane-inspection-software" element={<CraneInspectionSoftware />} />
           <Route path="/crane-maintenance-software" element={<CraneMaintenanceSoftware />} />
+          <Route path="/blog" element={<Blog />} />
+          {blogPosts.map(({ post, Page }) => (
+            <Route key={post.slug} path={post.path} element={<Page />} />
+          ))}
           <Route path="*" element={<NotFound />} />
         </Route>
         <Route

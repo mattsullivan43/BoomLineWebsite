@@ -132,3 +132,68 @@
 .boomline-ios .booking-action:hover { background: #ffd061; }
 .boomline-ios .site-glass { background-color: rgb(35 42 43 / 90%); touch-action: auto; }
 .boomline-ios .catalog-list .k-list-item { padding-block: .4rem; }
+
+/* Blog post body: HTML rendered from Markdown at build time (scripts/blog). */
+.blog-prose { color: rgb(255 255 255 / .72); font-size: 1.0625rem; line-height: 1.75; overflow-wrap: break-word; }
+.blog-prose > * + * { margin-top: 1.25rem; }
+.blog-prose :is(h2, h3, h4) { color: white; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; scroll-margin-top: 6rem; text-wrap: balance; }
+.blog-prose h2 { margin-top: 3rem; font-size: 1.875rem; }
+.blog-prose h3 { margin-top: 2.25rem; font-size: 1.375rem; }
+.blog-prose h4 { margin-top: 1.75rem; font-size: 1.125rem; }
+.blog-prose strong { color: white; font-weight: 600; }
+.blog-prose a { color: white; text-decoration: underline; text-underline-offset: 4px; }
+.blog-prose a:hover { color: var(--color-yellow); }
+.blog-prose :is(ul, ol) { padding-left: 1.5rem; }
+.blog-prose ul { list-style: disc; }
+.blog-prose ol { list-style: decimal; }
+.blog-prose li + li { margin-top: .5rem; }
+.blog-prose li::marker { color: rgb(255 255 255 / .45); }
+.blog-prose ul.blog-tasks { list-style: none; padding-left: 0; }
+.blog-prose .blog-tasks li { display: flex; align-items: flex-start; gap: .75rem; }
+.blog-prose .blog-check {
+  flex: none; box-sizing: border-box; width: 1.125rem; height: 1.125rem; margin-top: .35rem;
+  border: 1.5px solid rgb(255 255 255 / .6); border-radius: 3px;
+}
+.blog-prose .blog-check.is-done { background: var(--color-yellow); border-color: var(--color-yellow); }
+.blog-prose blockquote { border-left: 3px solid var(--color-yellow); padding-left: 1.25rem; color: rgb(255 255 255 / .8); }
+.blog-prose blockquote > * + * { margin-top: 1rem; }
+.blog-prose hr { border: 0; border-top: 1px solid rgb(255 255 255 / .15); margin-block: 2.5rem; }
+.blog-prose :not(pre) > code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; background: rgb(255 255 255 / .08); border-radius: 4px; padding: .1em .35em; }
+/* Wide tables scroll sideways inside their wrapper instead of overflowing the page. */
+.blog-prose .blog-table-wrap { overflow-x: auto; border: 1px solid rgb(255 255 255 / .12); border-radius: 12px; }
+.blog-prose table { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: .9375rem; line-height: 1.5; }
+.blog-prose :is(th, td) { padding: .75rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid rgb(255 255 255 / .1); }
+.blog-prose th { color: white; font-weight: 600; background: rgb(255 255 255 / .04); }
+.blog-prose tbody tr:last-child td { border-bottom: 0; }
+/* Fenced code blocks are copyable templates. */
+.blog-prose .blog-template { border: 1px solid rgb(255 255 255 / .25); border-radius: 12px; background: var(--color-bg-2); overflow: hidden; }
+.blog-prose .blog-template-bar {
+  display: flex; align-items: center; justify-content: space-between; padding: .5rem .5rem .5rem 1rem;
+  border-bottom: 1px solid rgb(255 255 255 / .12); font-size: .8125rem; font-weight: 600; color: rgb(255 255 255 / .6);
+}
+.blog-prose .blog-copy { min-height: 2.25rem; padding: 0 .9rem; border: 1px solid #657070; border-radius: 999px; color: white; font-weight: 600; cursor: pointer; }
+.blog-prose .blog-copy:hover { background: #293030; border-color: #97a1a1; }
+.blog-prose pre { margin: 0; padding: 1rem; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .8125rem; line-height: 1.6; color: rgb(255 255 255 / .85); }
+
+/* Printing a post: just the article, black on white, so checklists and templates fit on a page or two. */
+@media print {
+  body:has(.blog-post) { background: white; }
+  body:has(.blog-post) :is(header.fixed, footer, .blog-noprint, .blog-copy, section[aria-label="Ways to access Boomline"]) { display: none !important; }
+  body:has(.blog-post) * { background: transparent !important; color: black !important; box-shadow: none !important; }
+  body:has(.blog-post) .min-h-screen { min-height: 0; }
+  .blog-post { padding: 0 !important; }
+  .blog-post > div { max-width: none; padding: 0; }
+  .blog-post h1 { font-size: 20pt; }
+  .blog-prose { font-size: 10.5pt; line-height: 1.45; }
+  .blog-prose > * + * { margin-top: .6rem; }
+  .blog-prose h2 { margin-top: 1.25rem; font-size: 14pt; }
+  .blog-prose h3 { margin-top: 1rem; font-size: 12pt; }
+  .blog-prose :is(h2, h3, h4) { break-after: avoid; }
+  .blog-prose :is(li, tr, .blog-template) { break-inside: avoid; }
+  .blog-prose li + li { margin-top: .25rem; }
+  .blog-prose .blog-check { margin-top: .1rem; border-color: black !important; print-color-adjust: exact; }
+  .blog-prose .blog-table-wrap { overflow: visible; }
+  .blog-prose table { min-width: 0; font-size: 9.5pt; }
+  .blog-prose :is(.blog-table-wrap, .blog-template, th, td, .blog-template-bar) { border-color: black !important; }
+  .blog-prose pre { overflow: visible; white-space: pre-wrap; font-size: 8.5pt; }
+}

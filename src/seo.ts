@@ -2,6 +2,7 @@
 // (scripts/prerender.mjs), the generated sitemap, and client-side head
 // updates on navigation (components/RouteMeta.tsx).
 
+import { posts } from 'virtual:blog-index'
 import { craneRentalFaqs } from './pages/solutions/craneRentalFaqs'
 
 export const SITE_URL = 'https://boomline.co'
@@ -14,7 +15,86 @@ export type PageMeta = {
   source: string
   /** Extra JSON-LD for this page: one block or several (site-wide schema lives in index.html). */
   jsonLd?: object | object[]
+  /** Other modules whose chunks the page needs up front (Vite manifest keys). */
+  chunks?: string[]
+  /** Sitemap <lastmod> (YYYY-MM-DD). Defaults to the last commit of `source`. */
+  lastmod?: string
+  /** og:type. Defaults to "website". */
+  ogType?: 'article'
+  /** Absolute og:image / twitter:image URL. Defaults to the site image. */
+  image?: string
+  /** article:published_time / article:modified_time, for og:type article. */
+  article?: { published: string; modified: string }
+  /** Content file the publish guard also scans (blog posts). */
+  contentFile?: string
 }
+
+const breadcrumbs = (...items: [name: string, path: string][]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, path], i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name,
+    item: canonicalUrl(path),
+  })),
+})
+
+export const blogIndex = {
+  title: 'Crane Operations Blog | Boomline',
+  description:
+    'Practical guides for crane rental companies: inspections, operator certification, dispatch, field tickets and maintenance.',
+}
+
+// /blog plus one page per published post. Drafts are left out by the blog
+// plugin (scripts/blog), so they have no route, no page and no sitemap entry.
+// BlogPosting / FAQPage JSON-LD for posts is added in entry-server.tsx to keep
+// it out of the client bundle.
+const blogPages: PageMeta[] = [
+  {
+    path: '/blog',
+    ...blogIndex,
+    source: 'src/pages/Blog.tsx',
+    // Newest post edit; with no posts yet, the page's own last commit.
+    lastmod: posts.map((p) => p.dateModified).sort().pop(),
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        url: `${SITE_URL}/blog`,
+        name: blogIndex.title,
+        description: blogIndex.description,
+        // An empty ItemList is not valid markup, so it is added with the first published post.
+        ...(posts.length > 0 && {
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: posts.map((p, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              url: p.url,
+              name: p.h1,
+            })),
+          },
+        }),
+      },
+      breadcrumbs(['Home', '/'], ['Blog', '/blog']),
+    ],
+  },
+  ...posts.map(
+    (p): PageMeta => ({
+      path: p.path,
+      title: p.titleTag,
+      description: p.description,
+      source: 'src/pages/BlogPost.tsx',
+      chunks: [`virtual:blog-post/${p.slug}`],
+      lastmod: p.dateModified,
+      ogType: 'article',
+      image: p.image ?? undefined,
+      article: { published: p.datePublished, modified: p.dateModified },
+      contentFile: p.contentFile,
+    }),
+  ),
+]
 
 export const pages: PageMeta[] = [
   {
@@ -128,6 +208,7 @@ export const pages: PageMeta[] = [
       'Boomline is a business-to-business platform for crane and equipment rental management. These terms explain the rules for using Boomline, what you can expect from us, and what we expect from you.',
     source: 'src/pages/Terms.tsx',
   },
+  ...blogPages,
 ]
 
 export const notFoundMeta = {

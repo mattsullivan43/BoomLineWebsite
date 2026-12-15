@@ -29,6 +29,7 @@ export default function Footer() {
             </h4>
             <ul className="flex flex-col gap-2.5 text-sm text-white/60">
               <li><Link to="/about" className="hover:text-white">About</Link></li>
+              <li><Link to="/blog" className="hover:text-white">Blog</Link></li>
               <li>
                 <button
                   type="button"
