@@ -2,7 +2,7 @@ import type { MouseEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { posts } from 'virtual:blog-index'
 import type { BlogPostBody, BlogPostMeta } from '../blogTypes'
-import { Breadcrumbs, DemoCta, ServiceLinks } from '../components/BlogParts'
+import { Breadcrumbs, DemoCta } from '../components/BlogParts'
 import { useDemo } from '../contexts/DemoContext'
 import { isPlainClick } from '../isPlainClick'
 
@@ -99,25 +99,22 @@ export default function BlogPost({ post, body }: { post: BlogPostMeta; body: Blo
 
       <DemoCta />
 
-      <section className="blog-noprint relative border-t border-white/5 py-16 sm:py-20">
-        <div className="max-w-3xl mx-auto px-6 sm:px-8">
-          {related.length > 0 && (
-            <div className="mb-12">
-              <h2 className="text-2xl font-semibold tracking-tight text-white">Related</h2>
-              <ul className="mt-4 flex flex-col gap-2">
-                {related.map((p) => (
-                  <li key={p.slug}>
-                    <Link to={p.path} className="text-white/75 underline underline-offset-4 hover:text-[var(--color-yellow)]">
-                      {p.h1}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          <ServiceLinks heading="Boomline crane software" />
-        </div>
-      </section>
+      {related.length > 0 && (
+        <section className="blog-noprint relative border-t border-white/5 py-16 sm:py-20">
+          <div className="max-w-3xl mx-auto px-6 sm:px-8">
+            <h2 className="text-2xl font-semibold tracking-tight text-white">Related</h2>
+            <ul className="mt-4 flex flex-col gap-2">
+              {related.map((p) => (
+                <li key={p.slug}>
+                  <Link to={p.path} className="text-white/75 underline underline-offset-4 hover:text-[var(--color-yellow)]">
+                    {p.h1}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
     </>
   )
 }

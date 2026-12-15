@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import DemoButton from './DemoButton'
-import { servicePages } from '../solutionLinks'
 
 // Pieces shared by the blog index, blog posts and the /demo page.
 
@@ -20,24 +19,6 @@ export function Breadcrumbs({ trail }: { trail: { label: string; to?: string }[]
         ))}
       </ol>
     </nav>
-  )
-}
-
-/** Plain list of links to the six service pages. */
-export function ServiceLinks({ heading }: { heading: string }) {
-  return (
-    <div>
-      <h2 className="text-2xl font-semibold tracking-tight text-white">{heading}</h2>
-      <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
-        {servicePages.map((page) => (
-          <li key={page.to}>
-            <Link to={page.to} className="text-white/75 underline underline-offset-4 hover:text-[var(--color-yellow)]">
-              {page.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
   )
 }
 

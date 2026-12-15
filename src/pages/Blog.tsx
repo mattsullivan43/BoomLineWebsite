@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 import { posts } from 'virtual:blog-index'
-import { Breadcrumbs, DemoCta, ServiceLinks } from '../components/BlogParts'
+import { Breadcrumbs, DemoCta } from '../components/BlogParts'
 
 // /blog index. Lists published posts only (newest first); with none published
-// it still renders the heading, the service-page links and the demo prompt.
+// it still renders the heading, a link to the features page and the demo prompt.
 export default function Blog() {
   return (
     <>
@@ -48,9 +48,11 @@ export default function Blog() {
             </ul>
           )}
 
-          <div className="mt-14">
-            <ServiceLinks heading="Boomline crane software" />
-          </div>
+          <p className="mt-12 text-white/60 leading-relaxed">
+            <Link to="/features" className="text-white/75 underline underline-offset-4 hover:text-[var(--color-yellow)]">
+              See what Boomline does
+            </Link>
+          </p>
         </div>
       </section>
       <DemoCta />

@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
-import { Breadcrumbs, ServiceLinks } from '../components/BlogParts'
+import { Link } from 'react-router-dom'
+import { Breadcrumbs } from '../components/BlogParts'
 import DemoButton from '../components/DemoButton'
 import { useDemo } from '../contexts/DemoContext'
 
@@ -35,9 +36,12 @@ export default function Demo() {
         <div className="mt-9">
           <DemoButton />
         </div>
-        <div className="mt-16">
-          <ServiceLinks heading="What the walkthrough can cover" />
-        </div>
+        <p className="mt-10 text-white/60 leading-relaxed">
+          Want a look first?{' '}
+          <Link to="/features" className="text-white/75 underline underline-offset-4 hover:text-[var(--color-yellow)]">
+            See the features
+          </Link>
+        </p>
       </div>
     </section>
   )

@@ -39,6 +39,8 @@ function inline(src, opts) {
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text, href) => {
     const label = inline(text, opts)
     const url = opts.rewriteLink ? opts.rewriteLink(href, htmlToText(label)) : href
+    // rewriteLink returns null to drop a link: its text stays, the <a> goes.
+    if (url === null) return hold(label)
     return hold(`<a href="${escapeHtml(url)}">${label}</a>`)
   })
   s = escapeHtml(s)

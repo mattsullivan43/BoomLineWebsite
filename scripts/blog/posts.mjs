@@ -51,14 +51,44 @@ function formatDate(iso) {
 // Draft links use https://boomline.co/ as the stand-in for "book a demo".
 // Point those at the real /demo page, and make other links to this site
 // root-relative like the rest of the site's internal links.
-function rewriteLink(href, text) {
+function rewriteSiteLink(href, text) {
   if (href === `${SITE_URL}/` && /demo/i.test(text)) return '/demo'
   if (href === SITE_URL) return '/'
   if (href.startsWith(`${SITE_URL}/`)) return href.slice(SITE_URL.length)
   return href
 }
 
-function buildPost(file, dir) {
+// Service pages are linked from one place only: the legal row at the bottom of
+// the footer. The list of paths is read from src/solutionLinks.ts (the same
+// list the footer renders) so the two cannot drift apart.
+function loadServicePaths(root) {
+  const source = readFileSync(path.join(root, 'src', 'solutionLinks.ts'), 'utf8')
+  const paths = [...source.matchAll(/\bto:\s*['"](\/[^'"]+)['"]/g)].map((m) => m[1].toLowerCase())
+  if (!paths.length) throw new Error('src/solutionLinks.ts: no service page paths found (expected `to: \'/...\'` entries)')
+  return new Set(paths)
+}
+
+/** The service path an href points at from a post page, or null. */
+function servicePathOf(href, postUrl, servicePaths) {
+  let target
+  try {
+    target = new URL(href, postUrl)
+  } catch {
+    return null
+  }
+  if (!/^https?:$/.test(target.protocol)) return null
+  if (target.hostname.toLowerCase().replace(/^www\./, '') !== new URL(SITE_URL).hostname) return null
+  let pathname = target.pathname
+  try {
+    pathname = decodeURIComponent(pathname)
+  } catch {
+    // keep the raw path
+  }
+  pathname = pathname.replace(/\/{2,}/g, '/').replace(/\/+$/, '').toLowerCase()
+  return servicePaths.has(pathname) ? pathname : null
+}
+
+function buildPost(file, dir, servicePaths) {
   const { data, body } = parseFrontMatter(readFileSync(path.join(dir, file), 'utf8'), file)
   const status = data.status
   if (status !== 'published' && status !== 'draft') {
@@ -101,6 +131,19 @@ function buildPost(file, dir) {
     }
   }
 
+  // Safeguard: a link in the post body to a service page is rendered as its
+  // text only, with a build warning, so publishing a post can never add a
+  // service-page link outside the footer.
+  const rewriteLink = (href, text) => {
+    if (servicePathOf(href, url, servicePaths)) {
+      console.warn(
+        `WARNING: content/blog/${file}: link to service page removed, text kept: [${text}](${href}). ` +
+          'Service pages are linked only from the footer legal row.',
+      )
+      return null
+    }
+    return rewriteSiteLink(href, text)
+  }
   const blocks = renderBlocks(body, { rewriteLink })
   const h1s = blocks.filter((b) => b.type === 'heading' && b.level === 1)
   if (h1s.length !== 1 || blocks[0] !== h1s[0]) fail('the body must start with exactly one "# " heading (the page H1)')
@@ -208,7 +251,8 @@ export function loadPosts(root) {
   } catch {
     // no content/blog directory: an empty blog
   }
-  const posts = files.map((f) => buildPost(f, dir)).filter(Boolean)
+  const servicePaths = loadServicePaths(root)
+  const posts = files.map((f) => buildPost(f, dir, servicePaths)).filter(Boolean)
   posts.sort(
     (a, b) => b.meta.datePublished.localeCompare(a.meta.datePublished) || a.meta.slug.localeCompare(b.meta.slug),
   )
