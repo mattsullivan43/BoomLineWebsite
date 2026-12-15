@@ -19,7 +19,7 @@ Generic field-service software wasn't built for crane rental. It doesn't properl
 - Unscheduled Jobs: The pipeline of work that isn't on the calendar yet. Quote it, schedule it, lose nothing.
 - Quotes: Build quotes from rate tables. Convert to jobs in one step. Send PDF to customer.
 - Job-site Logistics: Address, contact, lift specs, access notes. Everything the operator needs before showing up.
-- Field Tickets (beta): Live digital job tickets, first and second signatures captured, linked to the job for billing. Exportable customer copy.
+- Field Tickets: Live digital job tickets, first and second signatures captured, linked to the job for billing. Exportable customer copy.
 - Timesheets: Weekly grid by employee. Standard time and overtime by job. Export to PDF.
 - Time Off: Request, approve, balance-track. Visible on the dispatch board so you don't double-book.
 - Safety & Training: Keep employees up to date with company safety standards.

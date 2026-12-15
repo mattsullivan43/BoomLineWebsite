@@ -8,8 +8,8 @@ const content: SolutionContent = {
   h1: 'Digital field tickets for',
   h1Accent: 'Crane Jobs.',
   intro: [
-    'Boomline is crane field ticket software that replaces paper job tickets. Tickets live on the job, signatures are captured in the field, and every ticket is linked to the job for billing. Boomline’s crane field ticket software is part of our completecrane rental software platform.',
-    'No more tickets lost in a truck cab, unreadable carbon copies, or chasing signatures after the fact. Field Tickets is in beta and rolling out now.',
+    'Boomline is crane field ticket software that replaces paper job tickets. Tickets live on the job, signatures are captured in the field, and every ticket is linked to the job for billing. Boomline’s crane field ticket software is part of our complete crane rental software platform.',
+    'No more tickets lost in a truck cab, unreadable carbon copies, or chasing signatures after the fact. Boomline field tickets are available today, and your customer signs the ticket right in the field.',
   ],
   showcase: true,
   features: {
@@ -131,7 +131,7 @@ const content: SolutionContent = {
     },
     {
       q: 'Is Field Tickets available now?',
-      a: 'Field Tickets is in beta and actively rolling out. Book a demo to see it running.',
+      a: 'Yes. Boomline crane field ticket software is available now. Book a demo to see it running.',
     },
     {
       q: 'What devices do crews use for field tickets?',
