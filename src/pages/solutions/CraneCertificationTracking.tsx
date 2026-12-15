@@ -1,4 +1,4 @@
-import SolutionPage, { PlatformLink, type SolutionContent } from '../../components/SolutionPage'
+import SolutionPage, { type SolutionContent } from '../../components/SolutionPage'
 
 // Targets "crane operator certification tracking" (+ crane operator
 // certification software). No OSHA references (site rule).
@@ -8,10 +8,7 @@ const content: SolutionContent = {
   h1: 'Crane operator certification tracking that',
   h1Accent: 'Never Lapses.',
   intro: [
-    <>
-      Boomline tracks crane operator certifications, medical cards, and training records in one place — and alerts the right person before anything expires. Boomline’s crane certification tracking is part of our complete{' '}
-      <PlatformLink>crane rental software</PlatformLink> platform.
-    </>,
+    'Boomline tracks crane operator certifications, medical cards, and training records in one place — and alerts the right person before anything expires. Boomline’s crane certification tracking is part of our completecrane rental software platform.',
     'No spreadsheet to keep updated, no expired card discovered on the job site. Built with trusted field experts, for crane companies.',
   ],
   showcase: { pane: 'overview', subTab: 'maintenance' },
@@ -108,33 +105,6 @@ const content: SolutionContent = {
         label: 'Checking from the field',
         before: 'Call the office',
         after: 'Phone, tablet, or desktop',
-      },
-    ],
-  },
-  related: {
-
-    heading: 'Connected to the rest of your operation.',
-    items: [
-      {
-        title: 'Crane dispatch',
-        body: 'One board for the day. Dispatch every employee and outside trucking partner at once.',
-        to: '/crane-dispatch-software',
-      },
-      {
-        title: 'Crane inspections',
-        body: 'Daily and monthly inspections, tracked in the field and converted to a PDF document.',
-        to: '/crane-inspection-software',
-      },
-      {
-        title: 'Field tickets',
-        body: 'Live digital job tickets with signatures, linked to the job for billing.',
-        to: '/crane-field-ticket-software',
-
-      },
-      {
-        title: 'Crane maintenance',
-        body: 'Maintenance intervals, work orders, and a full record for every crane.',
-        to: '/crane-maintenance-software',
       },
     ],
   },

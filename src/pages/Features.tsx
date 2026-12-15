@@ -32,14 +32,11 @@ import type { LucideIcon } from 'lucide-react'
 import FeatureMarquee from '../components/FeatureMarquee'
 import { useDemo } from '../contexts/DemoContext'
 
-/** Service page link, rendered as "Learn more about {label}". */
-type ServiceLink = { to: string; label: string }
-type Feature = { Icon: LucideIcon; title: string; body: string; link?: ServiceLink }
+type Feature = { Icon: LucideIcon; title: string; body: string }
 type Category = {
 
   title: string
   description: string
-  link?: ServiceLink
   features: Feature[]
   layout?: 'row' | 'tile'
 }
@@ -50,7 +47,6 @@ const categories: Category[] = [
     title: 'Run the day, every day.',
     description:
       'The board, the calendar, the dispatch — everything you need to run the day.',
-    link: { to: '/crane-dispatch-software', label: 'crane dispatch software' },
     layout: 'row',
     features: [
       {
@@ -87,7 +83,6 @@ const categories: Category[] = [
         Icon: FileSignature,
         title: 'Field Tickets',
         body: 'Live digital job tickets, first and second signatures captured, linked to the job for billing. Exportable customer copy.',
-        link: { to: '/crane-field-ticket-software', label: 'crane field ticket software' },
       },
       {
         Icon: Clock,
@@ -103,7 +98,6 @@ const categories: Category[] = [
         Icon: FileWarning,
         title: 'Safety & Training',
         body: 'Keep employees up to date with company safety standards.',
-        link: { to: '/crane-certification-tracking', label: 'crane certification tracking' },
       },
     ],
   },
@@ -112,7 +106,6 @@ const categories: Category[] = [
     title: 'Cranes that earn their keep.',
     description:
       'Track every asset. Catch problems before downtime. Stay one step ahead.',
-    link: { to: '/crane-maintenance-software', label: 'crane maintenance software' },
     features: [
       {
         Icon: Wrench,
@@ -128,7 +121,6 @@ const categories: Category[] = [
         Icon: Construction,
         title: 'Cranes',
         body: 'Full asset record per machine. Hours, miles, inspections, maintenance log, work order history.',
-        link: { to: '/crane-inspection-software', label: 'crane inspection software' },
       },
       {
         Icon: Truck,
@@ -251,8 +243,8 @@ export default function Features() {
           >
             Everything from dispatch to the back office. Start small or
             run the full platform — we flip features on as you grow.
-            Looking for the overview? See Boomline&rsquo;s{' '}
-            <Link to="/crane-rental-software" className="text-white underline underline-offset-4 hover:text-[var(--color-yellow)]">crane rental software</Link>.
+            Boomline is crane rental software that covers the whole
+            operation.
           </motion.p>
 
           <motion.div
@@ -295,10 +287,9 @@ export default function Features() {
             </span>
           </h2>
           <p className="mt-6 text-white/60 max-w-xl mx-auto">
-            Book a platform walkthrough and we&rsquo;ll walk through Boomline on
-            real crane company workflows. Or start with the overview of
-            Boomline&rsquo;s{' '}
-            <Link to="/crane-rental-software" className="text-white underline underline-offset-4 hover:text-[var(--color-yellow)]">crane rental software</Link>.
+            Book a platform walkthrough and we&rsquo;ll walk through
+            Boomline&rsquo;s crane rental software on real crane company
+            workflows.
           </p>
           <div className="mt-7 flex items-center justify-center gap-3 flex-wrap">
             <Button type="button" inline rounded onClick={openDemo} className="booking-action">
@@ -336,29 +327,16 @@ function CategorySection({ cat, index }: { cat: Category; index: number }) {
           </div>
           <p className="mt-5 text-white/60 text-base leading-relaxed self-end">
             {cat.description}
-            {cat.link && (
-              <>
-                {' '}
-                <Link to={cat.link.to} className="font-medium text-[var(--color-yellow)] hover:text-white transition-colors">
-                  Learn more about {cat.link.label}
-                </Link>
-              </>
-            )}
           </p>
         </div>
 
         <List inset strong className="catalog-list">
-          {cat.features.map(({ Icon, title, body, link }) => (
+          {cat.features.map(({ Icon, title, body }) => (
             <ListItem key={title}
               media={<Icon size={21} strokeWidth={1.75} className="text-[var(--color-yellow)]" />}
               innerChildren={<div className="py-2">
                 <h3 className="text-xl font-semibold leading-tight">{title}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-white/70">{body}</p>
-                {link && (
-                  <Link to={link.to} className="mt-1 inline-flex min-h-8 items-center text-sm font-medium text-[var(--color-yellow)] hover:text-white transition-colors">
-                    Learn more about {link.label}
-                  </Link>
-                )}
               </div>}
             />
           ))}

@@ -10,7 +10,7 @@ export default function Footer() {
     <footer className="relative border-t border-white/5 bg-[var(--color-bg)]">
       <div className="max-w-6xl mx-auto px-6 sm:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
-          <div className="md:col-span-4">
+          <div className="md:col-span-6">
             <div className="flex items-center gap-3 mb-4">
               <img src={logo} alt="Boomline" width={48} height={48} loading="lazy" className="h-12 w-12 object-contain" />
               <span className="font-semibold text-white text-lg tracking-tight">
@@ -23,7 +23,7 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="md:col-span-2">
+          <div className="md:col-span-3">
             <h4 className="font-medium text-sm text-white/65 mb-4">
               Company
             </h4>
@@ -42,19 +42,6 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <h4 className="text-xs text-white/50 mb-3">
-              Solutions
-            </h4>
-            <ul className="flex flex-col gap-2 text-xs text-white/50">
-              <li><Link to="/crane-rental-software" className="hover:text-white">Crane Rental Software</Link></li>
-              {solutionLinks.map((link) => (
-                <li key={link.to}><Link to={link.to} className="hover:text-white">{link.label}</Link></li>
-              ))}
-              <li><Link to="/blog" className="hover:text-white">Blog</Link></li>
-            </ul>
-          </div>
-
-          <div className="md:col-span-3">
             <h4 className="font-medium text-sm text-white/65 mb-4">
               Get started
             </h4>
@@ -68,11 +55,11 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-4 sm:items-center justify-between pt-8 border-t border-white/5">
-          <p className="text-xs text-white/30">
+        <div className="flex flex-col lg:flex-row gap-4 lg:items-start justify-between pt-8 border-t border-white/5">
+          <p className="shrink-0 text-xs text-white/30">
             &copy; {new Date().getFullYear()} Boomline. All rights reserved.
           </p>
-          <div className="flex items-center gap-5 text-xs">
+          <div data-footer-legal className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs lg:justify-end">
             <a
               href="https://boomline.app/privacy"
               target="_blank"
@@ -87,6 +74,15 @@ export default function Footer() {
             >
               Terms &amp; Conditions
             </Link>
+            {solutionLinks.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className="text-white/65 hover:text-white transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
             <a
               href="https://boomline.app"
               target="_blank"

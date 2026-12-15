@@ -1,4 +1,4 @@
-import SolutionPage, { PlatformLink, type SolutionContent } from '../../components/SolutionPage'
+import SolutionPage, { type SolutionContent } from '../../components/SolutionPage'
 
 // Targets "crane field ticket software" (+ digital field tickets, crane job
 // ticket app, electronic job tickets).
@@ -8,10 +8,7 @@ const content: SolutionContent = {
   h1: 'Digital field tickets for',
   h1Accent: 'Crane Jobs.',
   intro: [
-    <>
-      Boomline is crane field ticket software that replaces paper job tickets. Tickets live on the job, signatures are captured in the field, and every ticket is linked to the job for billing. Boomline’s crane field ticket software is part of our complete{' '}
-      <PlatformLink>crane rental software</PlatformLink> platform.
-    </>,
+    'Boomline is crane field ticket software that replaces paper job tickets. Tickets live on the job, signatures are captured in the field, and every ticket is linked to the job for billing. Boomline’s crane field ticket software is part of our completecrane rental software platform.',
     'No more tickets lost in a truck cab, unreadable carbon copies, or chasing signatures after the fact. Field Tickets is in beta and rolling out now.',
   ],
   showcase: true,
@@ -112,37 +109,6 @@ const content: SolutionContent = {
         label: 'Customer copy',
         before: 'Carbon copy, if it’s readable',
         after: 'Exportable customer copy',
-      },
-    ],
-  },
-  related: {
-
-    heading: 'Connected to the rest of your operation.',
-    items: [
-      {
-        title: 'Crane dispatch',
-        body: 'One board for the day. Dispatch every employee and outside trucking partner at once.',
-        to: '/crane-dispatch-software',
-      },
-      {
-        title: 'Billing & invoicing',
-        body: 'Hourly, daily, or project-based billing. Invoices generated from job data.',
-        to: '/features',
-      },
-      {
-        title: 'Crane inspections',
-        body: 'Daily and monthly inspections, tracked in the field and converted to a PDF document.',
-        to: '/crane-inspection-software',
-      },
-      {
-        title: 'Operator certifications',
-        body: 'Medical cards, training records, and certifications. Alerts before anything expires.',
-        to: '/crane-certification-tracking',
-      },
-      {
-        title: 'Crane maintenance software',
-        body: 'Maintenance intervals, work orders, and a full record for every crane.',
-        to: '/crane-maintenance-software',
       },
     ],
   },

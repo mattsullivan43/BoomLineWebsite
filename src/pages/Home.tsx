@@ -7,84 +7,31 @@ import FeatureMarquee from '../components/FeatureMarquee'
 import LiveProductShowcase from '../components/LiveProductShowcase'
 import { useDemo } from '../contexts/DemoContext'
 
-type HomeFeature = {
-  title: string
-  body: string
-  /** Service page for this module: "Learn more about {label}". */
-  link?: { to: string; label: string }
-}
-
-const features: HomeFeature[] = [
+const features = [
   {
     title: 'Dispatch & Scheduling',
     body:
       'One board for the day. See crews, cranes, and job sites at a glance — make scheduled adjustments with ease. Dispatch employees with the click of a button.',
-    link: { to: '/crane-dispatch-software', label: 'crane dispatch software' },
   },
   {
     title: 'Equipment Management',
     body:
       'Track every asset — maintenance, utilization, and inspections.',
-    link: { to: '/crane-maintenance-software', label: 'crane maintenance software' },
   },
   {
     title: 'Daily Inspections',
     body:
       'Daily and monthly on your device — tracked in the field and converted to a PDF document.',
-    link: { to: '/crane-inspection-software', label: 'crane inspection software' },
   },
   {
     title: 'Invoicing & Billing',
     body:
       'Generate invoices from a job. Hourly, daily, or project-based.',
-    link: { to: '/crane-rental-software#billing', label: 'crane rental billing' },
   },
   {
     title: 'Operator Certifications',
     body:
       'Medical cards, training records, and certifications. Stay updated before anything expires.',
-    link: { to: '/crane-certification-tracking', label: 'crane certification tracking' },
-  },
-]
-
-// One-line descriptions match the "Connected to the rest of your operation"
-// cards on the service pages.
-const modules = [
-  {
-    title: 'Dispatch & scheduling',
-    anchor: 'crane dispatch software',
-    body: 'One board for the day. Dispatch every employee and outside trucking partner at once.',
-    to: '/crane-dispatch-software',
-  },
-  {
-    title: 'Equipment management',
-    anchor: 'crane maintenance software',
-    body: 'Maintenance intervals, work orders, and a full record for every crane.',
-    to: '/crane-maintenance-software',
-  },
-  {
-    title: 'Daily inspections',
-    anchor: 'crane inspection software',
-    body: 'Daily and monthly inspections, tracked in the field and converted to a PDF document.',
-    to: '/crane-inspection-software',
-  },
-  {
-    title: 'Operator certifications',
-    anchor: 'crane certification tracking',
-    body: 'Medical cards, training records, and certifications. Alerts before anything expires.',
-    to: '/crane-certification-tracking',
-  },
-  {
-    title: 'Field tickets',
-    anchor: 'crane field ticket software',
-    body: 'Live digital job tickets with signatures, linked to the job for billing.',
-    to: '/crane-field-ticket-software',
-  },
-  {
-    title: 'Invoicing & billing',
-    anchor: 'crane rental billing',
-    body: 'Hourly, daily, or project-based billing. Invoices generated from job data.',
-    to: '/crane-rental-software#billing',
   },
 ]
 
@@ -160,9 +107,8 @@ export default function Home() {
                 Built with trusted field experts, for crane companies.
                 Dispatch, equipment, inspections, certifications, and more
                 &mdash; turn on what you need today, add the rest as you grow.
-                Boomline is{' '}
-                <Link to="/crane-rental-software" className="text-white underline underline-offset-4 hover:text-[var(--color-yellow)]">crane rental software</Link>{' '}
-                built for every part of the operation.
+                Boomline is crane rental software built for every part of
+                the operation.
               </motion.p>
 
               <motion.div
@@ -269,53 +215,9 @@ export default function Home() {
             {features.map((f) => (
               <article key={f.title}>
                 <h3 className="text-2xl sm:text-3xl font-semibold">{f.title}</h3>
-                <div>
-                  <p className="max-w-prose leading-relaxed text-white/70">{f.body}</p>
-                  {f.link && (
-                    <Link
-                      to={f.link.to}
-                      className="mt-2 inline-flex min-h-8 items-center text-sm font-medium text-[var(--color-yellow)] hover:text-white transition-colors"
-                    >
-                      Learn more about {f.link.label}
-                    </Link>
-                  )}
-                </div>
+                <p className="max-w-prose leading-relaxed text-white/70">{f.body}</p>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* MODULES — links to each service page */}
-      <section id="modules" className="relative border-t border-white/5 py-8 sm:py-12">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8">
-          <div className="max-w-3xl mb-6">
-            <h2 className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.02] text-white text-balance">
-              Crane rental software, module by module
-            </h2>
-            <p className="mt-4 text-white/70 leading-relaxed">
-              Take a closer look at each part of Boomline.
-            </p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {modules.map((m) => (
-              <Link
-                key={m.to}
-                to={m.to}
-                className="group border-t border-white/20 px-1 py-5 hover:border-white/40 transition-colors"
-              >
-                <h3 className="text-lg font-semibold text-white tracking-tight">
-                  {m.title}:{' '}
-                  <span className="text-[var(--color-yellow)] group-hover:text-white transition-colors">{m.anchor}</span>
-                </h3>
-                <p className="mt-2 text-sm text-white/65 leading-relaxed">{m.body}</p>
-              </Link>
-            ))}
-          </div>
-          <div className="mt-6">
-            <Link to="/crane-rental-software" className="secondary-action">
-              See the complete crane rental software platform
-            </Link>
           </div>
         </div>
       </section>
