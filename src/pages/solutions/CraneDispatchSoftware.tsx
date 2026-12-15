@@ -171,7 +171,7 @@ const content: SolutionContent = {
     },
     {
       q: 'What devices does Boomline work on?',
-      a: 'Boomline runs on iOS and the web, with Android in beta, so dispatchers and crews can use a phone, tablet, or desktop.',
+      a: 'Boomline runs on iOS, Android and the web, so dispatchers and crews can use a phone, tablet, or desktop.',
     },
     {
       q: 'How is Boomline different from other crane dispatch software?',

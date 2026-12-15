@@ -3,7 +3,7 @@ import { Apple, Globe, Smartphone } from 'lucide-react'
 
 const destinations = [
   { title: 'App Store', subtitle: 'Download on the', icon: Apple, href: 'https://apps.apple.com/us/app/boomline/id6764630978', label: 'Download Boomline on the App Store' },
-  { title: 'Request Android access', icon: Smartphone, href: 'mailto:support@boomline.app?subject=Android%20access%20request', label: 'Request Android access' },
+  { title: 'Get the Android app', subtitle: 'Send us your email and we’ll set you up on Android.', icon: Smartphone, href: 'mailto:support@boomline.app?subject=Android%20access%20request', label: 'Get the Android app' },
   { title: 'boomline.app', subtitle: 'Use on the web', icon: Globe, href: 'https://boomline.app', label: 'Open Boomline web app' },
 ]
 

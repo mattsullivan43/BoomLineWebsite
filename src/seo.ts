@@ -146,7 +146,7 @@ export const pages: PageMeta[] = [
           'Boomline is crane rental software for dispatch and scheduling, quotes, field tickets, equipment maintenance, inspections, operator certifications, and invoicing, built with field experts for crane companies.',
         applicationCategory: 'BusinessApplication',
         applicationSubCategory: 'Crane Rental Management',
-        operatingSystem: 'iOS, Web, Android (beta)',
+        operatingSystem: 'iOS, Android, Web',
         installUrl: 'https://apps.apple.com/us/app/boomline/id6764630978',
         image: 'https://boomline.co/og-image.png',
         publisher: {

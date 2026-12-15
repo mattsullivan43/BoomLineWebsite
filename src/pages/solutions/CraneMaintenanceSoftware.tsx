@@ -8,7 +8,7 @@ const content: SolutionContent = {
   h1: 'Crane maintenance software that',
   h1Accent: 'Prevents Downtime.',
   intro: [
-    'Boomline is crane maintenance software that tracks service intervals by hours, miles, or calendar days — and shows what’s overdue, what’s due soon, and what’s on track for every crane. Boomline’s crane maintenance software is part of our completecrane rental software platform.',
+    'Boomline is crane maintenance software that tracks service intervals by hours, miles, or calendar days — and shows what’s overdue, what’s due soon, and what’s on track for every crane. Boomline’s crane maintenance software is part of our complete crane rental software platform.',
     'Work orders, inspections, and the maintenance log all live on the crane’s record. Built with trusted field experts, for crane companies.',
   ],
   showcase: { pane: 'workorders' },

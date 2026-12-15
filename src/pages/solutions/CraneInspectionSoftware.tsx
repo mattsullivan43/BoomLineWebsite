@@ -7,7 +7,7 @@ const content: SolutionContent = {
   h1: 'Crane inspection software for',
   h1Accent: 'The Field.',
   intro: [
-    'Boomline is crane inspection software for daily and monthly inspections — filed in the field, converted to a PDF document, and kept on each crane’s record. Boomline’s crane inspection software is part of our completecrane rental software platform.',
+    'Boomline is crane inspection software for daily and monthly inspections — filed in the field, converted to a PDF document, and kept on each crane’s record. Boomline’s crane inspection software is part of our complete crane rental software platform.',
     'Inspections sit next to maintenance and work orders, so you see inspection gaps before they turn into downtime.',
   ],
   showcase: { pane: 'overview', subTab: 'maintenance' },
