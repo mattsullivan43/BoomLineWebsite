@@ -8,7 +8,7 @@ const content: SolutionContent = {
   h1: 'Crane operator certification tracking that',
   h1Accent: 'Never Lapses.',
   intro: [
-    'Boomline tracks crane operator certifications, medical cards, and training records in one place — and alerts the right person before anything expires. Boomline’s crane certification tracking is part of our completecrane rental software platform.',
+    'Boomline tracks crane operator certifications, medical cards, and training records in one place — and alerts the right person before anything expires. Boomline’s crane certification tracking is part of our complete crane rental software platform.',
     'No spreadsheet to keep updated, no expired card discovered on the job site. Built with trusted field experts, for crane companies.',
   ],
   showcase: { pane: 'overview', subTab: 'maintenance' },
