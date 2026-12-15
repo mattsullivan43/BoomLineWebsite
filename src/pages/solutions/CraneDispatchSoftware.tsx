@@ -114,6 +114,150 @@ const content: SolutionContent = {
       },
     ],
   },
+  // Competitor comparison. Every cell is taken from the vendor's own public
+  // website (reviewed December 2026). Re-verify against these pages before
+  // editing; "Not stated" means it was not found on the pages listed.
+  //
+  // Fleet Cost & Care:
+  //   https://www.fleetcostcare.com/
+  //   https://www.fleetcostcare.com/crane-management/
+  //   https://www.fleetcostcare.com/fleet-management-software/
+  //   https://www.fleetcostcare.com/fleet-management-software/nexgen/
+  //   https://www.fleetcostcare.com/cloud/
+  //   https://www.fleetcostcare.com/integrations/
+  // Ribbiot:
+  //   https://www.ribbiot.com/industries/crane-services
+  //   https://www.ribbiot.com/solutions
+  // Visual Dispatch:
+  //   https://www.rapidworks.com/
+  //   https://www.rapidworks.com/product/visual-dispatch
+  //   https://www.rapidworks.com/industries/crane-rental
+  //   https://www.visualdispatch.com/feature-overview
+  competitors: {
+    heading: 'How Boomline compares',
+    intro: 'A side-by-side look at what each product says it offers, taken from each company’s own website.',
+    columns: ['Boomline', 'Fleet Cost & Care', 'Ribbiot', 'Visual Dispatch'],
+    rows: [
+      {
+        label: 'Built for crane rental',
+        cells: [
+          'Purpose-built crane rental software',
+          'Crane rental management software, plus other heavy equipment rental',
+          'Crane services is one of several trades it serves',
+          'Crane rental software; RapidWorks also serves other heavy-equipment trades',
+        ],
+      },
+      {
+        label: 'Dispatch & scheduling',
+        cells: [
+          'Daily dispatch board and jobs calendar; send the dispatch to employees and outside trucking partners at once',
+          'Job and workforce scheduling; schedule equipment and employees',
+          'Scheduling and dispatch board (Command)',
+          'Visual schedule; two-click dispatch of cranes, support equipment and people',
+        ],
+      },
+      {
+        label: 'Field tickets & timesheets',
+        cells: [
+          'Digital field tickets with first and second signatures; weekly timesheets',
+          'Digital job tickets, labor capture and signatures (Atom)',
+          'Tickets and timecards submitted from the phone (Capture)',
+          'Electronic job tickets with e-signatures and digital timecards',
+        ],
+      },
+      {
+        label: 'Inspections',
+        cells: [
+          'Daily and monthly inspections from the device, saved as a PDF',
+          'Safety checklists and inspections in the Atom app',
+          'Inspection forms in the mobile app (Capture)',
+          'RapidWorks lists DVIRs and customizable inspection checklists',
+        ],
+      },
+      {
+        label: 'Maintenance & work orders',
+        cells: [
+          'Service intervals by hours, miles or days; work orders',
+          'Work orders and preventive maintenance, with due-soon notifications',
+          'Not stated',
+          'Work orders, service tasks and maintenance planning (Rapid Fleet)',
+        ],
+      },
+      {
+        label: 'Operator certifications',
+        cells: [
+          'Certifications, medical cards and training records, with expiry alerts',
+          'Certification tracking, coming-due reports and scheduling warnings',
+          'Certification tracking with automatic alerts',
+          'RapidWorks: digital operator certification records with update notices',
+        ],
+      },
+      {
+        label: 'Invoicing',
+        cells: [
+          'Invoices generated from job data; sent/paid tracking and A/R aging',
+          'Invoicing with line items from every phase of a job',
+          'Invoice-ready records from approved time and signed tickets (Secure)',
+          'Invoices generated from the schedule; batch sending',
+        ],
+      },
+      {
+        label: 'Accounting integration',
+        cells: [
+          'Two-way QuickBooks sync for customers, items, invoices and payments',
+          'Integrates with many leading accounting systems (QuickBooks not named)',
+          'Invoice-ready records, or a direct connection where one exists (QuickBooks not named)',
+          'Export to your accounting system or ERP via REST API or file transfer (QuickBooks not named)',
+        ],
+      },
+      {
+        label: 'Mobile app',
+        cells: [
+          'iOS app and web; Android in beta',
+          'Atom app for smartphone and tablet',
+          'Mobile app, works offline',
+          'Rapid-on-the-GO mobile app',
+        ],
+      },
+      {
+        label: 'AI & voice',
+        cells: [
+          'Voice AI and an AI business analyst',
+          'Not stated',
+          'AI (Intel) that drafts from field submissions; some features still in build',
+          'Not stated',
+        ],
+      },
+      {
+        label: 'GPS tracking',
+        cells: [
+          'In development',
+          'Integrates with GPS providers',
+          'GPS and cellular trackers, or your existing telematics',
+          'Not stated',
+        ],
+      },
+      {
+        label: 'Start small, add modules',
+        cells: [
+          'Start small or run the full platform; features switched on as you’re ready',
+          'Not stated',
+          'Start with one workflow and add the next',
+          'Not stated',
+        ],
+      },
+      {
+        label: 'Onboarding',
+        cells: [
+          'Start with what you need today and switch features on as you’re ready',
+          'Implementation manager with remote and on-site training; timing varies',
+          'About 9 weeks for a full platform in one location; 4 to 5 for one workflow',
+          'Not stated',
+        ],
+      },
+    ],
+    note: 'Based on each company’s public website as of December 2026. “Not stated” means we did not find it on their site, not that it is unavailable. Features change, so check each vendor for current details.',
+  },
   related: {
 
     heading: 'Connected to the rest of your operation.',

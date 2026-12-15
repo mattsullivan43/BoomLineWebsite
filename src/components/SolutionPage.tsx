@@ -39,6 +39,7 @@ export type SolutionContent = {
     intro: string
     columns: string[]
     rows: { label: string; cells: string[] }[]
+    note?: string
   }
   related: {
 
@@ -249,6 +250,9 @@ export default function SolutionPage({ content: c }: { content: SolutionContent 
                 </div>
               ))}
             </div>
+            {c.competitors.note && (
+              <p className="mt-4 text-xs text-white/40">{c.competitors.note}</p>
+            )}
           </div>
         </section>
       )}
