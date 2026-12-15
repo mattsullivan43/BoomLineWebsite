@@ -97,11 +97,9 @@ Most crane companies track certifications in a spreadsheet, a binder, or one per
 
 ## How Boomline tracks operator certifications
 
-Boomline's [certification tracking](https://boomline.co/features) keeps each operator's certifications, medical cards and training records on that employee's record, with expiration dates and alerts sent to the right person before anything lapses. Boomline warns your dispatchers and admins about expired or expiring certifications, and owners can see what is coming due in the Command Center, in one list that covers certifications and equipment.
+[Boomline](https://boomline.co/)'s certification tracking keeps each operator's certifications, medical cards and training records on that employee's record, with expiration dates and alerts sent to the right person before anything lapses. Boomline warns your dispatchers and admins about expired or expiring certifications, and owners can see what is coming due in the Command Center, in one list that covers certifications and equipment.
 
 It works for every equipment operator on your crew, and any certification with an expiration date, including CCO or NCCCO cards, can be tracked on the employee record. Because Boomline also runs your dispatch board, that status sits in the same system where you assign operators to jobs.
-
-If you would like to see how certifications, dispatch and inspections work together in one system, [book a Boomline demo](https://boomline.co/demo).
 
 ## Frequently asked questions
 

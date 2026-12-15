@@ -1,10 +1,8 @@
-import { Glass } from 'konsta/react'
+import { Button, Glass } from 'konsta/react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import logo from '../assets/boomline-logo-sm.webp'
 import { useDemo } from '../contexts/DemoContext'
-import DemoButton from './DemoButton'
-import { isPlainClick } from '../isPlainClick'
 
 const links = [
   { to: '/', label: 'Home' },
@@ -65,7 +63,9 @@ export default function Nav() {
         </nav>
 
         <div className="hidden md:flex items-center gap-2">
-          <DemoButton />
+          <Button type="button" inline rounded onClick={openDemo} className="booking-action">
+                Book a demo
+          </Button>
         </div>
 
         <button
@@ -92,20 +92,16 @@ export default function Nav() {
         <div id="mobile-navigation" className="pointer-events-auto md:hidden max-h-[calc(100dvh-4.5rem)] overflow-y-auto mt-2 max-w-6xl mx-auto rounded-3xl border border-white/15 bg-[var(--color-bg-2)] backdrop-blur-xl p-3 flex flex-col gap-1">
           {links.map(mobileLink)}
           <div className="h-px bg-white/10 my-2" />
-          {/* A real link to /demo for crawlers and no-JS; with JS it opens the modal in place. */}
-          <a
-            href="/demo"
-            onClick={(e) => {
-              if (isPlainClick(e)) {
-                e.preventDefault()
-                setOpen(false)
-                openDemo()
-              }
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false)
+              openDemo()
             }}
             className="px-3 py-3 text-sm font-medium bg-white text-black rounded-lg text-center"
           >
             Book a demo
-          </a>
+          </button>
         </div>
       )}
     </header>

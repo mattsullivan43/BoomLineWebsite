@@ -114,7 +114,7 @@ A finding is only useful if it turns into a repair, and the repair is recorded. 
 
 The most common inspection failure is not a missed check. It is a record that cannot be found, read, or tied to the right crane. Paper sheets have to make it from the crane to the office and into a file before anyone can act on them, and by the time someone notices a missed inspection, the crane may already be on a job.
 
-Boomline's [inspection tools](https://boomline.co/features) are built around fixing that. Operators file daily and monthly inspections from a phone, tablet or desktop. Each one is converted to a PDF document and kept on that crane's record, and inspection gaps are flagged so the office can see them before they become downtime. Annual crane inspections are stored on the crane's record as well, and Boomline alerts you before they expire. When something is found, you can create a work order and assign it to a tech or employee, all in the same system.
+[Boomline](https://boomline.co/)'s inspection tools are built around fixing that. Operators file daily and monthly inspections from a phone, tablet or desktop. Each one is converted to a PDF document and kept on that crane's record, and inspection gaps are flagged so the office can see them before they become downtime. Annual crane inspections are stored on the crane's record as well, and Boomline alerts you before they expire. When something is found, you can create a work order and assign it to a tech or employee, all in the same system.
 
 ## Quick reference
 
@@ -123,8 +123,6 @@ Boomline's [inspection tools](https://boomline.co/features) are built around fix
 - **Annual:** a qualified inspector, in depth, with a full report on file
 - **After repairs, modifications, assembly, severe service or a long idle period:** inspect before the crane goes back to work
 - **Always:** follow the manufacturer's procedures if they are stricter than yours
-
-If you want to see how daily, monthly and annual inspections, PDFs on the crane record and work orders fit together, [book a Boomline demo](https://boomline.co/demo) and we will show you on a real crane company's data.
 
 ## Frequently asked questions
 

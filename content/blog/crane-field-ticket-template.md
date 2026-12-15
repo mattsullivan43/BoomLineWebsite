@@ -132,7 +132,7 @@ Moving tickets onto a phone or tablet fixes most of the above, but only if the t
 
 ## How Boomline handles field tickets
 
-Boomline builds [field tickets](https://boomline.co/features) into the job itself. The crew fills out a digital job ticket on site, the customer signs it in the field, and every ticket is linked to its job for billing. The customer can be given an exportable copy, and crews can use a phone, tablet or desktop.
+[Boomline](https://boomline.co/) builds field tickets into the job itself. The crew fills out a digital job ticket on site, the customer signs it in the field, and every ticket is linked to its job for billing. The customer can be given an exportable copy, and crews can use a phone, tablet or desktop.
 
 Because the ticket is tied to the job, the invoice can be generated from job data rather than retyped, with standby, overtime, travel and mileage built into Boomline's invoicing and billing. And since the job started life on the dispatch board, the crew, crane and job-site details on the ticket match what the office planned.
 
@@ -149,8 +149,6 @@ Software helps, but a few habits matter either way:
 ## From field ticket to invoice
 
 The shortest path from a finished job to a paid invoice is a ticket that is complete, signed and linked to the job the moment the work ends. Everything after that is routine. Everything before that is where money gets lost.
-
-If you would like to see how a crane job moves from dispatch to field ticket to invoice in one system, [book a demo](https://boomline.co/demo) and we will walk you through it.
 
 ## Frequently asked questions
 

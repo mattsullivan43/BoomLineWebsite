@@ -48,11 +48,9 @@ function formatDate(iso) {
   return `${MONTHS[m - 1]} ${d}, ${y}`
 }
 
-// Draft links use https://boomline.co/ as the stand-in for "book a demo".
-// Point those at the real /demo page, and make other links to this site
-// root-relative like the rest of the site's internal links.
-function rewriteSiteLink(href, text) {
-  if (href === `${SITE_URL}/` && /demo/i.test(text)) return '/demo'
+// Links to this site are made root-relative like the rest of the site's
+// internal links (https://boomline.co/ becomes "/").
+function rewriteSiteLink(href) {
   if (href === SITE_URL) return '/'
   if (href.startsWith(`${SITE_URL}/`)) return href.slice(SITE_URL.length)
   return href
@@ -142,7 +140,7 @@ function buildPost(file, dir, servicePaths) {
       )
       return null
     }
-    return rewriteSiteLink(href, text)
+    return rewriteSiteLink(href)
   }
   const blocks = renderBlocks(body, { rewriteLink })
   const h1s = blocks.filter((b) => b.type === 'heading' && b.level === 1)

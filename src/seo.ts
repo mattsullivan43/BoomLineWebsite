@@ -208,14 +208,6 @@ export const pages: PageMeta[] = [
       'Boomline is a business-to-business platform for crane and equipment rental management. These terms explain the rules for using Boomline, what you can expect from us, and what we expect from you.',
     source: 'src/pages/Terms.tsx',
   },
-  {
-    path: '/demo',
-    title: 'Book a Demo | Crane Rental Software | Boomline',
-    description:
-      'Book a Boomline demo: a platform walkthrough of crane dispatch, field tickets, inspections, maintenance, certifications and billing. No commitment.',
-    source: 'src/pages/Demo.tsx',
-    jsonLd: breadcrumbs(['Home', '/'], ['Book a demo', '/demo']),
-  },
   ...blogPages,
 ]
 
