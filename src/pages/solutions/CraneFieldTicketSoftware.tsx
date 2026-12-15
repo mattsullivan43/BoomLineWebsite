@@ -135,6 +135,11 @@ const content: SolutionContent = {
         body: 'Medical cards, training records, and certifications. Alerts before anything expires.',
         to: '/crane-certification-tracking',
       },
+      {
+        title: 'Crane maintenance software',
+        body: 'Maintenance intervals, work orders, and a full record for every crane.',
+        to: '/crane-maintenance-software',
+      },
     ],
   },
   faqs: [

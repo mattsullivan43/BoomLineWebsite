@@ -24,7 +24,7 @@ export const pages: PageMeta[] = [
   },
   {
     path: '/features',
-    title: 'Crane Rental Software Features | Dispatch to Billing | Boomline',
+    title: 'Crane Software Features | Dispatch to Billing | Boomline',
     description:
       'Everything from dispatch to the back office. Start small or run the full platform — we flip features on as you grow.',
     source: 'src/pages/Features.tsx',
@@ -48,9 +48,9 @@ export const pages: PageMeta[] = [
   },
   {
     path: '/crane-dispatch-software',
-    title: 'Crane Dispatch & Scheduling Software | Boomline',
+    title: 'Crane Dispatch & Scheduling Software | One Board | Boomline',
     description:
-      'Crane dispatch and scheduling software with one board for the whole day. Schedule crews, cranes, and job sites, then dispatch employees and outside trucking at once.',
+      'Crane dispatch software with one board for the day. Schedule cranes and crews, dispatch employees and outside trucking at once. Book a demo.',
     source: 'src/pages/solutions/CraneDispatchSoftware.tsx',
   },
   {

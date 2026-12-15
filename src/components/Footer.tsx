@@ -2,6 +2,7 @@ import { Button } from 'konsta/react'
 import { Link } from 'react-router-dom'
 import logo from '../assets/boomline-logo-sm.webp'
 import { useDemo } from '../contexts/DemoContext'
+import { solutionLinks } from '../solutionLinks'
 
 export default function Footer() {
   const { open: openDemo } = useDemo()
@@ -9,7 +10,7 @@ export default function Footer() {
     <footer className="relative border-t border-white/5 bg-[var(--color-bg)]">
       <div className="max-w-6xl mx-auto px-6 sm:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
-          <div className="md:col-span-6">
+          <div className="md:col-span-4">
             <div className="flex items-center gap-3 mb-4">
               <img src={logo} alt="Boomline" width={48} height={48} loading="lazy" className="h-12 w-12 object-contain" />
               <span className="font-semibold text-white text-lg tracking-tight">
@@ -22,7 +23,7 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="md:col-span-2">
             <h4 className="font-medium text-sm text-white/65 mb-4">
               Company
             </h4>
@@ -37,6 +38,17 @@ export default function Footer() {
                   Contact
                 </button>
               </li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-3">
+            <h4 className="font-medium text-sm text-white/65 mb-4">
+              Solutions
+            </h4>
+            <ul className="flex flex-col gap-2.5 text-sm text-white/60">
+              {solutionLinks.map((link) => (
+                <li key={link.to}><Link to={link.to} className="hover:text-white">{link.label}</Link></li>
+              ))}
             </ul>
           </div>
 
