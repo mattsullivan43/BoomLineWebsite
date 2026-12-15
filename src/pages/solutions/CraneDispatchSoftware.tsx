@@ -114,6 +114,68 @@ const content: SolutionContent = {
       },
     ],
   },
+  // Competitor cells come from each vendor's own public website on the date in
+  // the intro. Re-check them before changing the date.
+  competitors: {
+    heading: 'How Boomline compares to other crane dispatch software',
+    intro:
+      'Looking at crane dispatch software? Here is how the dispatch boards compare, based on what each company says publicly on its website as of December 15, 2026.',
+    columns: ['Boomline', 'CraneHQ', 'Visual Dispatch (RapidWorks)'],
+    rows: [
+      {
+        label: 'Dispatch board',
+        cells: [
+          'One board for the day: crews, cranes and job sites',
+          'Drag-and-drop board for crews and equipment',
+          'Dispatching dashboard showing cranes, support equipment and personnel on one screen',
+        ],
+      },
+      {
+        label: 'Conflict handling',
+        cells: [
+          'Time off shows on the board so you don’t double-book',
+          'Warns about double bookings',
+          'Not stated on the page reviewed',
+        ],
+      },
+      {
+        label: 'Sending the dispatch',
+        cells: [
+          'One push to every employee and outside trucking partner',
+          'Not stated on the page reviewed',
+          'Electronic job tickets and dispatch to the team',
+        ],
+      },
+      {
+        label: 'Outside trucking',
+        cells: [
+          'Tracked and dispatched alongside your own crews',
+          'Not stated on the page reviewed',
+          'Not stated on the page reviewed',
+        ],
+      },
+      {
+        label: 'Work not scheduled yet',
+        cells: ['Unscheduled Jobs pipeline', 'Job pipeline', 'Approved quotes flow to dispatch'],
+      },
+      {
+        label: 'Certifications at assignment',
+        cells: [
+          'Alerts before certifications expire',
+          'Shows certifications and expiry dates when you assign operators',
+          'Certification records with update notifications',
+        ],
+      },
+      {
+        label: 'Where it fits',
+        cells: [
+          'Crane companies that want to start with dispatch and add modules as they grow',
+          'Crane, rigging and heavy-haul fleets; early access',
+          'Established crane rental dispatch; reports 700+ customers',
+        ],
+      },
+    ],
+  },
   related: {
 
     heading: 'Connected to the rest of your operation.',
@@ -143,12 +205,12 @@ const content: SolutionContent = {
   },
   faqs: [
     {
-      q: 'Is Boomline crane scheduling software too?',
-      a: 'Yes. Boomline is crane scheduling and dispatch software in one. Schedule cranes, operators, and crews on the jobs calendar and the dispatch board, then send the dispatch to everyone at once.',
+      q: 'What is crane dispatch software?',
+      a: 'Crane dispatch software schedules cranes, operators, and crews to jobs and sends each person their assignments. Boomline does it from one board built for crane companies, including multi-crane jobs, job-site details, and outside trucking.',
     },
     {
-      q: 'What is crane dispatch software?',
-      a: 'Crane dispatch software schedules cranes, operators, and crews to jobs and sends each person their assignments. Boomline does it from one board built for crane companies — including multi-crane jobs, job-site details, and outside trucking.',
+      q: 'Is Boomline crane scheduling software too?',
+      a: 'Yes. Boomline is crane scheduling and dispatch software in one. Schedule cranes, operators, and crews on the jobs calendar and the dispatch board, then send the dispatch to everyone at once.',
     },
     {
       q: 'Can Boomline dispatch outside trucking companies?',
@@ -159,16 +221,20 @@ const content: SolutionContent = {
       a: 'Employees request time off, managers approve it, and it shows on the dispatch board so you don’t double-book.',
     },
     {
+      q: 'Can Boomline handle multi-crane jobs and lift details?',
+      a: 'Yes. Jobs can span multiple days and multiple cranes, and each job carries the address, contact, lift specs and access notes the operator needs before showing up.',
+    },
+    {
+      q: 'Can I turn a quote into a scheduled job?',
+      a: 'Yes. Build the quote from your rate tables, send the PDF to the customer, and convert it to a job when it’s won. Work that isn’t on the calendar yet waits in Unscheduled Jobs.',
+    },
+    {
       q: 'What devices does Boomline work on?',
-      a: 'Boomline runs on iOS, Android (beta), and the web, so dispatchers and crews can use a phone, tablet, or desktop.',
+      a: 'Boomline runs on iOS and the web, with Android in beta, so dispatchers and crews can use a phone, tablet, or desktop.',
     },
     {
-      q: 'Can I start with just dispatch?',
-      a: 'Yes. Start small or run the full platform — we flip features on as you grow.',
-    },
-    {
-      q: 'Is Boomline built for crane rental companies specifically?',
-      a: 'Yes. Boomline is built with trusted field experts, for crane companies — around how a crane operation actually runs, not adapted from generic field-service software.',
+      q: 'How is Boomline different from other crane dispatch software?',
+      a: 'Boomline is built with trusted field experts, for crane companies, and you can start with dispatch and turn on maintenance, inspections, certifications, field tickets and billing later.',
     },
   ],
   cta: {

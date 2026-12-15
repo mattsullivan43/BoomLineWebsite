@@ -72,8 +72,11 @@ export default function About() {
               </p>
               <p>
                 We&rsquo;re building the operating system for crane rental:
-                one platform for dispatch, equipment, inspections, billing,
-                and the whole crew &mdash; from the admin to the foreman to
+                one platform for{' '}
+                <Link to="/crane-dispatch-software" className="text-white underline underline-offset-4 hover:text-[var(--color-yellow)]">dispatch</Link>,
+                equipment,{' '}
+                <Link to="/crane-inspection-software" className="text-white underline underline-offset-4 hover:text-[var(--color-yellow)]">inspections</Link>,
+                billing, and the whole crew &mdash; from the admin to the foreman to
                 the operator on shift.
               </p>
               <p className="text-white/90">
@@ -106,6 +109,14 @@ export default function About() {
                 <p className="mt-2 text-sm text-white/55 leading-relaxed">
                   {v.body}
                 </p>
+                {v.title === 'We grow with you' && (
+                  <Link
+                    to="/features"
+                    className="mt-3 inline-flex min-h-8 items-center text-sm font-medium text-[var(--color-yellow)] hover:text-white transition-colors"
+                  >
+                    See all features
+                  </Link>
+                )}
               </Card>
             ))}
           </div>
