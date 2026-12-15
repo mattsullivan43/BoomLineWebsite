@@ -37,6 +37,7 @@ const features: HomeFeature[] = [
     title: 'Invoicing & Billing',
     body:
       'Generate invoices from a job. Hourly, daily, or project-based.',
+    link: { to: '/crane-rental-software#billing', label: 'crane rental billing' },
   },
   {
     title: 'Operator Certifications',
@@ -78,6 +79,12 @@ const modules = [
     anchor: 'crane field ticket software',
     body: 'Live digital job tickets with signatures, linked to the job for billing.',
     to: '/crane-field-ticket-software',
+  },
+  {
+    title: 'Invoicing & billing',
+    anchor: 'crane rental billing',
+    body: 'Hourly, daily, or project-based billing. Invoices generated from job data.',
+    to: '/crane-rental-software#billing',
   },
 ]
 
@@ -153,6 +160,9 @@ export default function Home() {
                 Built with trusted field experts, for crane companies.
                 Dispatch, equipment, inspections, certifications, and more
                 &mdash; turn on what you need today, add the rest as you grow.
+                Boomline is{' '}
+                <Link to="/crane-rental-software" className="text-white underline underline-offset-4 hover:text-[var(--color-yellow)]">crane rental software</Link>{' '}
+                built for every part of the operation.
               </motion.p>
 
               <motion.div
@@ -287,7 +297,7 @@ export default function Home() {
               Take a closer look at each part of Boomline.
             </p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {modules.map((m) => (
               <Link
                 key={m.to}
@@ -301,6 +311,11 @@ export default function Home() {
                 <p className="mt-2 text-sm text-white/65 leading-relaxed">{m.body}</p>
               </Link>
             ))}
+          </div>
+          <div className="mt-6">
+            <Link to="/crane-rental-software" className="secondary-action">
+              See the complete crane rental software platform
+            </Link>
           </div>
         </div>
       </section>

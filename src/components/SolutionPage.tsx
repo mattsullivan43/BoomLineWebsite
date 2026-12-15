@@ -1,4 +1,5 @@
 import { Button, Card } from 'konsta/react'
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import FeatureMarquee from './FeatureMarquee'
 import LiveProductShowcase, { type ShowcaseStart } from './LiveProductShowcase'
@@ -9,10 +10,11 @@ import { useDemo } from '../contexts/DemoContext'
 // page stays consistent with Home/Features.
 
 export type SolutionContent = {
-
+  /** Page name, shown as the last breadcrumb item. Left off when not set. */
+  name?: string
   h1: string
   h1Accent: string
-  intro: string[]
+  intro: ReactNode[]
   /** Show the live product demo; optionally open it on a specific pane. */
   showcase?: boolean | ShowcaseStart
   features: {
@@ -33,13 +35,6 @@ export type SolutionContent = {
     columns: [string, string]
     rows: { label: string; before: string; after: string }[]
   }
-  /** Comparison against other products. The first column is Boomline. */
-  competitors?: {
-    heading: string
-    intro: string
-    columns: string[]
-    rows: { label: string; cells: string[] }[]
-  }
   related: {
 
     heading: string
@@ -47,6 +42,24 @@ export type SolutionContent = {
   }
   faqs: { q: string; a: string }[]
   cta: { heading: string; body: string }
+}
+
+// Shown first in "Connected to the rest of your operation" on every service page.
+const platformCard = {
+  title: 'Complete crane rental software',
+  body: 'Dispatch, field tickets, maintenance, inspections, certifications and billing in one platform.',
+  to: '/crane-rental-software',
+}
+
+const textLink = 'text-white underline underline-offset-4 hover:text-[var(--color-yellow)]'
+
+/** Inline link to the /crane-rental-software overview, for page copy. */
+export function PlatformLink({ children }: { children: ReactNode }) {
+  return (
+    <Link to="/crane-rental-software" className={textLink}>
+      {children}
+    </Link>
+  )
 }
 
 
@@ -77,6 +90,19 @@ export default function SolutionPage({ content: c }: { content: SolutionContent 
     <>
       {/* HERO */}
       <section className="relative pt-36 sm:pt-44 pb-20 sm:pb-24 overflow-hidden">
+        <nav aria-label="Breadcrumb" className="relative max-w-6xl mx-auto px-6 sm:px-8 mb-6 text-sm text-white/50">
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <li><Link to="/" className="hover:text-white">Home</Link></li>
+            <li aria-hidden="true">›</li>
+            <li><Link to="/crane-rental-software" className="hover:text-white">Crane Rental Software</Link></li>
+            {c.name && (
+              <>
+                <li aria-hidden="true">›</li>
+                <li aria-current="page" className="text-white/75">{c.name}</li>
+              </>
+            )}
+          </ol>
+        </nav>
         <div className="relative max-w-6xl mx-auto px-6 sm:px-8 lg:grid lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-x-12">
           <h1 className="lg:col-start-1 lg:row-start-1 max-w-[18ch] text-5xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.04em] leading-[1.05] text-white text-balance">
             {c.h1}{' '}
@@ -213,46 +239,6 @@ export default function SolutionPage({ content: c }: { content: SolutionContent 
         </section>
       )}
 
-      {/* COMPETITOR COMPARISON */}
-      {c.competitors && (
-        <section className="relative border-t border-white/5 py-24 sm:py-32">
-          <div className="max-w-6xl mx-auto px-6 sm:px-8">
-            <div className="max-w-3xl mb-12">
-              <h2 className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.02] text-white text-balance">
-                {c.competitors.heading}
-              </h2>
-              <p className="mt-5 text-white/60 leading-relaxed text-lg">{c.competitors.intro}</p>
-            </div>
-            <div className="rounded-2xl border border-white/10 overflow-hidden">
-              <div className="hidden md:grid grid-cols-[1fr_1.3fr_1.3fr_1.3fr] bg-white/[0.03] border-b border-white/10 font-medium text-sm">
-                <span className="px-5 py-3" />
-                {c.competitors.columns.map((col, i) => (
-                  <span key={col} className={i === 0 ? 'px-5 py-3 text-[var(--color-yellow)]' : 'px-5 py-3 text-white/40'}>
-                    {col}
-                  </span>
-                ))}
-              </div>
-              {c.competitors.rows.map((r) => (
-                <div
-                  key={r.label}
-                  className="grid md:grid-cols-[1fr_1.3fr_1.3fr_1.3fr] border-b border-white/5 pb-4 md:pb-0 last:border-b-0"
-                >
-                  <span className="px-5 pt-4 md:py-4 text-sm font-semibold text-white">{r.label}</span>
-                  {r.cells.map((cell, i) => (
-                    <span key={i} className={i === 0 ? 'px-5 pt-1 md:py-4 text-sm text-white/80' : 'px-5 pt-1 md:py-4 text-sm text-white/45'}>
-                      <span className={i === 0 ? 'md:hidden font-medium text-[var(--color-yellow)] mr-2' : 'md:hidden font-medium text-white/65 mr-2'}>
-                        {c.competitors!.columns[i]}:
-                      </span>
-                      {cell}
-                    </span>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* RELATED */}
       <section className="relative border-t border-white/5 py-24 sm:py-32">
         <div className="max-w-6xl mx-auto px-6 sm:px-8">
@@ -262,7 +248,7 @@ export default function SolutionPage({ content: c }: { content: SolutionContent 
             </h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {c.related.items.map((r) => (
+            {[platformCard, ...c.related.items].map((r) => (
               <Link
                 key={r.title}
                 to={r.to}
