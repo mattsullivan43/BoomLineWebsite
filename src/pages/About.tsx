@@ -71,13 +71,9 @@ export default function About() {
                 complexity, and specialization of the crane industry.
               </p>
               <p>
-                We&rsquo;re building the{' '}
-                <Link to="/crane-rental-software" className="text-white underline underline-offset-4 hover:text-[var(--color-yellow)]">operating system for crane rental</Link>:
-                one platform for{' '}
-                <Link to="/crane-dispatch-software" className="text-white underline underline-offset-4 hover:text-[var(--color-yellow)]">dispatch</Link>,
-                equipment,{' '}
-                <Link to="/crane-inspection-software" className="text-white underline underline-offset-4 hover:text-[var(--color-yellow)]">inspections</Link>,
-                billing, and the whole crew &mdash; from the admin to the foreman to
+                We&rsquo;re building the operating system for crane rental:
+                one platform for dispatch, equipment, inspections, billing,
+                and the whole crew &mdash; from the admin to the foreman to
                 the operator on shift.
               </p>
               <p className="text-white/90">

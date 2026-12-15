@@ -38,42 +38,12 @@ export type SolutionContent = {
   /** "Why companies switch" cards, shown after the comparison block. */
   whySwitch?: {
     heading: string
-    intro: ReactNode
-    items: { title: string; body: ReactNode }[]
-    outro?: ReactNode
-  }
-  related: {
-
-    heading: string
-    items: { title: string; body: string; to: string }[]
+    intro: string
+    items: { title: string; body: string }[]
   }
   faqs: { q: string; a: string }[]
   cta: { heading: string; body: string }
 }
-
-// Shown first in "Connected to the rest of your operation" on every service page.
-const platformCard = {
-  title: 'Complete crane rental software',
-  body: 'Dispatch, field tickets, maintenance, inspections, certifications and billing in one platform.',
-  to: '/crane-rental-software',
-}
-
-const textLink = 'text-white underline underline-offset-4 hover:text-[var(--color-yellow)]'
-
-/** Inline link to another page, for page copy. */
-export function TextLink({ to, children }: { to: string; children: ReactNode }) {
-  return (
-    <Link to={to} className={textLink}>
-      {children}
-    </Link>
-  )
-}
-
-/** Inline link to the /crane-rental-software overview, for page copy. */
-export function PlatformLink({ children }: { children: ReactNode }) {
-  return <TextLink to="/crane-rental-software">{children}</TextLink>
-}
-
 
 const accentStyle = { fontFamily: 'var(--font-accent)', letterSpacing: '0.005em' }
 const accentClass =
@@ -106,7 +76,7 @@ export default function SolutionPage({ content: c }: { content: SolutionContent 
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <li><Link to="/" className="hover:text-white">Home</Link></li>
             <li aria-hidden="true">›</li>
-            <li><Link to="/crane-rental-software" className="hover:text-white">Crane Rental Software</Link></li>
+            <li>Crane Rental Software</li>
             {c.name && (
               <>
                 <li aria-hidden="true">›</li>
@@ -274,40 +244,9 @@ export default function SolutionPage({ content: c }: { content: SolutionContent 
                 </Card>
               ))}
             </div>
-            {c.whySwitch.outro && (
-              <p className="mt-10 max-w-3xl text-white/60 leading-relaxed text-lg">{c.whySwitch.outro}</p>
-            )}
           </div>
         </section>
       )}
-
-      {/* RELATED */}
-      <section className="relative border-t border-white/5 py-24 sm:py-32">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8">
-          <div className="max-w-3xl mb-12">
-            <h2 className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.02] text-white text-balance">
-              {c.related.heading}
-            </h2>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {[platformCard, ...c.related.items].map((r) => (
-              <Link
-                key={r.title}
-                to={r.to}
-                className="group relative border-t border-white/20 p-6 hover:border-white/25 transition-colors"
-              >
-                <div className="flex items-start justify-between gap-3 mb-3">
-                  <h3 className="text-lg font-semibold text-white tracking-tight">{r.title}</h3>
-                </div>
-                <p className="text-sm text-white/55 leading-relaxed">{r.body}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-yellow)] group-hover:text-white transition-colors">
-                  Learn more <Arrow />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* FAQ */}
       <section className="relative border-t border-white/5 py-24 sm:py-32">

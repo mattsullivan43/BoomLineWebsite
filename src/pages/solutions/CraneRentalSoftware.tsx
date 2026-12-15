@@ -6,7 +6,8 @@ import { useDemo } from '../../contexts/DemoContext'
 import { craneRentalFaqs } from './craneRentalFaqs'
 
 // Targets "crane rental software" (+ crane rental management software). The
-// overview page the service pages, footer and homepage link to.
+// platform overview page. Service pages are linked only from the footer legal
+// row, so this page has no body links to them.
 //
 // Copy rules for this page: the site shows no prices, only "book a demo for a
 // quote", so do not add numbers. No other products are named or compared.
@@ -19,9 +20,6 @@ const accentStyle = { fontFamily: 'var(--font-accent)', letterSpacing: '0.005em'
 const accentClass = 'font-semibold text-[var(--color-yellow)]'
 const h2Class = 'text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.02] text-white text-balance'
 const sectionClass = 'relative border-t border-white/5 py-16 sm:py-24'
-const textLink = 'text-white underline underline-offset-4 hover:text-[var(--color-yellow)]'
-const moreLink =
-  'mt-4 inline-flex min-h-8 items-center gap-1.5 text-sm font-medium text-[var(--color-yellow)] hover:text-white transition-colors'
 
 function Arrow() {
   return (
@@ -29,11 +27,10 @@ function Arrow() {
   )
 }
 
-const modules: { title: string; body: string; id?: string; link?: { to: string; label: string } }[] = [
+const modules: { title: string; body: string; id?: string }[] = [
   {
     title: 'Crane dispatch and scheduling',
     body: 'One board for the day. See crews, cranes and job sites at a glance, and see who is available, assigned or off. Push the dispatch to every employee and outside trucking partner at once, with no phone tree and no group texts. Multi-day and multi-crane jobs, job-site notes, and an Unscheduled Jobs pipeline are built in, and approved time off shows on the board so you don’t double-book an operator who is out.',
-    link: { to: '/crane-dispatch-software', label: 'Explore crane dispatch software' },
   },
   {
     title: 'Quotes and job-site logistics',
@@ -42,22 +39,18 @@ const modules: { title: string; body: string; id?: string; link?: { to: string; 
   {
     title: 'Field tickets and timesheets',
     body: 'Live digital job tickets capture first and second signatures and link to the job for billing, with an exportable customer copy. Timesheets run on a weekly grid by employee, with standard time and overtime calculated by job and exportable to PDF.',
-    link: { to: '/crane-field-ticket-software', label: 'Explore crane field ticket software' },
   },
   {
     title: 'Equipment, maintenance and work orders',
     body: 'Every crane has a full asset record: hours, miles, inspections, maintenance log and work order history. Set recurring service intervals by hours, miles or calendar days, with whichever-comes-first logic, and see what is overdue, due soon or on track. Trucks, trailers and forklifts are tracked alongside the cranes, and re-rent tracking covers the machines you sub out or rent in.',
-    link: { to: '/crane-maintenance-software', label: 'Explore crane maintenance software' },
   },
   {
     title: 'Daily and monthly crane inspections',
     body: 'Operators file daily and monthly inspections from their device. Each one is tracked in the field and converted to a PDF document, so the record lives on the crane instead of in a binder in the truck.',
-    link: { to: '/crane-inspection-software', label: 'Explore crane inspection software' },
   },
   {
     title: 'Operator certifications and safety training',
     body: 'Keep medical cards, training records and certifications in one place, with alerts before anything expires, plus safety and training records to keep employees current with company safety standards.',
-    link: { to: '/crane-certification-tracking', label: 'Explore crane certification tracking' },
   },
   {
     id: 'billing',
@@ -156,11 +149,8 @@ export default function CraneRentalSoftware() {
               on field-service software designed for plumbers and HVAC crews. Neither properly
               covers the complexity behind a crane rental company: multi-crane jobs, lift specs,
               outside trucking, operator time off, and equipment that has to be ready before it
-              rolls. That is the gap Boomline’s{' '}
-              <Link to="/crane-dispatch-software" className={textLink}>
-                crane dispatch software
-              </Link>{' '}
-              and the rest of the platform were built to close.
+              rolls. That is the gap Boomline’s crane dispatch software and the rest of the
+              platform were built to close.
             </p>
             <p>
               Boomline was built around those problems. It is made by people who work with crane
@@ -190,11 +180,6 @@ export default function CraneRentalSoftware() {
               <article key={m.title} id={m.id} className="scroll-mt-24 border-t border-white/20 py-6">
                 <h3 className="text-xl font-semibold text-white tracking-tight">{m.title}</h3>
                 <p className="mt-2 text-white/60 leading-relaxed">{m.body}</p>
-                {m.link && (
-                  <Link to={m.link.to} className={moreLink}>
-                    {m.link.label} <Arrow />
-                  </Link>
-                )}
               </article>
             ))}
           </div>
@@ -294,10 +279,7 @@ export default function CraneRentalSoftware() {
               Book a demo
               <Arrow />
             </Button>
-            <Link to="/crane-dispatch-software" className="secondary-action">
-              Explore dispatch
-            </Link>
-            <Link to="/features" className={textLink}>
+            <Link to="/features" className="secondary-action">
               See all features
             </Link>
           </div>
