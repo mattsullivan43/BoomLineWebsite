@@ -1,4 +1,4 @@
-// Service pages listed under "Solutions" in the header nav and the footer.
+// Service pages listed under "Solutions" in the footer.
 export const solutionLinks = [
   { to: '/crane-dispatch-software', label: 'Crane Dispatch Software' },
   { to: '/crane-field-ticket-software', label: 'Field Ticket Software' },

@@ -42,10 +42,10 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <h4 className="font-medium text-sm text-white/65 mb-4">
+            <h4 className="text-xs text-white/50 mb-3">
               Solutions
             </h4>
-            <ul className="flex flex-col gap-2.5 text-sm text-white/60">
+            <ul className="flex flex-col gap-2 text-xs text-white/50">
               {solutionLinks.map((link) => (
                 <li key={link.to}><Link to={link.to} className="hover:text-white">{link.label}</Link></li>
               ))}
