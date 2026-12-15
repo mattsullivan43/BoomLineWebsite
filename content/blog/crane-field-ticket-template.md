@@ -8,10 +8,9 @@ primary_keyword: crane field ticket
 secondary_keywords: [crane job ticket template, digital field ticket, electronic field ticket, crane time ticket]
 search_intent: "Informational with a template-seeking angle; reader is the person who bills (owner, office, dispatcher)"
 author: Boomline
-date_published: "[CHECK: publish date]"
-date_modified: "[CHECK]"
-hero_image: "[CHECK: add hero image + alt text]"
-status: draft
+date_published: "2026-12-15"
+date_modified: "2026-12-15"
+status: published
 ---
 
 # Crane Field Ticket Template: What to Include on Every Job

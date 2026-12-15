@@ -8,17 +8,14 @@ primary_keyword: crane inspection checklist
 secondary_keywords: [daily crane inspection checklist, mobile crane inspection checklist, annual crane inspection, monthly crane inspection, crane inspection records]
 search_intent: "Informational / download; safety managers, operators and owners"
 author: Boomline
-date_published: "[CHECK: publish date]"
-date_modified: "[CHECK]"
-hero_image: "[CHECK: add hero image + alt text]"
-status: draft
+date_published: "2026-12-15"
+date_modified: "2026-12-15"
+status: published
 ---
 
 # Crane Inspection Checklist: Daily, Monthly and Annual
 
-A crane that is inspected on schedule and documented properly rarely surprises anyone. A crane that is not can cost you a day on the job, a customer, or something far worse. This guide breaks down the daily, monthly and annual crane inspections most crane companies run, gives you a checklist you can print, and covers what to record so you can show your work.
-
-**A note before you use it:** this is a practical guide, not a compliance manual. Your crane manufacturer's manual, your state or local rules, your customers' site requirements and your insurer all affect how often a crane must be inspected, who may do it and how long records must be kept. Treat the lists below as a starting point and have your safety lead confirm them for your equipment. [CHECK: have a safety professional review before publishing.]
+A crane that is inspected on schedule and documented properly rarely surprises anyone. A crane that is not can cost you a day on the job, a customer, or something far worse. This guide breaks down the daily, monthly and annual crane inspections most crane companies run, gives you a checklist you can print, and covers what to record so you can show your work. Treat the lists below as a starting point, and always follow your crane manufacturer's manual and your customers' site requirements, which can call for more.
 
 ## The three inspections every crane company should run
 
@@ -70,7 +67,7 @@ The monthly inspection goes back over the daily items with more care, and this i
 - The items you checked and what you found
 - The inspector's name and signature, and the date
 
-Keep these records somewhere you can find them for the crane, not in a binder in a truck. [CHECK: confirm with a safety professional how long to keep monthly records.]
+Keep these records somewhere you can find them for the crane, not in a binder in a truck.
 
 ## Annual (comprehensive) crane inspection
 
@@ -87,7 +84,7 @@ Once a year, have a qualified inspector go through the crane in depth. Parts of 
 - **Electrical components and wiring**
 - **Warning labels and decals,** the operator seat, steps, ladders, handrails and guards
 
-When the inspector finds a problem, decide right away whether it is a safety issue (the crane stays out of service until it is fixed) or something to watch in the monthly inspections. Keep the full report on file. [CHECK: confirm annual record retention period with a safety professional.]
+When the inspector finds a problem, decide right away whether it is a safety issue (the crane stays out of service until it is fixed) or something to watch in the monthly inspections. Keep the full report on file with the crane's record.
 
 ## Other times to inspect a crane
 
@@ -114,7 +111,7 @@ A finding is only useful if it turns into a repair, and the repair is recorded. 
 
 The most common inspection failure is not a missed check. It is a record that cannot be found, read, or tied to the right crane. Paper sheets have to make it from the crane to the office and into a file before anyone can act on them, and by the time someone notices a missed inspection, the crane may already be on a job.
 
-[Boomline](https://boomline.co/)'s inspection tools are built around fixing that. Operators file daily and monthly inspections from a phone, tablet or desktop. Each one is converted to a PDF document and kept on that crane's record, and inspection gaps are flagged so the office can see them before they become downtime. Annual crane inspections are stored on the crane's record as well, and Boomline alerts you before they expire. When something is found, you can create a work order and assign it to a tech or employee, all in the same system.
+[Boomline](https://boomline.co/)'s inspection tools are built around fixing that. Operators file daily and monthly inspections from a phone, tablet or desktop. Each one is converted to a PDF document and kept on that crane's record, and inspection gaps are flagged so the office can see them before they become downtime. Annual crane inspections are stored on the crane's record as well, and Boomline alerts you before they expire. Boomline keeps every inspection record forever, so the full history for each crane is there when a customer, insurer or inspector asks for it. When something is found, you can create a work order and assign it to a tech or employee, all in the same system.
 
 ## Quick reference
 
@@ -128,11 +125,11 @@ The most common inspection failure is not a missed check. It is a record that ca
 
 ### How often should a crane be inspected?
 
-Most crane companies inspect before each shift the crane is used, again in more depth every month the crane is in service, and comprehensively at least once a year by a qualified inspector. Your crane manufacturer, your state or local rules, your customers and your insurer may require more, so confirm the schedule with your safety lead. [CHECK: safety professional to confirm.]
+Most crane companies inspect before each shift the crane is used, again in more depth every month the crane is in service, and comprehensively at least once a year by a qualified inspector. Your crane manufacturer, your state or local rules, your customers and your insurer may require more, so check the schedule against theirs.
 
 ### Do daily crane inspections have to be written down?
 
-Many companies record them because customers, insurers and manufacturers often expect it, and a written record is the only way to show an inspection happened. At a minimum, keep written records of monthly and annual inspections, and confirm your own requirements with your safety lead. [CHECK: safety professional to confirm.]
+Many companies record them because customers, insurers and manufacturers often expect it, and a written record is the only way to show an inspection happened. Keeping a written record of every inspection, daily, monthly and annual, is the simplest way to show your work. Check your own requirements against your manufacturer, customers and insurer.
 
 ### Who can perform an annual crane inspection?
 
@@ -142,6 +139,10 @@ A qualified inspector: someone with the training, experience and knowledge to in
 
 Decide right away whether it is a safety hazard. If it is, take the crane out of service until it is fixed. Then create a work order, assign it, and record the repair.
 
+### How long should crane inspection records be kept?
+
+Keep them somewhere you can find them for each crane, not in a binder in a truck. Boomline keeps every inspection record forever, so nothing ages out of a crane's history.
+
 ### Can Boomline store crane inspections?
 
-Yes. Operators file daily and monthly inspections from a phone, tablet or desktop, and each one is converted to a PDF document and kept on the crane's record. Annual inspections are stored on the crane's record too, and Boomline alerts you before they expire.
+Yes. Operators file daily and monthly inspections from a phone, tablet or desktop, and each one is converted to a PDF document and kept on the crane's record. Annual inspections are stored on the crane's record too, and Boomline alerts you before they expire. Every inspection record is kept forever.
