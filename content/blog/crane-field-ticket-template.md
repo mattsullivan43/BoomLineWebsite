@@ -3,7 +3,7 @@ title: "Crane Field Ticket Template: What to Include on Every Job"
 slug: crane-field-ticket-template
 url: https://boomline.co/blog/crane-field-ticket-template
 title_tag: "Crane Field Ticket Template: What to Include"
-meta_description: "What a crane field ticket should include, a copyable template, and how digital tickets with on-site signatures keep jobs from going unbilled."
+meta_description: "What a crane field ticket should include, a copyable template, and how digital tickets with an on-site customer signature keep jobs from going unbilled."
 primary_keyword: crane field ticket
 secondary_keywords: [crane job ticket template, digital field ticket, electronic field ticket, crane time ticket]
 search_intent: "Informational with a template-seeking angle; reader is the person who bills (owner, office, dispatcher)"
@@ -72,7 +72,7 @@ A short note field earns its place. Record anything that explains the hours: wai
 
 ### Signatures
 
-The ticket should be signed on site before the crew leaves. A signature after the fact, if you get one at all, is a negotiation. A signature at the end of the job is just an acknowledgment.
+The customer should sign the ticket on site before the crew leaves. A signature after the fact, if you get one at all, is a negotiation. A signature at the end of the job is just an acknowledgment.
 
 ## A crane field ticket template you can copy
 
@@ -104,8 +104,8 @@ WORK PERFORMED / NOTES (including delays)
 _______________________________________________________________
 
 SIGNATURES
-Operator: ______________________   Date: ________
-Customer: ______________________   Date: ________
+Operator (print name): ______________________
+Customer signature: ______________________   Date: ________
 ~~~
 
 ## Why paper field tickets break down
@@ -114,7 +114,7 @@ Paper tickets work until they do not. The failure points are predictable:
 
 - **Lost in a truck cab.** The ticket spends days on a dashboard or in a door pocket before anyone sees it.
 - **Unreadable copies.** The carbon copy is smudged, wet or torn, and the number that matters is the one you cannot read.
-- **Signatures chased after the fact.** The customer has already left the job site, so the signature turns into a phone call.
+- **Signatures chased after the fact.** The customer has already left the job site, so getting a signature turns into a phone call.
 - **Retyped into invoices.** Someone in the office rekeys the ticket into the billing system, and every rekey is a chance for a typo.
 
 Each of those delays billing. Some of them mean a job is never billed at all.
@@ -124,7 +124,7 @@ Each of those delays billing. Some of them mean a job is never billed at all.
 Moving tickets onto a phone or tablet fixes most of the above, but only if the tool is built around how crane jobs work. Whatever you choose, check for:
 
 1. **The ticket lives on the job record,** not in a separate app that someone has to reconcile.
-2. **Signatures are captured in the field,** before the crew leaves.
+2. **The customer signs in the field,** before the crew leaves.
 3. **The office sees the ticket as soon as it is filled out,** not when the crew returns to the yard.
 4. **Billing works from the ticket,** including standby, overtime, travel and mileage.
 5. **The customer can get a clean copy** instead of a smudged carbon.
@@ -132,9 +132,9 @@ Moving tickets onto a phone or tablet fixes most of the above, but only if the t
 
 ## How Boomline handles field tickets
 
-[Boomline's crane field ticket software](https://boomline.co/crane-field-ticket-software) is built into the job. The crew fills out a live digital job ticket on site, [CHECK: confirm who signs first and who signs second, e.g. operator then customer] first and second signatures are captured in the field, and every ticket is linked to its job for billing. The customer can be given an exportable copy, and crews can use a phone, tablet or desktop. Field Tickets is currently in beta and rolling out [CHECK: update or remove the beta wording if the feature has launched generally].
+Boomline builds [field tickets](https://boomline.co/features) into the job itself. The crew fills out a digital job ticket on site, the customer signs it in the field, and every ticket is linked to its job for billing. The customer can be given an exportable copy, and crews can use a phone, tablet or desktop.
 
-Because the ticket is tied to the job, the invoice can be generated from job data rather than retyped, with standby, overtime, travel and mileage built into [Boomline's invoicing and billing](https://boomline.co/crane-rental-software#billing). And since the job started life on the [dispatch board](https://boomline.co/crane-dispatch-software), the crew, crane and job-site details on the ticket match what the office planned.
+Because the ticket is tied to the job, the invoice can be generated from job data rather than retyped, with standby, overtime, travel and mileage built into Boomline's invoicing and billing. And since the job started life on the dispatch board, the crew, crane and job-site details on the ticket match what the office planned.
 
 ## Habits that keep tickets clean
 
@@ -150,17 +150,17 @@ Software helps, but a few habits matter either way:
 
 The shortest path from a finished job to a paid invoice is a ticket that is complete, signed and linked to the job the moment the work ends. Everything after that is routine. Everything before that is where money gets lost.
 
-If you would like to see how a crane job moves from dispatch to field ticket to invoice in one system, [book a demo](https://boomline.co/) and we will walk you through it. [CHECK: point this link at the real demo-booking trigger or URL]
+If you would like to see how a crane job moves from dispatch to field ticket to invoice in one system, [book a demo](https://boomline.co/demo) and we will walk you through it.
 
 ## Frequently asked questions
 
 ### What is a crane field ticket?
 
-A crane field ticket is the record of the work a crane did on a job: the customer, crane and operator, hours worked, any extra charges such as standby or overtime, and a signature confirming the work. It is the basis for the invoice.
+A crane field ticket is the record of the work a crane did on a job: the customer, crane and operator, hours worked, any extra charges such as standby or overtime, and the customer's signature confirming the work. It is the basis for the invoice.
 
 ### What should be on a crane job ticket?
 
-At minimum: customer and job number, job-site address and date, the crane and crew, arrival, start, stop and departure times, charges such as standby, overtime, travel and mileage, notes on delays, and signatures.
+At minimum: customer and job number, job-site address and date, the crane and crew, arrival, start, stop and departure times, charges such as standby, overtime, travel and mileage, notes on delays, and the customer's signature.
 
 ### Is a field ticket the same as a timesheet?
 
@@ -168,7 +168,7 @@ No. A field ticket documents the work on one job for the customer and the invoic
 
 ### Can crews fill out field tickets on a phone?
 
-Yes. Boomline lets crews complete digital job tickets on a phone, tablet or desktop and capture signatures in the field.
+Yes. Boomline lets crews complete digital job tickets on a phone, tablet or desktop, and the customer signs the ticket in the field.
 
 ### Can the customer get a copy of the ticket?
 
