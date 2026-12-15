@@ -1,4 +1,4 @@
-import SolutionPage, { type SolutionContent } from '../../components/SolutionPage'
+import SolutionPage, { TextLink, type SolutionContent } from '../../components/SolutionPage'
 
 // Targets "crane dispatch software" (+ crane scheduling software, crane
 // dispatch board). Dispatch is a board, not drag-and-drop; one dispatch
@@ -114,6 +114,48 @@ const content: SolutionContent = {
       },
     ],
   },
+  whySwitch: {
+    heading: 'Why crane companies switch to Boomline',
+    intro: 'Crane companies move to Boomline when the whiteboard, the phone calls and the paper stop keeping up. Boomline is crane dispatch software built with trusted field experts, not bolted onto generic field-service tools.',
+    items: [
+      {
+        title: 'Built only for crane companies',
+        body: 'Boomline is crane rental software designed for how crane companies work: multi-crane jobs, lift specs, outside trucking and operator time off are on the board from day one.',
+      },
+      {
+        title: 'Dispatch to invoice in one system',
+        body: (
+          <>
+            Crane scheduling, <TextLink to="/crane-field-ticket-software">field tickets</TextLink>,{' '}
+            <TextLink to="/crane-inspection-software">inspections</TextLink>,{' '}
+            <TextLink to="/crane-maintenance-software">maintenance</TextLink>,{' '}
+            <TextLink to="/crane-certification-tracking">operator certifications</TextLink> and invoicing live in one crane rental management platform, replacing the whiteboard, phone calls and paper.
+          </>
+        ),
+      },
+      {
+        title: 'Two-way QuickBooks sync',
+        body: 'Customers, items, invoices and payments sync both ways with QuickBooks, so nobody keys the same job in twice.',
+      },
+      {
+        title: 'Voice AI and an AI analyst',
+        body: 'Talk to Boomline on phone or desktop to update jobs, dispatch crews or log a note out loud. Ask the AI analyst which crane underperformed this quarter and it answers from your own data. Turn voice off if you do not want it.',
+      },
+      {
+        title: 'Start with one module, add more as you grow',
+        body: 'Start with crane scheduling software and dispatch, then switch on maintenance, inspections, certifications, field tickets and billing when you are ready.',
+      },
+      {
+        title: 'Easy for crews to pick up',
+        body: 'Boomline is modern, intuitive software that crews pick up quickly, so onboarding is fast and the learning curve is minimal. Crews see their jobs from any device: phone, tablet or desktop.',
+      },
+    ],
+    outro: (
+      <>
+        See the whole platform on our <TextLink to="/crane-rental-software">crane rental software</TextLink> page, or book a walkthrough below.
+      </>
+    ),
+  },
   related: {
 
     heading: 'Connected to the rest of your operation.',
@@ -173,6 +215,14 @@ const content: SolutionContent = {
     {
       q: 'How is Boomline different from other crane dispatch software?',
       a: 'Boomline is built with trusted field experts, for crane companies, and you can start with dispatch and turn on maintenance, inspections, certifications, field tickets and billing later.',
+    },
+    {
+      q: 'Why do crane companies switch to Boomline?',
+      a: 'Boomline is built only for crane companies, with dispatch, field tickets, inspections, maintenance, certifications and invoicing in one system, two-way QuickBooks sync, and Voice AI. You can start with one module and add more as you grow.',
+    },
+    {
+      q: 'Is Boomline hard to learn?',
+      a: 'No. Boomline is modern, intuitive software, so onboarding is fast and the learning curve is minimal. Crews see their jobs on a phone, tablet or desktop, and you can start with just dispatch and add modules later.',
     },
   ],
   cta: {
