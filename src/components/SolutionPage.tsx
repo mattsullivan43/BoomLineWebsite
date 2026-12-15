@@ -35,6 +35,13 @@ export type SolutionContent = {
     columns: [string, string]
     rows: { label: string; before: string; after: string }[]
   }
+  /** "Why companies switch" cards, shown after the comparison block. */
+  whySwitch?: {
+    heading: string
+    intro: ReactNode
+    items: { title: string; body: ReactNode }[]
+    outro?: ReactNode
+  }
   related: {
 
     heading: string
@@ -53,13 +60,18 @@ const platformCard = {
 
 const textLink = 'text-white underline underline-offset-4 hover:text-[var(--color-yellow)]'
 
-/** Inline link to the /crane-rental-software overview, for page copy. */
-export function PlatformLink({ children }: { children: ReactNode }) {
+/** Inline link to another page, for page copy. */
+export function TextLink({ to, children }: { to: string; children: ReactNode }) {
   return (
-    <Link to="/crane-rental-software" className={textLink}>
+    <Link to={to} className={textLink}>
       {children}
     </Link>
   )
+}
+
+/** Inline link to the /crane-rental-software overview, for page copy. */
+export function PlatformLink({ children }: { children: ReactNode }) {
+  return <TextLink to="/crane-rental-software">{children}</TextLink>
 }
 
 
@@ -235,6 +247,36 @@ export default function SolutionPage({ content: c }: { content: SolutionContent 
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* WHY SWITCH */}
+      {c.whySwitch && (
+        <section className="relative border-t border-white/5 py-24 sm:py-32">
+          <div className="max-w-6xl mx-auto px-6 sm:px-8">
+            <div className="max-w-3xl mb-12 sm:mb-16">
+              <h2 className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.02] text-white text-balance">
+                {c.whySwitch.heading}
+              </h2>
+              <p className="mt-6 text-white/60 leading-relaxed text-lg">{c.whySwitch.intro}</p>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {c.whySwitch.items.map((w) => (
+                <Card component="article" contentWrapPadding="p-6"
+                  key={w.title}
+                  className="border border-white/10"
+                >
+                  <div className="flex items-start justify-between gap-3 mb-3">
+                    <h3 className="text-lg font-semibold text-white tracking-tight">{w.title}</h3>
+                  </div>
+                  <p className="text-sm text-white/55 leading-relaxed">{w.body}</p>
+                </Card>
+              ))}
+            </div>
+            {c.whySwitch.outro && (
+              <p className="mt-10 max-w-3xl text-white/60 leading-relaxed text-lg">{c.whySwitch.outro}</p>
+            )}
           </div>
         </section>
       )}
