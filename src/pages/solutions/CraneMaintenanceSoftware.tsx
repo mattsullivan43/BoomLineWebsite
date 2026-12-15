@@ -1,14 +1,17 @@
-import SolutionPage, { type SolutionContent } from '../../components/SolutionPage'
+import SolutionPage, { PlatformLink, type SolutionContent } from '../../components/SolutionPage'
 
 // Targets "crane maintenance software" (+ crane fleet maintenance, crane work
 // order software). Copy sticks to what Features already claims for Equipment &
 // Maintenance. No OSHA references (site rule).
 const content: SolutionContent = {
-
+  name: 'Crane Maintenance Software',
   h1: 'Crane maintenance software that',
   h1Accent: 'Prevents Downtime.',
   intro: [
-    'Boomline is crane maintenance software that tracks service intervals by hours, miles, or calendar days — and shows what’s overdue, what’s due soon, and what’s on track for every crane.',
+    <>
+      Boomline is crane maintenance software that tracks service intervals by hours, miles, or calendar days — and shows what’s overdue, what’s due soon, and what’s on track for every crane. Boomline’s crane maintenance software is part of our complete{' '}
+      <PlatformLink>crane rental software</PlatformLink> platform.
+    </>,
     'Work orders, inspections, and the maintenance log all live on the crane’s record. Built with trusted field experts, for crane companies.',
   ],
   showcase: { pane: 'workorders' },

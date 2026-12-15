@@ -1,4 +1,5 @@
 import { Button, Card } from 'konsta/react'
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import FeatureMarquee from './FeatureMarquee'
 import LiveProductShowcase, { type ShowcaseStart } from './LiveProductShowcase'
@@ -9,10 +10,11 @@ import { useDemo } from '../contexts/DemoContext'
 // page stays consistent with Home/Features.
 
 export type SolutionContent = {
-
+  /** Page name, shown as the last breadcrumb item. Left off when not set. */
+  name?: string
   h1: string
   h1Accent: string
-  intro: string[]
+  intro: ReactNode[]
   /** Show the live product demo; optionally open it on a specific pane. */
   showcase?: boolean | ShowcaseStart
   features: {
@@ -50,6 +52,24 @@ export type SolutionContent = {
   cta: { heading: string; body: string }
 }
 
+// Shown first in "Connected to the rest of your operation" on every service page.
+const platformCard = {
+  title: 'Complete crane rental software',
+  body: 'Dispatch, field tickets, maintenance, inspections, certifications and billing in one platform.',
+  to: '/crane-rental-software',
+}
+
+const textLink = 'text-white underline underline-offset-4 hover:text-[var(--color-yellow)]'
+
+/** Inline link to the /crane-rental-software overview, for page copy. */
+export function PlatformLink({ children }: { children: ReactNode }) {
+  return (
+    <Link to="/crane-rental-software" className={textLink}>
+      {children}
+    </Link>
+  )
+}
+
 
 const accentStyle = { fontFamily: 'var(--font-accent)', letterSpacing: '0.005em' }
 const accentClass =
@@ -78,6 +98,19 @@ export default function SolutionPage({ content: c }: { content: SolutionContent 
     <>
       {/* HERO */}
       <section className="relative pt-36 sm:pt-44 pb-20 sm:pb-24 overflow-hidden">
+        <nav aria-label="Breadcrumb" className="relative max-w-6xl mx-auto px-6 sm:px-8 mb-6 text-sm text-white/50">
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <li><Link to="/" className="hover:text-white">Home</Link></li>
+            <li aria-hidden="true">›</li>
+            <li><Link to="/crane-rental-software" className="hover:text-white">Crane Rental Software</Link></li>
+            {c.name && (
+              <>
+                <li aria-hidden="true">›</li>
+                <li aria-current="page" className="text-white/75">{c.name}</li>
+              </>
+            )}
+          </ol>
+        </nav>
         <div className="relative max-w-6xl mx-auto px-6 sm:px-8 lg:grid lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-x-12">
           <h1 className="lg:col-start-1 lg:row-start-1 max-w-[18ch] text-5xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.04em] leading-[1.05] text-white text-balance">
             {c.h1}{' '}
@@ -266,7 +299,7 @@ export default function SolutionPage({ content: c }: { content: SolutionContent 
             </h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {c.related.items.map((r) => (
+            {[platformCard, ...c.related.items].map((r) => (
               <Link
                 key={r.title}
                 to={r.to}

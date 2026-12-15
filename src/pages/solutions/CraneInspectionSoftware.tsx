@@ -1,12 +1,16 @@
-import SolutionPage, { type SolutionContent } from '../../components/SolutionPage'
+import SolutionPage, { PlatformLink, type SolutionContent } from '../../components/SolutionPage'
 
 // Targets "crane inspection software" (+ crane inspection app). No OSHA references.
 const content: SolutionContent = {
 
+  name: 'Crane Inspection Software',
   h1: 'Crane inspection software for',
   h1Accent: 'The Field.',
   intro: [
-    'Boomline is crane inspection software for daily and monthly inspections — filed in the field, converted to a PDF document, and kept on each crane’s record.',
+    <>
+      Boomline is crane inspection software for daily and monthly inspections — filed in the field, converted to a PDF document, and kept on each crane’s record. Boomline’s crane inspection software is part of our complete{' '}
+      <PlatformLink>crane rental software</PlatformLink> platform.
+    </>,
     'Inspections sit next to maintenance and work orders, so you see inspection gaps before they turn into downtime.',
   ],
   showcase: { pane: 'overview', subTab: 'maintenance' },
