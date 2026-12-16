@@ -133,6 +133,10 @@ const content: SolutionContent = {
       q: 'Can I start with just maintenance?',
       a: 'Yes. Start small or run the full platform — we flip features on as you grow.',
     },
+    {
+      q: 'Is Boomline crane service software?',
+      a: 'Yes. Boomline works as crane service software for keeping cranes ready: recurring service intervals by hours, miles or calendar days, field, shop and maintenance work orders assigned to techs or employees, and a full maintenance log and work order history on each crane’s record.',
+    },
   ],
   cta: {
     heading: 'Catch it in the shop, not on the job.',

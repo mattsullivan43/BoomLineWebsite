@@ -3,6 +3,7 @@
 // Policy and Terms. Do not link them from page copy, cards or nav.
 export const solutionLinks = [
   { to: '/crane-dispatch-software', label: 'Crane Dispatch Software' },
+  { to: '/crane-scheduling-software', label: 'Crane Scheduling Software' },
   { to: '/crane-rental-software', label: 'Crane Rental Software' },
   { to: '/crane-maintenance-software', label: 'Crane Maintenance Software' },
   { to: '/crane-inspection-software', label: 'Crane Inspection Software' },

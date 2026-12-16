@@ -13,6 +13,7 @@ const Terms = lazy(() => import('./pages/Terms'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 const CraneRentalSoftware = lazy(() => import('./pages/solutions/CraneRentalSoftware'))
 const CraneDispatchSoftware = lazy(() => import('./pages/solutions/CraneDispatchSoftware'))
+const CraneSchedulingSoftware = lazy(() => import('./pages/solutions/CraneSchedulingSoftware'))
 const CraneFieldTicketSoftware = lazy(() => import('./pages/solutions/CraneFieldTicketSoftware'))
 const CraneCertificationTracking = lazy(() => import('./pages/solutions/CraneCertificationTracking'))
 const CraneInspectionSoftware = lazy(() => import('./pages/solutions/CraneInspectionSoftware'))
@@ -43,6 +44,7 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/crane-rental-software" element={<CraneRentalSoftware />} />
           <Route path="/crane-dispatch-software" element={<CraneDispatchSoftware />} />
+          <Route path="/crane-scheduling-software" element={<CraneSchedulingSoftware />} />
           <Route path="/crane-field-ticket-software" element={<CraneFieldTicketSoftware />} />
           <Route path="/crane-certification-tracking" element={<CraneCertificationTracking />} />
           <Route path="/crane-inspection-software" element={<CraneInspectionSoftware />} />
