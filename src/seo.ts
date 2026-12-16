@@ -99,14 +99,14 @@ const blogPages: PageMeta[] = [
 export const pages: PageMeta[] = [
   {
     path: '/',
-    title: 'Boomline — Crane Rental Software | Dispatch, Fleet, Inspections',
+    title: 'Crane Rental Software | Dispatch, Equipment & Inspections | Boomline',
     description:
-      'Boomline is purpose-built crane rental software — dispatch, equipment, inspections, certifications, and field operations for crane companies. Designed by people who run cranes.',
+      'Crane rental software built for crane companies: dispatch and scheduling, field tickets, inspections, certifications and billing in one AI-native platform. Book a demo.',
     source: 'src/pages/Home.tsx',
   },
   {
     path: '/features',
-    title: 'Crane Software Features | Dispatch to Billing | Boomline',
+    title: 'Boomline Features | Dispatch, Equipment, Billing & AI',
     description:
       'Everything from dispatch to the back office. Start small or run the full platform — we flip features on as you grow.',
     source: 'src/pages/Features.tsx',
@@ -130,9 +130,9 @@ export const pages: PageMeta[] = [
   },
   {
     path: '/crane-rental-software',
-    title: 'Crane Rental Software for Crane Companies | Boomline',
+    title: 'Crane Rental Management Software | Crane Hire | Boomline',
     description:
-      'Boomline is crane rental software built with field experts: dispatch, field tickets, maintenance, inspections, certifications and billing. Book a demo.',
+      'Crane rental management software and crane hire software for crane companies: dispatch, scheduling, field tickets, maintenance, inspections and billing. Book a demo.',
     source: 'src/pages/solutions/CraneRentalSoftware.tsx',
     // No "offers"/price fields (the site shows no prices) and no
     // "aggregateRating" (no confirmed reviews).
@@ -143,7 +143,7 @@ export const pages: PageMeta[] = [
         name: 'Boomline',
         url: 'https://boomline.co/crane-rental-software',
         description:
-          'Boomline is crane rental software for dispatch and scheduling, quotes, field tickets, equipment maintenance, inspections, operator certifications, and invoicing, built with field experts for crane companies.',
+          'Boomline is crane rental management software for dispatch and scheduling, quotes, field tickets, equipment maintenance, inspections, operator certifications, and invoicing, built with field experts for crane companies.',
         applicationCategory: 'BusinessApplication',
         applicationSubCategory: 'Crane Rental Management',
         operatingSystem: 'iOS, Android, Web',
@@ -168,10 +168,36 @@ export const pages: PageMeta[] = [
   },
   {
     path: '/crane-dispatch-software',
-    title: 'Crane Dispatch & Scheduling Software | One Board | Boomline',
+    title: 'Crane Dispatch Software | One Board for the Day | Boomline',
     description:
       'Crane dispatch software with one board for the day. Schedule cranes and crews, dispatch employees and outside trucking at once. Book a demo.',
     source: 'src/pages/solutions/CraneDispatchSoftware.tsx',
+  },
+  {
+    path: '/crane-scheduling-software',
+    title: 'Crane Scheduling Software for Crane Companies | Boomline',
+    description:
+      'Crane scheduling software for crane rental companies: schedule cranes, crews and jobs on one board and a jobs calendar. Works on phone, tablet or desktop. Book a demo.',
+    source: 'src/pages/solutions/CraneSchedulingSoftware.tsx',
+    // No "offers"/price fields and no "aggregateRating", as on /crane-rental-software.
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'Boomline',
+      url: 'https://boomline.co/crane-scheduling-software',
+      description:
+        'Boomline is crane scheduling software for crane rental companies: one dispatch board, a jobs calendar and list, an Unscheduled Jobs pipeline, approved time off on the board, and dispatch to every employee and outside trucking partner at once. Runs on iOS, Android and the web.',
+      applicationCategory: 'BusinessApplication',
+      applicationSubCategory: 'Crane Scheduling',
+      operatingSystem: 'iOS, Android, Web',
+      installUrl: 'https://apps.apple.com/us/app/boomline/id6764630978',
+      image: 'https://boomline.co/og-image.png',
+      publisher: {
+        '@type': 'Organization',
+        name: 'Boomline',
+        url: 'https://boomline.co',
+      },
+    },
   },
   {
     path: '/crane-field-ticket-software',
@@ -198,7 +224,7 @@ export const pages: PageMeta[] = [
     path: '/crane-maintenance-software',
     title: 'Crane Maintenance Software | Work Orders & Service | Boomline',
     description:
-      'Crane maintenance software that tracks service intervals by hours, miles, or days, manages work orders, and shows which cranes are overdue.',
+      'Crane maintenance and crane service software that tracks service intervals by hours, miles or days, manages work orders, and shows which cranes are overdue.',
     source: 'src/pages/solutions/CraneMaintenanceSoftware.tsx',
   },
   {

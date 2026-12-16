@@ -16,6 +16,14 @@ export const craneRentalFaqs = [
     a: 'Yes. Dispatch and scheduling is the core of the platform. You get one board for the day, a jobs calendar and list, an Unscheduled Jobs pipeline, and the ability to send the dispatch to every employee and outside trucking partner at once.',
   },
   {
+    q: 'Is Boomline crane rental management software?',
+    a: 'Yes. Boomline is crane rental management software that runs dispatch and scheduling, quotes, field tickets, timesheets, equipment maintenance, inspections, operator certifications, invoicing and billing in one place, with two-way QuickBooks sync.',
+  },
+  {
+    q: 'Is Boomline crane hire software?',
+    a: 'Yes. Crane hire is another name for crane rental, used by many crane companies outside the US. Boomline handles crane hire the same way: schedule and dispatch the cranes and crews, capture signed field tickets, and invoice from the job data.',
+  },
+  {
     q: 'Can I start with just one part of Boomline?',
     a: 'Yes. Start small with what you need today, or run the full platform from day one. Features are switched on as you’re ready, and you can add or drop them as your operation changes.',
   },
@@ -38,7 +46,7 @@ export const craneRentalFaqs = [
   {
     q: 'How much does Boomline cost?',
     // No prices on the site: keep this answer free of numbers.
-    a: 'Pricing depends on your fleet size and the modules you use. Book a demo for a quote.',
+    a: 'Pricing depends on your equipment and the modules you use. Book a demo for a quote.',
   },
   {
     q: 'How do I get started with Boomline?',

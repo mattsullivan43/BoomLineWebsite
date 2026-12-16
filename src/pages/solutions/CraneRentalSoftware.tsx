@@ -98,6 +98,8 @@ export default function CraneRentalSoftware() {
               quotes, field tickets, equipment maintenance, daily inspections, operator
               certifications, and invoicing that syncs to QuickBooks. It was built with trusted
               field experts, for crane companies, not adapted from generic field-service tools.
+              Crane companies outside the US often call this crane hire software. Boomline is
+              built for crane rental and crane hire companies alike.
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-start gap-3">
               <Button type="button" inline rounded onClick={openDemo} className="booking-action">
@@ -170,7 +172,7 @@ export default function CraneRentalSoftware() {
       <section className={sectionClass}>
         <div className="max-w-6xl mx-auto px-6 sm:px-8">
           <div className="max-w-3xl mb-10 sm:mb-12">
-            <h2 className={h2Class}>What Boomline covers</h2>
+            <h2 className={h2Class}>What Boomline crane rental management software covers</h2>
             <p className="mt-6 text-white/60 leading-relaxed text-lg">
               Use what you need today. Add or drop anything as your operation changes.
             </p>
@@ -234,7 +236,7 @@ export default function CraneRentalSoftware() {
         <div className="max-w-3xl mx-auto px-6 sm:px-8">
           <h2 className={h2Class}>How Boomline pricing works</h2>
           <p className="mt-6 text-white/70 leading-relaxed text-lg">
-            Pricing depends on your fleet size and the modules you use. Book a demo for a quote.
+            Pricing depends on your equipment and the modules you use. Book a demo for a quote.
           </p>
           <div className="mt-8">
             <Button type="button" inline rounded onClick={openDemo} className="booking-action">
